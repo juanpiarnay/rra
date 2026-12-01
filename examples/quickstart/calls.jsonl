@@ -1,0 +1,4 @@
+{"id": 1, "fn": "to_roman", "args": [1994]}
+{"id": 2, "fn": "bucket", "args": [-1, 10]}
+{"id": 3, "fn": "normalize", "args": ["  hello   wORLD "]}
+{"id": 4, "fn": "average", "args": [[1, 2, 3, 4]]}

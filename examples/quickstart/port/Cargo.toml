@@ -1,0 +1,14 @@
+[package]
+name = "textkit"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+serde_json = { version = "1", features = ["float_roundtrip"] }
+
+[[bin]]
+name = "textkit-driver"
+path = "src/bin/driver.rs"
+
+[workspace]
