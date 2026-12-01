@@ -1,108 +1,108 @@
 initialised ./.rra
 ## 1. Record the originals
-captured 62485 behaviors (0 raise errors) in 228 ms -> ./.rra/captures/go-path.jsonl
-captured 36881 behaviors (10717 raise errors) in 450 ms -> ./.rra/captures/ruby-shellwords.jsonl
-captured 61989 behaviors (0 raise errors) in 291 ms -> ./.rra/captures/php-text.jsonl
-captured 119793 behaviors (67 raise errors) in 2422 ms -> ./.rra/captures/py-colorsys.jsonl
-captured 17661 behaviors (0 raise errors) in 939 ms -> ./.rra/captures/c-zlib.jsonl
-captured 780 behaviors (0 raise errors) in 2382 ms -> ./.rra/captures/numba-nbody.jsonl
-captured 240 behaviors (0 raise errors) in 1337 ms -> ./.rra/captures/nbody-steps-1.jsonl
-captured 240 behaviors (0 raise errors) in 1325 ms -> ./.rra/captures/nbody-steps-10.jsonl
-captured 240 behaviors (0 raise errors) in 1286 ms -> ./.rra/captures/nbody-steps-100.jsonl
-captured 60 behaviors (0 raise errors) in 1597 ms -> ./.rra/captures/nbody-steps-1000.jsonl
+captured 62485 behaviors (0 raise errors) in 110 ms -> ./.rra/captures/go-path.jsonl
+captured 36881 behaviors (10717 raise errors) in 196 ms -> ./.rra/captures/ruby-shellwords.jsonl
+captured 61989 behaviors (0 raise errors) in 129 ms -> ./.rra/captures/php-text.jsonl
+captured 119793 behaviors (67 raise errors) in 410 ms -> ./.rra/captures/py-colorsys.jsonl
+captured 17661 behaviors (0 raise errors) in 332 ms -> ./.rra/captures/c-zlib.jsonl
+captured 780 behaviors (0 raise errors) in 942 ms -> ./.rra/captures/numba-nbody.jsonl
+captured 240 behaviors (0 raise errors) in 491 ms -> ./.rra/captures/nbody-steps-1.jsonl
+captured 240 behaviors (0 raise errors) in 485 ms -> ./.rra/captures/nbody-steps-10.jsonl
+captured 240 behaviors (0 raise errors) in 590 ms -> ./.rra/captures/nbody-steps-100.jsonl
+captured 60 behaviors (0 raise errors) in 565 ms -> ./.rra/captures/nbody-steps-1000.jsonl
 ## 2. Verify the faithful Rust ports, bit for bit
   1 compare rule(s) from ./rra.toml
-rust-port: 62485/62485 behaviors match (100.00%) in 109 ms
+rust-port: 62485/62485 behaviors match (100.00%) in 39 ms
 report: ./.rra/verify/go-path--rust-port.json
   1 compare rule(s) from ./rra.toml
-rust-port: 36881/36881 behaviors match (100.00%) in 77 ms
+rust-port: 36881/36881 behaviors match (100.00%) in 30 ms
 report: ./.rra/verify/ruby-shellwords--rust-port.json
   1 compare rule(s) from ./rra.toml
-rust-port: 61989/61989 behaviors match (100.00%) in 104 ms
+rust-port: 61989/61989 behaviors match (100.00%) in 34 ms
 report: ./.rra/verify/php-text--rust-port.json
   1 compare rule(s) from ./rra.toml
-rust-port: 119793/119793 behaviors match (100.00%) in 282 ms
+rust-port: 119793/119793 behaviors match (100.00%) in 124 ms
 report: ./.rra/verify/py-colorsys--rust-port.json
   1 compare rule(s) from ./rra.toml
-rust-port: 17661/17661 behaviors match (100.00%) in 398 ms
+rust-port: 17661/17661 behaviors match (100.00%) in 135 ms
 report: ./.rra/verify/c-zlib--rust-port.json
   1 compare rule(s) from ./rra.toml
-rust-port: 780/780 behaviors match (100.00%) in 374 ms
+rust-port: 780/780 behaviors match (100.00%) in 127 ms
 report: ./.rra/verify/numba-nbody--rust-port.json
 ## 2b. The same colorsys port through the in-process Python bridge (rra bridge python)
   1 compare rule(s) from ./rra.toml
-rust-port-via-python-bridge: 119793/119793 behaviors match (100.00%) in 2563 ms
+rust-port-via-python-bridge: 119793/119793 behaviors match (100.00%) in 428 ms
 report: ./.rra/verify/py-colorsys--rust-port-via-python-bridge.json
 ## 2c. Differential fuzzing of every port (values keep their JSON type: these are typed APIs)
   1 compare rule(s) from ./rra.toml
-fuzz: 62485 seeds + 20000 generated -> kept 71 new (25 novel behaviors, 0 divergences, 46 sampled, 0 driver crashes); 115 distinct behaviors; 594 ms
+fuzz: 62485 seeds + 20000 generated -> kept 71 new (25 novel behaviors, 0 divergences, 46 sampled, 0 driver crashes); 115 distinct behaviors; 239 ms
 suite `fuzz-go-path`: 62556 cases -> ./.rra/captures/fuzz-go-path.jsonl
   1 compare rule(s) from ./rra.toml
-fuzz: 36881 seeds + 20000 generated -> kept 221 new (174 novel behaviors, 0 divergences, 47 sampled, 0 driver crashes); 337 distinct behaviors; 1591 ms
+fuzz: 36881 seeds + 20000 generated -> kept 221 new (174 novel behaviors, 0 divergences, 47 sampled, 0 driver crashes); 337 distinct behaviors; 657 ms
 suite `fuzz-ruby-shellwords`: 37102 cases -> ./.rra/captures/fuzz-ruby-shellwords.jsonl
   1 compare rule(s) from ./rra.toml
-fuzz: 61989 seeds + 20000 generated -> kept 50 new (4 novel behaviors, 0 divergences, 46 sampled, 0 driver crashes); 16 distinct behaviors; 1296 ms
+fuzz: 61989 seeds + 20000 generated -> kept 50 new (4 novel behaviors, 0 divergences, 46 sampled, 0 driver crashes); 16 distinct behaviors; 584 ms
 suite `fuzz-php-text`: 62039 cases -> ./.rra/captures/fuzz-php-text.jsonl
   1 compare rule(s) from ./rra.toml
-fuzz: 119793 seeds + 20000 generated -> kept 208 new (159 novel behaviors, 0 divergences, 49 sampled, 0 driver crashes); 292 distinct behaviors; 3372 ms
+fuzz: 119793 seeds + 20000 generated -> kept 208 new (159 novel behaviors, 0 divergences, 49 sampled, 0 driver crashes); 292 distinct behaviors; 662 ms
 suite `fuzz-py-colorsys`: 120001 cases -> ./.rra/captures/fuzz-py-colorsys.jsonl
   1 compare rule(s) from ./rra.toml
-fuzz: 17661 seeds + 20000 generated -> kept 43 new (6 novel behaviors, 0 divergences, 37 sampled, 0 driver crashes); 12 distinct behaviors; 2546 ms
+fuzz: 17661 seeds + 20000 generated -> kept 43 new (6 novel behaviors, 0 divergences, 37 sampled, 0 driver crashes); 12 distinct behaviors; 1028 ms
 suite `fuzz-c-zlib`: 17704 cases -> ./.rra/captures/fuzz-c-zlib.jsonl
 ## 3. A 'faster' rewrite: how far does it drift as the simulation runs longer?
   1 compare rule(s) from ./rra.toml
-rust-fast-exact: 128/240 behaviors match (53.33%) in 14 ms
+rust-fast-exact: 128/240 behaviors match (53.33%) in 7 ms
   simulate            112 / 240    mismatches
 report: ./.rra/verify/nbody-steps-1--rust-fast-exact.json
   1 compare rule(s) from ./rra.toml
-rust-fast-rel1e-9: 240/240 behaviors match (100.00%) in 8 ms
+rust-fast-rel1e-9: 240/240 behaviors match (100.00%) in 4 ms
   bit-exact: 128  within tolerance: 112  worst error: abs 2.220446049250313e-16, rel 4.9351291386377445e-14, 256 ulps
 report: ./.rra/verify/nbody-steps-1--rust-fast-rel1e-9.json
   1 compare rule(s) from ./rra.toml
-rust-fast-exact: 72/240 behaviors match (30.00%) in 14 ms
+rust-fast-exact: 72/240 behaviors match (30.00%) in 7 ms
   simulate            168 / 240    mismatches
 report: ./.rra/verify/nbody-steps-10--rust-fast-exact.json
   1 compare rule(s) from ./rra.toml
-rust-fast-rel1e-9: 240/240 behaviors match (100.00%) in 21 ms
+rust-fast-rel1e-9: 240/240 behaviors match (100.00%) in 4 ms
   bit-exact: 72  within tolerance: 168  worst error: abs 1.1368683772161603e-13, rel 1.572352308531352e-13, 848 ulps
 report: ./.rra/verify/nbody-steps-10--rust-fast-rel1e-9.json
   1 compare rule(s) from ./rra.toml
-rust-fast-exact: 24/240 behaviors match (10.00%) in 25 ms
+rust-fast-exact: 24/240 behaviors match (10.00%) in 13 ms
   simulate            216 / 240    mismatches
 report: ./.rra/verify/nbody-steps-100--rust-fast-exact.json
   1 compare rule(s) from ./rra.toml
-rust-fast-rel1e-9: 214/240 behaviors match (89.16%) in 18 ms
+rust-fast-rel1e-9: 214/240 behaviors match (89.16%) in 10 ms
   bit-exact: 24  within tolerance: 190  worst error: abs 2.588681979887042e-8, rel 9.783264124525225e-10, 7437021 ulps
   simulate             26 / 240    mismatches
 report: ./.rra/verify/nbody-steps-100--rust-fast-rel1e-9.json
   1 compare rule(s) from ./rra.toml
-rust-fast-exact: 0/60 behaviors match (0.00%) in 33 ms
+rust-fast-exact: 0/60 behaviors match (0.00%) in 19 ms
   simulate             60 / 60     mismatches
 report: ./.rra/verify/nbody-steps-1000--rust-fast-exact.json
   1 compare rule(s) from ./rra.toml
-rust-fast-rel1e-9: 33/60 behaviors match (55.00%) in 32 ms
+rust-fast-rel1e-9: 33/60 behaviors match (55.00%) in 18 ms
   bit-exact: 0  within tolerance: 33  worst error: abs 1.0060752231311199e-8, rel 8.512654867925332e-10, 5798048 ulps
   simulate             27 / 60     mismatches
 report: ./.rra/verify/nbody-steps-1000--rust-fast-rel1e-9.json
 ## 3b. The same 'faster' rewrite, comparing the physics (energy) instead of trajectories (numba-nbody/invariants.toml)
   3 compare rule(s) from numba-nbody/invariants.toml
-rust-fast-energy: 225/240 behaviors match (93.75%) in 19 ms
+rust-fast-energy: 225/240 behaviors match (93.75%) in 9 ms
   450 fields not compared (ignore rules)
   bit-exact: 24  within tolerance: 201  worst error: abs 2.588681979887042e-8, rel 4.765535490858939e-10, 3306946 ulps
   simulate             15 / 240    mismatches
 report: ./.rra/verify/nbody-steps-100--rust-fast-energy.json
 nbody-steps-100: original conserves energy (error < 1e-4) in 108 runs, of which 0 differ in energy; original loses it in 132 runs, of which 15 differ
   3 compare rule(s) from numba-nbody/invariants.toml
-rust-fast-energy: 37/60 behaviors match (61.66%) in 33 ms
+rust-fast-energy: 37/60 behaviors match (61.66%) in 19 ms
   74 fields not compared (ignore rules)
   bit-exact: 0  within tolerance: 37  worst error: abs 1.0060752231311199e-8, rel 3.622555815839864e-10, 2078471 ulps
   simulate             23 / 60     mismatches
 report: ./.rra/verify/nbody-steps-1000--rust-fast-energy.json
 nbody-steps-1000: original conserves energy (error < 1e-4) in 19 runs, of which 2 differ in energy; original loses it in 41 runs, of which 21 differ
 ## 4. Speed
-{"jit_compile_s": 0.773, "8x2000": 0.001809, "64x200": 0.013232, "256x20": 0.021913}
-{"8x2000": 0.001931, "64x200": 0.013362, "256x20": 0.022264}
-{"8x2000": 0.000315, "64x200": 0.001742, "256x20": 0.002725}
+{"jit_compile_s": 0.302, "8x2000": 0.000745, "64x200": 0.005062, "256x20": 0.008553}
+{"8x2000": 0.000684, "64x200": 0.004352, "256x20": 0.007747}
+{"8x2000": 0.000179, "64x200": 0.001019, "256x20": 0.002250}
 ## 5. Mutation testing: would the suites notice a bug in the ports?
 624 mutation sites in ports (0 from rules); testing 200
 [   1/200] unviable src/c_zlib.rs:4:24  `256` → `255`  (literal, in table)
@@ -125,22 +125,22 @@ nbody-steps-1000: original conserves energy (error < 1e-4) in 19 runs, of which 
              by c-zlib: crc32(1, "d0cbcae8aa721cb0848e487c19bf80") expected 3138553362 got 2828734964
 [  11/200] killed   src/c_zlib.rs:29:5  `!` → ``  (not, in crc32)
              by c-zlib: crc32(1, "d0cbcae8aa721cb0848e487c19bf80") expected 3138553362 got 1156413933
-[  12/200] killed   src/c_zlib.rs:48:30  `16` → `15`  (literal, in adler32)
+[  12/200] killed   src/c_zlib.rs:47:30  `16` → `15`  (literal, in adler32)
              by c-zlib: adler32(2265253245, "dfc57e2bc2238c6e2a9890dcae5f25980b") expected 887623084 got 3151891884
-[  13/200] killed   src/c_zlib.rs:53:15  `-=` → `+=`  (binop, in adler32)
+[  13/200] killed   src/c_zlib.rs:52:15  `-=` → `+=`  (binop, in adler32)
              by c-zlib: adler32(4294967295, "c4") expected 14680274 got 8602648756
-[  14/200] killed   src/c_zlib.rs:55:14  `+=` → `-=`  (binop, in adler32)
+[  14/200] killed   src/c_zlib.rs:54:14  `+=` → `-=`  (binop, in adler32)
              by c-zlib: adler32(4294967295, "c4") expected 14680274 got 4281139410
-[  15/200] killed   src/c_zlib.rs:59:29  `16` → `15`  (literal, in adler32)
+[  15/200] killed   src/c_zlib.rs:58:29  `16` → `15`  (literal, in adler32)
              by c-zlib: adler32(4294967295, "c4") expected 14680274 got 7340242
-[  16/200] SURVIVED src/c_zlib.rs:66:14  `>=` → `>`  (binop, in adler32)
-[  17/200] killed   src/c_zlib.rs:67:15  `-=` → `+=`  (binop, in adler32)
+[  16/200] SURVIVED src/c_zlib.rs:65:14  `>=` → `>`  (binop, in adler32)
+[  17/200] killed   src/c_zlib.rs:66:15  `-=` → `+=`  (binop, in adler32)
              by c-zlib: adler32(4294967295, "d064d7") expected 71762457 got 71762427
-[  18/200] killed   src/c_zlib.rs:70:29  `16` → `17`  (literal, in adler32)
+[  18/200] killed   src/c_zlib.rs:69:29  `16` → `17`  (literal, in adler32)
              by c-zlib: adler32(4294967295, "d064d7") expected 71762457 got 143524377
-[  19/200] killed   src/c_zlib.rs:76:18  `+=` → `-=`  (binop, in adler32)
+[  19/200] killed   src/c_zlib.rs:75:18  `+=` → `-=`  (binop, in adler32)
              by c-zlib: adler32(0, "6ec97e95fa73c5bcf3126dbeeb09f0d1b47ad94ee221d35ad7fbfa3d2d52619dedf9fc747673…) expected 1419359245 got 1986704397
-[  20/200] killed   src/c_zlib.rs:84:15  `+=` → `-=`  (binop, in adler32)
+[  20/200] killed   src/c_zlib.rs:83:15  `+=` → `-=`  (binop, in adler32)
              by c-zlib: adler32(1, "a3b48e79c93615de7771436ae4041886ea6a9034ad7fca377fa0b08f43b5e71f679ff56964c9…) expected 3057332227 got 273585600
 [  21/200] killed   src/go_path.rs:15:23  `==` → `!=`  (binop, in clean)
              by go-path: Clean("🦀b") expected "🦀b" got "/���b"
@@ -159,7 +159,7 @@ nbody-steps-1000: original conserves energy (error < 1e-4) in 19 runs, of which 
 [  28/200] killed   src/go_path.rs:33:56  `1` → `2`  (literal, in clean)
              by go-path: driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)
 [  29/200] timeout  src/go_path.rs:34:15  `+=` → `-=`  (binop, in clean)
-             by go-path: timed out after 2.8 s
+             by go-path: timed out after 2.4 s
 [  30/200] killed   src/go_path.rs:35:44  `==` → `!=`  (binop, in clean)
              by go-path: Clean("/ . /.a") expected "/ . /.a" got "/"
 [  31/200] killed   src/go_path.rs:35:58  `+` → `-`  (binop, in clean)
@@ -202,7 +202,7 @@ nbody-steps-1000: original conserves energy (error < 1e-4) in 19 runs, of which 
 [  50/200] killed   src/go_path.rs:119:10  `starts_with` → `ends_with`  (method, in is_abs)
              by go-path: IsAbs("/a..") expected true got false
 [  51/200] timeout  src/go_path.rs:132:32  `1` → `0`  (literal, in decode_rune)
-             by go-path: timed out after 2.8 s
+             by go-path: timed out after 2.4 s
 [  52/200] killed   src/go_path.rs:132:32  `1` → `2`  (literal, in decode_rune)
              by go-path: driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)
 [  53/200] SURVIVED src/go_path.rs:138:30  `1` → `0`  (literal, in decode_rune)
@@ -218,7 +218,7 @@ nbody-steps-1000: original conserves energy (error < 1e-4) in 19 runs, of which 
 [  59/200] killed   src/go_path.rs:166:11  `+=` → `-=`  (binop, in scan_chunk)
              by go-path: driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)
 [  60/200] timeout  src/go_path.rs:166:14  `1` → `0`  (literal, in scan_chunk)
-             by go-path: timed out after 2.8 s
+             by go-path: timed out after 2.4 s
 [  61/200] killed   src/go_path.rs:166:14  `1` → `2`  (literal, in scan_chunk)
              by go-path: driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)
 [  62/200] killed   src/go_path.rs:175:17  `==` → `!=`  (binop, in get_esc)
@@ -257,7 +257,7 @@ nbody-steps-1000: original conserves energy (error < 1e-4) in 19 runs, of which 
 [  79/200] killed   src/go_path.rs:238:34  `true` → `false`  (bool, in match_chunk)
              by go-path: Match("[^a]?", "[/") expected {"err":null,"matched":false} got {"err":null,"matched":true}
 [  80/200] timeout  src/go_path.rs:243:32  `1` → `0`  (literal, in match_chunk)
-             by go-path: timed out after 2.8 s
+             by go-path: timed out after 2.4 s
 [  81/200] killed   src/go_path.rs:252:20  `!` → ``  (not, in match_chunk)
              by go-path: driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)
 [  82/200] killed   src/go_path.rs:253:33  `!=` → `==`  (binop, in match_chunk)
@@ -281,7 +281,7 @@ nbody-steps-1000: original conserves energy (error < 1e-4) in 19 runs, of which 
 [  91/200] killed   src/go_path.rs:291:50  `!` → ``  (not, in match_)
              by go-path: Match("*[[\\]]", "-cé]") expected {"err":null,"matched":true} got {"err":null,"matched":false}
 [  92/200] timeout  src/go_path.rs:292:31  `+=` → `-=`  (binop, in match_)
-             by go-path: timed out after 2.8 s
+             by go-path: timed out after 2.4 s
 [  93/200] killed   src/go_path.rs:292:34  `1` → `2`  (literal, in match_)
              by go-path: Match("*/", "*/*/") expected {"err":null,"matched":false} got {"err":null,"matched":true}
 [  94/200] SURVIVED src/go_path.rs:298:40  `false` → `true`  (bool, in match_)
@@ -349,7 +349,7 @@ nbody-steps-1000: original conserves energy (error < 1e-4) in 19 runs, of which 
 [ 129/200] killed   src/php_text.rs:9:61  `+` → `-`  (binop, in similar_str)
              by php-text: driver crashed: driver `./.rra/mutants/target/release/ports-driver php-text`: writing requests: Broken pipe (os error 32)
 [ 130/200] timeout  src/php_text.rs:10:22  `1` → `0`  (literal, in similar_str)
-             by php-text: timed out after 2.9 s
+             by php-text: timed out after 2.4 s
 [ 131/200] killed   src/php_text.rs:12:18  `>` → `>=`  (binop, in similar_str)
              by php-text: similar_text("B  BAA", "cbéacBé c") expected [2,23.529411764705884] got [1,11.764705882352942]
 [ 132/200] SURVIVED src/php_text.rs:28:29  `>` → `>=`  (binop, in similar_char)
@@ -445,7 +445,7 @@ nbody-steps-1000: original conserves energy (error < 1e-4) in 19 runs, of which 
              by ruby-shellwords: shellsplit("\"\"🦀\\") expected ["🦀\\"] got error "ArgumentError: Unmatched quote: \"\\\"\\\"\\u{1F980}\…
 [ 183/200] SURVIVED src/rb_shellwords.rs:72:37  `1` → `2`  (literal, in shellsplit)
 [ 184/200] timeout  src/rb_shellwords.rs:74:35  `1` → `0`  (literal, in shellsplit)
-             by ruby-shellwords: timed out after 2.7 s
+             by ruby-shellwords: timed out after 2.3 s
 [ 185/200] killed   src/rb_shellwords.rs:74:35  `1` → `2`  (literal, in shellsplit)
              by ruby-shellwords: shellsplit("`$`\"\"\"\\\"}\"\"\t") expected error "ArgumentError: Unmatched quote: \"`$`\\\"\\\"\\\"\\\\… got ["`$`\"}\""]
 [ 186/200] killed   src/rb_shellwords.rs:85:30  `==` → `!=`  (binop, in shellsplit)
@@ -457,7 +457,7 @@ nbody-steps-1000: original conserves energy (error < 1e-4) in 19 runs, of which 
 [ 190/200] killed   src/rb_shellwords.rs:85:58  `&&` → `||`  (binop, in shellsplit)
              by ruby-shellwords: driver crashed: driver `./.rra/mutants/target/release/ports-driver ruby-shellwords`: writing requests: Broken pipe (os error 32)
 [ 191/200] timeout  src/rb_shellwords.rs:90:30  `1` → `0`  (literal, in shellsplit)
-             by ruby-shellwords: timed out after 2.7 s
+             by ruby-shellwords: timed out after 2.3 s
 [ 192/200] killed   src/rb_shellwords.rs:90:30  `1` → `2`  (literal, in shellsplit)
              by ruby-shellwords: shellsplit("\"  b{\\\"\"") expected ["  b{\""] got [" b\""]
 [ 193/200] killed   src/rb_shellwords.rs:94:25  `1` → `2`  (literal, in shellsplit)
@@ -477,7 +477,7 @@ nbody-steps-1000: original conserves energy (error < 1e-4) in 19 runs, of which 
 [ 200/200] killed   src/rb_shellwords.rs:137:12  `!` → ``  (not, in shellescape)
              by ruby-shellwords: shellescape("*") expected "\\*" got "*"
 
-mutants: 200 tested of 624 sites; 163 killed, 8 timed out, 27 survived the suites, 2 unviable; 249.8 s
+mutants: 200 tested of 624 sites; 163 killed, 8 timed out, 27 survived the suites, 2 unviable; 105.6 s
 suite score: 86.36% (171 of 198 viable mutants caught by the suites)
   first killed by: c-zlib 29, go-path 74, php-text 23, py-colorsys 23, ruby-shellwords 22
   binop                    killed   75  survived   11  unviable    0
@@ -486,7 +486,7 @@ suite score: 86.36% (171 of 198 viable mutants caught by the suites)
   method                   killed    2  survived    0  unviable    0
   not                      killed    8  survived    0  unviable    0
 still alive (27): behavior no recorded call reaches, or equivalent mutants:
-  #51    src/c_zlib.rs:66:14  `>=` → `>`  in adler32
+  #51    src/c_zlib.rs:65:14  `>=` → `>`  in adler32
   #112   src/go_path.rs:36:18  `2` → `3`  in clean
   #171   src/go_path.rs:138:30  `1` → `0`  in decode_rune
   #173   src/go_path.rs:142:26  `1` → `0`  in decode_rune

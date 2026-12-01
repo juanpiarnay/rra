@@ -1,6 +1,6 @@
-# rra report: rra-polyglot
+# rra report: polyglot
 
-34 ledger entries, chain intact, head `1c1fddcb648a6d57` (#33, 2026-11-18T22:13:27.267403413Z). Actors: claude (34).
+34 ledger entries, chain intact, head `7b5d46a8ac46c8a1` (#33, 2026-12-01T23:48:34.999824961Z). Actors: claude (34).
 
 ## Parity
 
@@ -31,8 +31,8 @@ Latest `rra verify` per suite and candidate: recorded calls replayed against the
 
 | suite | calls | source | hash | entry |
 |---|---|---|---|---|
-| c-zlib | 17661 | driver `python3 drivers/c_zlib.py` | `5b47aeecf35723df` | #5 |
-| fuzz-c-zlib | 17704 | fuzzed from `c-zlib` (seed 1), differential | `295920ae3ce4c540` | #22 |
+| c-zlib | 17661 | driver `python3 drivers/c_zlib.py` | `62f176cd4726edbe` | #5 |
+| fuzz-c-zlib | 17704 | fuzzed from `c-zlib` (seed 1), differential | `bb153cc9a5044463` | #22 |
 | fuzz-go-path | 62556 | fuzzed from `go-path` (seed 1), differential | `434ee644d0def54e` | #18 |
 | fuzz-php-text | 62039 | fuzzed from `php-text` (seed 1), differential | `16e33a3c4412b19b` | #20 |
 | fuzz-py-colorsys | 120001 | fuzzed from `py-colorsys` (seed 1), differential | `cedd51dab42df59a` | #21 |
@@ -73,7 +73,7 @@ Entry #33: 200 mutants tested of 624 sites. The suites caught **86.36%** (163 ki
 
 Still alive (no recorded or fuzzed call notices them: untested behavior, or equivalent mutants):
 
-- `src/c_zlib.rs:66` `>=` → `>` in adler32
+- `src/c_zlib.rs:65` `>=` → `>` in adler32
 - `src/go_path.rs:36` `2` → `3` in clean
 - `src/go_path.rs:138` `1` → `0` in decode_rune
 - `src/go_path.rs:142` `1` → `0` in decode_rune
@@ -111,38 +111,38 @@ No approvals recorded (`rra approve`).
 
 | # | time | step | subject | actor |
 |---|---|---|---|---|
-| 0 | 2026-11-18T22:08:42.854839706Z | init |  | claude |
-| 1 | 2026-11-18T22:08:43.221516259Z | capture | go-path | claude |
-| 2 | 2026-11-18T22:08:43.761791155Z | capture | ruby-shellwords | claude |
-| 3 | 2026-11-18T22:08:44.182022614Z | capture | php-text | claude |
-| 4 | 2026-11-18T22:08:47.01417815Z | capture | py-colorsys | claude |
-| 5 | 2026-11-18T22:08:48.179256516Z | capture | c-zlib | claude |
-| 6 | 2026-11-18T22:08:50.621714543Z | capture | numba-nbody | claude |
-| 7 | 2026-11-18T22:08:51.979929695Z | capture | nbody-steps-1 | claude |
-| 8 | 2026-11-18T22:08:53.322443796Z | capture | nbody-steps-10 | claude |
-| 9 | 2026-11-18T22:08:54.627144651Z | capture | nbody-steps-100 | claude |
-| 10 | 2026-11-18T22:08:56.23203486Z | capture | nbody-steps-1000 | claude |
-| 11 | 2026-11-18T22:08:56.452174221Z | verify | go-path | claude |
-| 12 | 2026-11-18T22:08:56.624985206Z | verify | ruby-shellwords | claude |
-| 13 | 2026-11-18T22:08:56.853075392Z | verify | php-text | claude |
-| 14 | 2026-11-18T22:08:57.540594565Z | verify | py-colorsys | claude |
-| 15 | 2026-11-18T22:08:58.121920319Z | verify | c-zlib | claude |
-| 16 | 2026-11-18T22:08:58.558157981Z | verify | numba-nbody | claude |
-| 17 | 2026-11-18T22:09:01.547945918Z | verify | py-colorsys | claude |
-| 18 | 2026-11-18T22:09:02.375517399Z | capture | fuzz-go-path | claude |
-| 19 | 2026-11-18T22:09:04.126519049Z | capture | fuzz-ruby-shellwords | claude |
-| 20 | 2026-11-18T22:09:05.603597571Z | capture | fuzz-php-text | claude |
-| 21 | 2026-11-18T22:09:09.560867597Z | capture | fuzz-py-colorsys | claude |
-| 22 | 2026-11-18T22:09:12.401533109Z | capture | fuzz-c-zlib | claude |
-| 23 | 2026-11-18T22:09:12.458599947Z | verify | nbody-steps-1 | claude |
-| 24 | 2026-11-18T22:09:12.48855292Z | verify | nbody-steps-1 | claude |
-| 25 | 2026-11-18T22:09:12.524774951Z | verify | nbody-steps-10 | claude |
-| 26 | 2026-11-18T22:09:12.568760472Z | verify | nbody-steps-10 | claude |
-| 27 | 2026-11-18T22:09:12.63031903Z | verify | nbody-steps-100 | claude |
-| 28 | 2026-11-18T22:09:12.673234115Z | verify | nbody-steps-100 | claude |
-| 29 | 2026-11-18T22:09:12.717150226Z | verify | nbody-steps-1000 | claude |
-| 30 | 2026-11-18T22:09:12.757976448Z | verify | nbody-steps-1000 | claude |
-| 31 | 2026-11-18T22:09:12.795493895Z | verify | nbody-steps-100 | claude |
-| 32 | 2026-11-18T22:09:14.195188514Z | verify | nbody-steps-1000 | claude |
-| 33 | 2026-11-18T22:13:27.267403413Z | mutants |  | claude |
+| 0 | 2026-12-01T23:46:35.684851003Z | init |  | claude |
+| 1 | 2026-12-01T23:46:35.904331754Z | capture | go-path | claude |
+| 2 | 2026-12-01T23:46:36.170385087Z | capture | ruby-shellwords | claude |
+| 3 | 2026-12-01T23:46:36.37187467Z | capture | php-text | claude |
+| 4 | 2026-12-01T23:46:37.046718087Z | capture | py-colorsys | claude |
+| 5 | 2026-12-01T23:46:37.841057421Z | capture | c-zlib | claude |
+| 6 | 2026-12-01T23:46:38.825622505Z | capture | numba-nbody | claude |
+| 7 | 2026-12-01T23:46:39.331303672Z | capture | nbody-steps-1 | claude |
+| 8 | 2026-12-01T23:46:39.828722047Z | capture | nbody-steps-10 | claude |
+| 9 | 2026-12-01T23:46:40.430262631Z | capture | nbody-steps-100 | claude |
+| 10 | 2026-12-01T23:46:41.002331589Z | capture | nbody-steps-1000 | claude |
+| 11 | 2026-12-01T23:46:41.108279464Z | verify | go-path | claude |
+| 12 | 2026-12-01T23:46:41.184919464Z | verify | ruby-shellwords | claude |
+| 13 | 2026-12-01T23:46:41.290152048Z | verify | php-text | claude |
+| 14 | 2026-12-01T23:46:41.718252256Z | verify | py-colorsys | claude |
+| 15 | 2026-12-01T23:46:41.935640548Z | verify | c-zlib | claude |
+| 16 | 2026-12-01T23:46:42.11072634Z | verify | numba-nbody | claude |
+| 17 | 2026-12-01T23:46:42.837451923Z | verify | py-colorsys | claude |
+| 18 | 2026-12-01T23:46:43.184719507Z | capture | fuzz-go-path | claude |
+| 19 | 2026-12-01T23:46:43.910545341Z | capture | fuzz-ruby-shellwords | claude |
+| 20 | 2026-12-01T23:46:44.588318383Z | capture | fuzz-php-text | claude |
+| 21 | 2026-12-01T23:46:45.707071633Z | capture | fuzz-py-colorsys | claude |
+| 22 | 2026-12-01T23:46:46.884081342Z | capture | fuzz-c-zlib | claude |
+| 23 | 2026-12-01T23:46:46.913029092Z | verify | nbody-steps-1 | claude |
+| 24 | 2026-12-01T23:46:46.932616634Z | verify | nbody-steps-1 | claude |
+| 25 | 2026-12-01T23:46:46.957901509Z | verify | nbody-steps-10 | claude |
+| 26 | 2026-12-01T23:46:46.979742384Z | verify | nbody-steps-10 | claude |
+| 27 | 2026-12-01T23:46:47.011811592Z | verify | nbody-steps-100 | claude |
+| 28 | 2026-12-01T23:46:47.039706675Z | verify | nbody-steps-100 | claude |
+| 29 | 2026-12-01T23:46:47.064377801Z | verify | nbody-steps-1000 | claude |
+| 30 | 2026-12-01T23:46:47.087886509Z | verify | nbody-steps-1000 | claude |
+| 31 | 2026-12-01T23:46:47.112216884Z | verify | nbody-steps-100 | claude |
+| 32 | 2026-12-01T23:46:47.729384467Z | verify | nbody-steps-1000 | claude |
+| 33 | 2026-12-01T23:48:34.999824961Z | mutants |  | claude |
 

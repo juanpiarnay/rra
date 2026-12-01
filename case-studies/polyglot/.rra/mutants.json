@@ -54,7 +54,7 @@
       "function": "table",
       "status": "unviable",
       "detail": "error[E0308]: mismatched types",
-      "build_ms": 110,
+      "build_ms": 43,
       "run_ms": 0
     },
     {
@@ -69,8 +69,8 @@
       "status": "killed",
       "suite": "c-zlib",
       "detail": "crc32(1, \"d0cbcae8aa721cb0848e487c19bf80\") expected 3138553362 got 2110187342",
-      "build_ms": 478,
-      "run_ms": 371
+      "build_ms": 161,
+      "run_ms": 128
     },
     {
       "id": 12,
@@ -84,8 +84,8 @@
       "status": "killed",
       "suite": "c-zlib",
       "detail": "crc32(1, \"d0cbcae8aa721cb0848e487c19bf80\") expected 3138553362 got 4294967295",
-      "build_ms": 458,
-      "run_ms": 343
+      "build_ms": 160,
+      "run_ms": 112
     },
     {
       "id": 13,
@@ -99,8 +99,8 @@
       "status": "killed",
       "suite": "c-zlib",
       "detail": "crc32(1, \"d0cbcae8aa721cb0848e487c19bf80\") expected 3138553362 got 4042496076",
-      "build_ms": 439,
-      "run_ms": 399
+      "build_ms": 171,
+      "run_ms": 136
     },
     {
       "id": 15,
@@ -114,8 +114,8 @@
       "status": "killed",
       "suite": "c-zlib",
       "detail": "crc32(1, \"d0cbcae8aa721cb0848e487c19bf80\") expected 3138553362 got 1701524106",
-      "build_ms": 442,
-      "run_ms": 412
+      "build_ms": 156,
+      "run_ms": 127
     },
     {
       "id": 18,
@@ -129,8 +129,8 @@
       "status": "killed",
       "suite": "c-zlib",
       "detail": "crc32(1, \"d0cbcae8aa721cb0848e487c19bf80\") expected 3138553362 got 4283210139",
-      "build_ms": 473,
-      "run_ms": 389
+      "build_ms": 172,
+      "run_ms": 129
     },
     {
       "id": 23,
@@ -144,8 +144,8 @@
       "status": "killed",
       "suite": "c-zlib",
       "detail": "crc32(1, \"d0cbcae8aa721cb0848e487c19bf80\") expected 3138553362 got 4294967295",
-      "build_ms": 454,
-      "run_ms": 345
+      "build_ms": 159,
+      "run_ms": 114
     },
     {
       "id": 24,
@@ -158,7 +158,7 @@
       "function": "table",
       "status": "unviable",
       "detail": "error: constant evaluation is taking a long time",
-      "build_ms": 2248,
+      "build_ms": 1957,
       "run_ms": 0
     },
     {
@@ -173,8 +173,8 @@
       "status": "killed",
       "suite": "c-zlib",
       "detail": "crc32(1, \"d0cbcae8aa721cb0848e487c19bf80\") expected 3138553362 got 201673082",
-      "build_ms": 531,
-      "run_ms": 493
+      "build_ms": 183,
+      "run_ms": 130
     },
     {
       "id": 28,
@@ -188,8 +188,8 @@
       "status": "killed",
       "suite": "c-zlib",
       "detail": "crc32(1, \"d0cbcae8aa721cb0848e487c19bf80\") expected 3138553362 got 2828734964",
-      "build_ms": 437,
-      "run_ms": 399
+      "build_ms": 163,
+      "run_ms": 129
     },
     {
       "id": 29,
@@ -203,13 +203,13 @@
       "status": "killed",
       "suite": "c-zlib",
       "detail": "crc32(1, \"d0cbcae8aa721cb0848e487c19bf80\") expected 3138553362 got 1156413933",
-      "build_ms": 467,
-      "run_ms": 372
+      "build_ms": 161,
+      "run_ms": 128
     },
     {
       "id": 32,
       "file": "src/c_zlib.rs",
-      "line": 48,
+      "line": 47,
       "column": 30,
       "original": "16",
       "replacement": "15",
@@ -218,13 +218,13 @@
       "status": "killed",
       "suite": "c-zlib",
       "detail": "adler32(2265253245, \"dfc57e2bc2238c6e2a9890dcae5f25980b\") expected 887623084 got 3151891884",
-      "build_ms": 471,
-      "run_ms": 407
+      "build_ms": 160,
+      "run_ms": 129
     },
     {
       "id": 40,
       "file": "src/c_zlib.rs",
-      "line": 53,
+      "line": 52,
       "column": 15,
       "original": "-=",
       "replacement": "+=",
@@ -233,13 +233,13 @@
       "status": "killed",
       "suite": "c-zlib",
       "detail": "adler32(4294967295, \"c4\") expected 14680274 got 8602648756",
-      "build_ms": 444,
-      "run_ms": 388
+      "build_ms": 157,
+      "run_ms": 129
     },
     {
       "id": 41,
       "file": "src/c_zlib.rs",
-      "line": 55,
+      "line": 54,
       "column": 14,
       "original": "+=",
       "replacement": "-=",
@@ -248,13 +248,13 @@
       "status": "killed",
       "suite": "c-zlib",
       "detail": "adler32(4294967295, \"c4\") expected 14680274 got 4281139410",
-      "build_ms": 442,
-      "run_ms": 376
+      "build_ms": 159,
+      "run_ms": 128
     },
     {
       "id": 44,
       "file": "src/c_zlib.rs",
-      "line": 59,
+      "line": 58,
       "column": 29,
       "original": "16",
       "replacement": "15",
@@ -263,13 +263,13 @@
       "status": "killed",
       "suite": "c-zlib",
       "detail": "adler32(4294967295, \"c4\") expected 14680274 got 7340242",
-      "build_ms": 412,
-      "run_ms": 383
+      "build_ms": 159,
+      "run_ms": 127
     },
     {
       "id": 51,
       "file": "src/c_zlib.rs",
-      "line": 66,
+      "line": 65,
       "column": 14,
       "original": ">=",
       "replacement": ">",
@@ -277,13 +277,13 @@
       "function": "adler32",
       "status": "survived",
       "detail": "",
-      "build_ms": 477,
-      "run_ms": 1014
+      "build_ms": 155,
+      "run_ms": 442
     },
     {
       "id": 52,
       "file": "src/c_zlib.rs",
-      "line": 67,
+      "line": 66,
       "column": 15,
       "original": "-=",
       "replacement": "+=",
@@ -292,13 +292,13 @@
       "status": "killed",
       "suite": "c-zlib",
       "detail": "adler32(4294967295, \"d064d7\") expected 71762457 got 71762427",
-      "build_ms": 452,
-      "run_ms": 359
+      "build_ms": 164,
+      "run_ms": 131
     },
     {
       "id": 54,
       "file": "src/c_zlib.rs",
-      "line": 70,
+      "line": 69,
       "column": 29,
       "original": "16",
       "replacement": "17",
@@ -307,13 +307,13 @@
       "status": "killed",
       "suite": "c-zlib",
       "detail": "adler32(4294967295, \"d064d7\") expected 71762457 got 143524377",
-      "build_ms": 434,
-      "run_ms": 367
+      "build_ms": 161,
+      "run_ms": 128
     },
     {
       "id": 57,
       "file": "src/c_zlib.rs",
-      "line": 76,
+      "line": 75,
       "column": 18,
       "original": "+=",
       "replacement": "-=",
@@ -322,13 +322,13 @@
       "status": "killed",
       "suite": "c-zlib",
       "detail": "adler32(0, \"6ec97e95fa73c5bcf3126dbeeb09f0d1b47ad94ee221d35ad7fbfa3d2d52619dedf9fc747673…) expected 1419359245 got 1986704397",
-      "build_ms": 456,
-      "run_ms": 428
+      "build_ms": 158,
+      "run_ms": 128
     },
     {
       "id": 59,
       "file": "src/c_zlib.rs",
-      "line": 84,
+      "line": 83,
       "column": 15,
       "original": "+=",
       "replacement": "-=",
@@ -337,8 +337,8 @@
       "status": "killed",
       "suite": "c-zlib",
       "detail": "adler32(1, \"a3b48e79c93615de7771436ae4041886ea6a9034ad7fca377fa0b08f43b5e71f679ff56964c9…) expected 3057332227 got 273585600",
-      "build_ms": 455,
-      "run_ms": 414
+      "build_ms": 157,
+      "run_ms": 128
     },
     {
       "id": 64,
@@ -352,8 +352,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "Clean(\"🦀b\") expected \"🦀b\" got \"/���b\"",
-      "build_ms": 567,
-      "run_ms": 529
+      "build_ms": 184,
+      "run_ms": 209
     },
     {
       "id": 67,
@@ -367,8 +367,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "Clean(\"ax.yé/..\") expected \".\" got \"a\"",
-      "build_ms": 434,
-      "run_ms": 539
+      "build_ms": 172,
+      "run_ms": 210
     },
     {
       "id": 69,
@@ -382,8 +382,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "Clean(\"🦀b\") expected \"🦀b\" got \".\"",
-      "build_ms": 455,
-      "run_ms": 538
+      "build_ms": 171,
+      "run_ms": 251
     },
     {
       "id": 73,
@@ -397,8 +397,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "Clean(\"/../\") expected \"/\" got \".\"",
-      "build_ms": 476,
-      "run_ms": 564
+      "build_ms": 181,
+      "run_ms": 209
     },
     {
       "id": 80,
@@ -412,8 +412,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)",
-      "build_ms": 470,
-      "run_ms": 529
+      "build_ms": 174,
+      "run_ms": 166
     },
     {
       "id": 87,
@@ -427,8 +427,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)",
-      "build_ms": 520,
-      "run_ms": 593
+      "build_ms": 176,
+      "run_ms": 168
     },
     {
       "id": 88,
@@ -442,8 +442,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "Clean(\"- /./baa-\") expected \"- /baa-\" got \"- /./baa-\"",
-      "build_ms": 454,
-      "run_ms": 517
+      "build_ms": 177,
+      "run_ms": 211
     },
     {
       "id": 89,
@@ -457,8 +457,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)",
-      "build_ms": 514,
-      "run_ms": 566
+      "build_ms": 192,
+      "run_ms": 169
     },
     {
       "id": 91,
@@ -471,9 +471,9 @@
       "function": "clean",
       "status": "timeout",
       "suite": "go-path",
-      "detail": "timed out after 2.8 s",
-      "build_ms": 503,
-      "run_ms": 3335
+      "detail": "timed out after 2.4 s",
+      "build_ms": 183,
+      "run_ms": 2546
     },
     {
       "id": 99,
@@ -487,8 +487,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "Clean(\"/ . /.a\") expected \"/ . /.a\" got \"/\"",
-      "build_ms": 452,
-      "run_ms": 539
+      "build_ms": 181,
+      "run_ms": 213
     },
     {
       "id": 101,
@@ -502,8 +502,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)",
-      "build_ms": 417,
-      "run_ms": 634
+      "build_ms": 171,
+      "run_ms": 171
     },
     {
       "id": 103,
@@ -517,8 +517,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)",
-      "build_ms": 471,
-      "run_ms": 526
+      "build_ms": 174,
+      "run_ms": 171
     },
     {
       "id": 108,
@@ -532,8 +532,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)",
-      "build_ms": 479,
-      "run_ms": 590
+      "build_ms": 193,
+      "run_ms": 167
     },
     {
       "id": 109,
@@ -547,8 +547,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)",
-      "build_ms": 444,
-      "run_ms": 518
+      "build_ms": 177,
+      "run_ms": 167
     },
     {
       "id": 112,
@@ -561,8 +561,8 @@
       "function": "clean",
       "status": "survived",
       "detail": "",
-      "build_ms": 496,
-      "run_ms": 922
+      "build_ms": 173,
+      "run_ms": 403
     },
     {
       "id": 114,
@@ -576,8 +576,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "Clean(\".../a /..\") expected \"...\" got \".../a \"",
-      "build_ms": 436,
-      "run_ms": 558
+      "build_ms": 185,
+      "run_ms": 210
     },
     {
       "id": 116,
@@ -591,8 +591,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)",
-      "build_ms": 491,
-      "run_ms": 529
+      "build_ms": 183,
+      "run_ms": 168
     },
     {
       "id": 122,
@@ -606,8 +606,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)",
-      "build_ms": 496,
-      "run_ms": 526
+      "build_ms": 174,
+      "run_ms": 169
     },
     {
       "id": 124,
@@ -621,8 +621,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)",
-      "build_ms": 444,
-      "run_ms": 514
+      "build_ms": 173,
+      "run_ms": 167
     },
     {
       "id": 130,
@@ -636,8 +636,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "Clean(\"🦀a./a🦀-\") expected \"🦀a./a🦀-\" got \"🦀a.a🦀-\"",
-      "build_ms": 422,
-      "run_ms": 554
+      "build_ms": 176,
+      "run_ms": 207
     },
     {
       "id": 133,
@@ -651,8 +651,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)",
-      "build_ms": 446,
-      "run_ms": 550
+      "build_ms": 173,
+      "run_ms": 167
     },
     {
       "id": 135,
@@ -666,8 +666,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)",
-      "build_ms": 431,
-      "run_ms": 558
+      "build_ms": 172,
+      "run_ms": 167
     },
     {
       "id": 138,
@@ -681,8 +681,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)",
-      "build_ms": 444,
-      "run_ms": 526
+      "build_ms": 170,
+      "run_ms": 167
     },
     {
       "id": 139,
@@ -696,8 +696,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)",
-      "build_ms": 472,
-      "run_ms": 547
+      "build_ms": 201,
+      "run_ms": 168
     },
     {
       "id": 143,
@@ -711,8 +711,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "Split(\"- /./baa-\") expected [\"- /./\",\"baa-\"] got [\"- /\",\"./baa-\"]",
-      "build_ms": 456,
-      "run_ms": 517
+      "build_ms": 179,
+      "run_ms": 208
     },
     {
       "id": 150,
@@ -726,8 +726,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "Join([\"-//🦀\",\".a\"]) expected \"-/🦀/.a\" got \".\"",
-      "build_ms": 457,
-      "run_ms": 544
+      "build_ms": 175,
+      "run_ms": 207
     },
     {
       "id": 152,
@@ -741,8 +741,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "Ext(\"..🦀---a.\") expected \".\" got \"\"",
-      "build_ms": 422,
-      "run_ms": 537
+      "build_ms": 172,
+      "run_ms": 207
     },
     {
       "id": 153,
@@ -756,8 +756,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)",
-      "build_ms": 471,
-      "run_ms": 506
+      "build_ms": 169,
+      "run_ms": 169
     },
     {
       "id": 156,
@@ -771,8 +771,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)",
-      "build_ms": 450,
-      "run_ms": 521
+      "build_ms": 170,
+      "run_ms": 170
     },
     {
       "id": 159,
@@ -786,8 +786,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "IsAbs(\"/a..\") expected true got false",
-      "build_ms": 524,
-      "run_ms": 559
+      "build_ms": 196,
+      "run_ms": 206
     },
     {
       "id": 163,
@@ -800,9 +800,9 @@
       "function": "decode_rune",
       "status": "timeout",
       "suite": "go-path",
-      "detail": "timed out after 2.8 s",
-      "build_ms": 531,
-      "run_ms": 3328
+      "detail": "timed out after 2.4 s",
+      "build_ms": 174,
+      "run_ms": 2560
     },
     {
       "id": 164,
@@ -816,8 +816,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)",
-      "build_ms": 425,
-      "run_ms": 556
+      "build_ms": 186,
+      "run_ms": 181
     },
     {
       "id": 171,
@@ -830,8 +830,8 @@
       "function": "decode_rune",
       "status": "survived",
       "detail": "",
-      "build_ms": 446,
-      "run_ms": 1037
+      "build_ms": 174,
+      "run_ms": 445
     },
     {
       "id": 173,
@@ -844,8 +844,8 @@
       "function": "decode_rune",
       "status": "survived",
       "detail": "",
-      "build_ms": 449,
-      "run_ms": 911
+      "build_ms": 210,
+      "run_ms": 424
     },
     {
       "id": 180,
@@ -859,8 +859,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "Match(\"*\", \"\\\\-c\") expected {\"err\":null,\"matched\":true} got {\"err\":null,\"matched\":false}",
-      "build_ms": 472,
-      "run_ms": 564
+      "build_ms": 181,
+      "run_ms": 210
     },
     {
       "id": 182,
@@ -874,8 +874,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)",
-      "build_ms": 441,
-      "run_ms": 552
+      "build_ms": 179,
+      "run_ms": 180
     },
     {
       "id": 183,
@@ -889,8 +889,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)",
-      "build_ms": 421,
-      "run_ms": 579
+      "build_ms": 172,
+      "run_ms": 180
     },
     {
       "id": 187,
@@ -904,8 +904,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)",
-      "build_ms": 499,
-      "run_ms": 613
+      "build_ms": 172,
+      "run_ms": 180
     },
     {
       "id": 194,
@@ -919,8 +919,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)",
-      "build_ms": 442,
-      "run_ms": 515
+      "build_ms": 170,
+      "run_ms": 180
     },
     {
       "id": 195,
@@ -933,9 +933,9 @@
       "function": "scan_chunk",
       "status": "timeout",
       "suite": "go-path",
-      "detail": "timed out after 2.8 s",
-      "build_ms": 461,
-      "run_ms": 3263
+      "detail": "timed out after 2.4 s",
+      "build_ms": 232,
+      "run_ms": 2584
     },
     {
       "id": 196,
@@ -949,8 +949,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)",
-      "build_ms": 445,
-      "run_ms": 522
+      "build_ms": 201,
+      "run_ms": 187
     },
     {
       "id": 204,
@@ -964,8 +964,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "Match(\"a*[é-🦀]🦀a\", \"[\\\\/?a\") expected {\"err\":null,\"matched\":false} got {\"err\":\"syntax error in pattern\",\"matched\":false}",
-      "build_ms": 430,
-      "run_ms": 522
+      "build_ms": 184,
+      "run_ms": 245
     },
     {
       "id": 205,
@@ -979,8 +979,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "Match(\"*[[\\\\]]\", \"-cé]\") expected {\"err\":null,\"matched\":true} got {\"err\":null,\"matched\":false}",
-      "build_ms": 412,
-      "run_ms": 578
+      "build_ms": 405,
+      "run_ms": 363
     },
     {
       "id": 206,
@@ -994,8 +994,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)",
-      "build_ms": 424,
-      "run_ms": 546
+      "build_ms": 291,
+      "run_ms": 212
     },
     {
       "id": 208,
@@ -1009,8 +1009,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "Match(\"[a-c]\", \"\\\\\") expected {\"err\":null,\"matched\":false} got {\"err\":\"syntax error in pattern\",\"matched\":false}",
-      "build_ms": 514,
-      "run_ms": 597
+      "build_ms": 231,
+      "run_ms": 214
     },
     {
       "id": 211,
@@ -1023,8 +1023,8 @@
       "function": "get_esc",
       "status": "survived",
       "detail": "",
-      "build_ms": 480,
-      "run_ms": 979
+      "build_ms": 178,
+      "run_ms": 403
     },
     {
       "id": 215,
@@ -1038,8 +1038,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)",
-      "build_ms": 439,
-      "run_ms": 542
+      "build_ms": 182,
+      "run_ms": 180
     },
     {
       "id": 217,
@@ -1053,8 +1053,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)",
-      "build_ms": 376,
-      "run_ms": 603
+      "build_ms": 145,
+      "run_ms": 180
     },
     {
       "id": 220,
@@ -1068,8 +1068,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "Match(\"é*[]\", \"-\") expected {\"err\":\"syntax error in pattern\",\"matched\":false} got {\"err\":null,\"matched\":false}",
-      "build_ms": 482,
-      "run_ms": 550
+      "build_ms": 175,
+      "run_ms": 211
     },
     {
       "id": 227,
@@ -1083,8 +1083,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)",
-      "build_ms": 505,
-      "run_ms": 618
+      "build_ms": 176,
+      "run_ms": 181
     },
     {
       "id": 228,
@@ -1098,8 +1098,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "Match(\"[a-c]\", \"\\\\\") expected {\"err\":null,\"matched\":false} got {\"err\":null,\"matched\":true}",
-      "build_ms": 520,
-      "run_ms": 606
+      "build_ms": 175,
+      "run_ms": 208
     },
     {
       "id": 229,
@@ -1113,8 +1113,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "Match(\"é*[]\", \"-\") expected {\"err\":\"syntax error in pattern\",\"matched\":false} got {\"err\":null,\"matched\":false}",
-      "build_ms": 507,
-      "run_ms": 564
+      "build_ms": 179,
+      "run_ms": 207
     },
     {
       "id": 238,
@@ -1128,8 +1128,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "Match(\"a*[é-🦀]🦀a\", \"[\\\\/?a\") expected {\"err\":null,\"matched\":false} got {\"err\":\"syntax error in pattern\",\"matched\":false}",
-      "build_ms": 491,
-      "run_ms": 593
+      "build_ms": 175,
+      "run_ms": 209
     },
     {
       "id": 239,
@@ -1143,8 +1143,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "Match(\"a*[é-🦀]🦀a\", \"[\\\\/?a\") expected {\"err\":null,\"matched\":false} got {\"err\":\"syntax error in pattern\",\"matched\":false}",
-      "build_ms": 466,
-      "run_ms": 550
+      "build_ms": 171,
+      "run_ms": 211
     },
     {
       "id": 241,
@@ -1158,8 +1158,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "Match(\"[^/éc[\\\\]]\", \"/\") expected {\"err\":null,\"matched\":false} got {\"err\":null,\"matched\":true}",
-      "build_ms": 495,
-      "run_ms": 559
+      "build_ms": 175,
+      "run_ms": 207
     },
     {
       "id": 248,
@@ -1173,8 +1173,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "Match(\"[a-c]\", \"\\\\\") expected {\"err\":null,\"matched\":false} got {\"err\":null,\"matched\":true}",
-      "build_ms": 499,
-      "run_ms": 573
+      "build_ms": 196,
+      "run_ms": 208
     },
     {
       "id": 250,
@@ -1188,8 +1188,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)",
-      "build_ms": 463,
-      "run_ms": 563
+      "build_ms": 174,
+      "run_ms": 180
     },
     {
       "id": 252,
@@ -1203,8 +1203,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "Match(\"[^a]?\", \"[/\") expected {\"err\":null,\"matched\":false} got {\"err\":null,\"matched\":true}",
-      "build_ms": 445,
-      "run_ms": 576
+      "build_ms": 177,
+      "run_ms": 209
     },
     {
       "id": 253,
@@ -1218,8 +1218,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "Match(\"[^a]?\", \"[/\") expected {\"err\":null,\"matched\":false} got {\"err\":null,\"matched\":true}",
-      "build_ms": 453,
-      "run_ms": 571
+      "build_ms": 179,
+      "run_ms": 209
     },
     {
       "id": 254,
@@ -1232,9 +1232,9 @@
       "function": "match_chunk",
       "status": "timeout",
       "suite": "go-path",
-      "detail": "timed out after 2.8 s",
-      "build_ms": 526,
-      "run_ms": 3338
+      "detail": "timed out after 2.4 s",
+      "build_ms": 185,
+      "run_ms": 2548
     },
     {
       "id": 259,
@@ -1248,8 +1248,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)",
-      "build_ms": 508,
-      "run_ms": 571
+      "build_ms": 235,
+      "run_ms": 183
     },
     {
       "id": 261,
@@ -1263,8 +1263,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "Match(\"🦀]*\", \"a\\\\🦀*\") expected {\"err\":null,\"matched\":false} got {\"err\":null,\"matched\":true}",
-      "build_ms": 476,
-      "run_ms": 591
+      "build_ms": 191,
+      "run_ms": 214
     },
     {
       "id": 263,
@@ -1278,8 +1278,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "Match(\"🦀]*\", \"a\\\\🦀*\") expected {\"err\":null,\"matched\":false} got {\"err\":null,\"matched\":true}",
-      "build_ms": 431,
-      "run_ms": 532
+      "build_ms": 193,
+      "run_ms": 208
     },
     {
       "id": 267,
@@ -1293,8 +1293,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)",
-      "build_ms": 466,
-      "run_ms": 523
+      "build_ms": 175,
+      "run_ms": 182
     },
     {
       "id": 269,
@@ -1308,8 +1308,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "Match(\"*\\\\\", \"\\\\a\\\\éaé\") expected {\"err\":\"syntax error in pattern\",\"matched\":false} got {\"err\":null,\"matched\":true}",
-      "build_ms": 445,
-      "run_ms": 563
+      "build_ms": 175,
+      "run_ms": 207
     },
     {
       "id": 270,
@@ -1323,8 +1323,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "Match(\"?*\", \"c/\") expected {\"err\":null,\"matched\":false} got {\"err\":null,\"matched\":true}",
-      "build_ms": 473,
-      "run_ms": 557
+      "build_ms": 180,
+      "run_ms": 218
     },
     {
       "id": 271,
@@ -1338,8 +1338,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "Match(\"*[^a]\", \"-\") expected {\"err\":null,\"matched\":true} got {\"err\":null,\"matched\":false}",
-      "build_ms": 412,
-      "run_ms": 559
+      "build_ms": 175,
+      "run_ms": 208
     },
     {
       "id": 275,
@@ -1353,8 +1353,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)",
-      "build_ms": 443,
-      "run_ms": 525
+      "build_ms": 173,
+      "run_ms": 180
     },
     {
       "id": 280,
@@ -1368,8 +1368,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)",
-      "build_ms": 454,
-      "run_ms": 526
+      "build_ms": 172,
+      "run_ms": 181
     },
     {
       "id": 281,
@@ -1383,8 +1383,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "Match(\"*c*\", \"é-ca\") expected {\"err\":null,\"matched\":true} got {\"err\":null,\"matched\":false}",
-      "build_ms": 443,
-      "run_ms": 531
+      "build_ms": 173,
+      "run_ms": 208
     },
     {
       "id": 282,
@@ -1398,8 +1398,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "Match(\"*[[\\\\]]\", \"-cé]\") expected {\"err\":null,\"matched\":true} got {\"err\":null,\"matched\":false}",
-      "build_ms": 462,
-      "run_ms": 507
+      "build_ms": 176,
+      "run_ms": 211
     },
     {
       "id": 283,
@@ -1412,9 +1412,9 @@
       "function": "match_",
       "status": "timeout",
       "suite": "go-path",
-      "detail": "timed out after 2.8 s",
-      "build_ms": 426,
-      "run_ms": 3261
+      "detail": "timed out after 2.4 s",
+      "build_ms": 175,
+      "run_ms": 2550
     },
     {
       "id": 285,
@@ -1428,8 +1428,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "Match(\"*/\", \"*/*/\") expected {\"err\":null,\"matched\":false} got {\"err\":null,\"matched\":true}",
-      "build_ms": 503,
-      "run_ms": 526
+      "build_ms": 195,
+      "run_ms": 212
     },
     {
       "id": 286,
@@ -1442,8 +1442,8 @@
       "function": "match_",
       "status": "survived",
       "detail": "",
-      "build_ms": 450,
-      "run_ms": 1052
+      "build_ms": 175,
+      "run_ms": 427
     },
     {
       "id": 291,
@@ -1457,8 +1457,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "Match(\"-\\\\***b\\\\\", \"aa]?--\") expected {\"err\":\"syntax error in pattern\",\"matched\":false} got {\"err\":\"syntax error in pattern\",\"matched\":true}",
-      "build_ms": 468,
-      "run_ms": 539
+      "build_ms": 180,
+      "run_ms": 210
     },
     {
       "id": 296,
@@ -1472,8 +1472,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "Dir(\"🦀b\") expected \".\" got error \"arg 1 must be a string\"",
-      "build_ms": 612,
-      "run_ms": 585
+      "build_ms": 219,
+      "run_ms": 211
     },
     {
       "id": 298,
@@ -1487,8 +1487,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "IsAbs(\"🦀b\") expected false got error \"arg 1 must be a string\"",
-      "build_ms": 560,
-      "run_ms": 543
+      "build_ms": 214,
+      "run_ms": 210
     },
     {
       "id": 300,
@@ -1502,8 +1502,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "Join([\"\",\"\"]) expected \"\" got error \"arg 1 must be an array\"",
-      "build_ms": 527,
-      "run_ms": 590
+      "build_ms": 218,
+      "run_ms": 218
     },
     {
       "id": 302,
@@ -1517,8 +1517,8 @@
       "status": "killed",
       "suite": "go-path",
       "detail": "Match(\"c\", \"-*é🦀\") expected {\"err\":null,\"matched\":false} got {\"err\":null,\"matched\":true}",
-      "build_ms": 585,
-      "run_ms": 540
+      "build_ms": 227,
+      "run_ms": 211
     },
     {
       "id": 306,
@@ -1532,8 +1532,8 @@
       "status": "killed",
       "suite": "ruby-shellwords",
       "detail": "shelljoin([\"9Z\",\" _\\\"\\\"\"]) expected \"9Z \\\\ _\\\\\\\"\\\\\\\"\" got error \"arg 1 must be an array\"",
-      "build_ms": 562,
-      "run_ms": 443
+      "build_ms": 219,
+      "run_ms": 163
     },
     {
       "id": 308,
@@ -1547,8 +1547,8 @@
       "status": "killed",
       "suite": "php-text",
       "detail": "similar_text(\"Honeyman\", \"ééA AcBéé\") expected [0,0.0] got [8,100.0]",
-      "build_ms": 558,
-      "run_ms": 684
+      "build_ms": 211,
+      "run_ms": 259
     },
     {
       "id": 309,
@@ -1562,8 +1562,8 @@
       "status": "killed",
       "suite": "php-text",
       "detail": "similar_text(\"Honeyman\", \"ééA AcBéé\") expected [0,0.0] got error \"arg 2 must be a string\"",
-      "build_ms": 566,
-      "run_ms": 639
+      "build_ms": 209,
+      "run_ms": 255
     },
     {
       "id": 317,
@@ -1577,8 +1577,8 @@
       "status": "killed",
       "suite": "php-text",
       "detail": "levenshtein(\"\", \"ab \", 5, 2, 5) expected 15 got 6",
-      "build_ms": 597,
-      "run_ms": 671
+      "build_ms": 217,
+      "run_ms": 253
     },
     {
       "id": 319,
@@ -1592,8 +1592,8 @@
       "status": "killed",
       "suite": "php-text",
       "detail": "levenshtein(\"cébAaéBbc\", \" bcA\", 5, 2, 3) expected 27 got 30",
-      "build_ms": 534,
-      "run_ms": 717
+      "build_ms": 217,
+      "run_ms": 251
     },
     {
       "id": 326,
@@ -1607,8 +1607,8 @@
       "status": "killed",
       "suite": "php-text",
       "detail": "levenshtein(\"B  BAA\", \"cbéacBé c\") expected 10 got 9",
-      "build_ms": 660,
-      "run_ms": 675
+      "build_ms": 211,
+      "run_ms": 252
     },
     {
       "id": 332,
@@ -1621,8 +1621,8 @@
       "function": "call",
       "status": "survived",
       "detail": "",
-      "build_ms": 572,
-      "run_ms": 960
+      "build_ms": 212,
+      "run_ms": 420
     },
     {
       "id": 333,
@@ -1635,8 +1635,8 @@
       "function": "call",
       "status": "survived",
       "detail": "",
-      "build_ms": 538,
-      "run_ms": 1094
+      "build_ms": 217,
+      "run_ms": 421
     },
     {
       "id": 334,
@@ -1650,8 +1650,8 @@
       "status": "killed",
       "suite": "py-colorsys",
       "detail": "hsv_to_rgb(0.0, 1.1278065330124853, 0.4982669737130139) expected [0.4982669737130139,-0.06368177442488349,-0.0636817744248834… got [0.4982669737130139,0.4982669737130139,0.4982669737130139]",
-      "build_ms": 572,
-      "run_ms": 1035
+      "build_ms": 219,
+      "run_ms": 392
     },
     {
       "id": 335,
@@ -1664,8 +1664,8 @@
       "function": "call",
       "status": "survived",
       "detail": "",
-      "build_ms": 593,
-      "run_ms": 948
+      "build_ms": 213,
+      "run_ms": 409
     },
     {
       "id": 339,
@@ -1679,8 +1679,8 @@
       "status": "killed",
       "suite": "py-colorsys",
       "detail": "rgb_to_hsv(1e-09, 0.6182397291951174, 0.6969347214189263) expected [0.5188193121292874,0.9999999985651454,0.6969347214189263] got [0.5,0.9999999983825045,0.6182397291951174]",
-      "build_ms": 576,
-      "run_ms": 955
+      "build_ms": 226,
+      "run_ms": 386
     },
     {
       "id": 340,
@@ -1694,8 +1694,8 @@
       "status": "killed",
       "suite": "py-colorsys",
       "detail": "rgb_to_hsv(1e-09, 0.6182397291951174, 0.6969347214189263) expected [0.5188193121292874,0.9999999985651454,0.6969347214189263] got error \"TypeError: missing argument 3\"",
-      "build_ms": 559,
-      "run_ms": 929
+      "build_ms": 210,
+      "run_ms": 332
     },
     {
       "id": 348,
@@ -1708,8 +1708,8 @@
       "function": "call",
       "status": "survived",
       "detail": "",
-      "build_ms": 534,
-      "run_ms": 1012
+      "build_ms": 208,
+      "run_ms": 400
     },
     {
       "id": 350,
@@ -1723,8 +1723,8 @@
       "status": "killed",
       "suite": "c-zlib",
       "detail": "crc32(1, \"d0cbcae8aa721cb0848e487c19bf80\") expected 3138553362 got error \"ValueError: unknown fn: crc32\"",
-      "build_ms": 557,
-      "run_ms": 218
+      "build_ms": 213,
+      "run_ms": 76
     },
     {
       "id": 351,
@@ -1738,8 +1738,8 @@
       "status": "killed",
       "suite": "c-zlib",
       "detail": "adler32(4294967295, \"d064d7\") expected 71762457 got error \"ValueError: unknown fn: adler32\"",
-      "build_ms": 537,
-      "run_ms": 128
+      "build_ms": 208,
+      "run_ms": 39
     },
     {
       "id": 359,
@@ -1752,8 +1752,8 @@
       "function": "call",
       "status": "survived",
       "detail": "",
-      "build_ms": 578,
-      "run_ms": 940
+      "build_ms": 233,
+      "run_ms": 399
     },
     {
       "id": 361,
@@ -1767,8 +1767,8 @@
       "status": "killed",
       "suite": "c-zlib",
       "detail": "adler32(4294967295, \"d064d7\") expected 71762457 got error \"ValueError: data must be an even-length hex string\"",
-      "build_ms": 565,
-      "run_ms": 117
+      "build_ms": 253,
+      "run_ms": 42
     },
     {
       "id": 365,
@@ -1782,8 +1782,8 @@
       "status": "killed",
       "suite": "c-zlib",
       "detail": "driver crashed: driver `./.rra/mutants/target/release/ports-driver c-zlib`: writing requests: Broken pipe (os error 32)",
-      "build_ms": 555,
-      "run_ms": 117
+      "build_ms": 216,
+      "run_ms": 14
     },
     {
       "id": 366,
@@ -1797,8 +1797,8 @@
       "status": "killed",
       "suite": "c-zlib",
       "detail": "adler32(4294967295, \"d064d7\") expected 71762457 got 36569410",
-      "build_ms": 601,
-      "run_ms": 360
+      "build_ms": 212,
+      "run_ms": 113
     },
     {
       "id": 367,
@@ -1812,8 +1812,8 @@
       "status": "killed",
       "suite": "c-zlib",
       "detail": "adler32(4294967295, \"d064d7\") expected 71762457 got 57672002",
-      "build_ms": 742,
-      "run_ms": 428
+      "build_ms": 210,
+      "run_ms": 156
     },
     {
       "id": 368,
@@ -1827,8 +1827,8 @@
       "status": "killed",
       "suite": "c-zlib",
       "detail": "driver crashed: driver `./.rra/mutants/target/release/ports-driver c-zlib`: writing requests: Broken pipe (os error 32)",
-      "build_ms": 530,
-      "run_ms": 133
+      "build_ms": 175,
+      "run_ms": 13
     },
     {
       "id": 370,
@@ -1842,8 +1842,8 @@
       "status": "killed",
       "suite": "c-zlib",
       "detail": "driver crashed: driver `./.rra/mutants/target/release/ports-driver c-zlib`: writing requests: Broken pipe (os error 32)",
-      "build_ms": 589,
-      "run_ms": 115
+      "build_ms": 193,
+      "run_ms": 14
     },
     {
       "id": 371,
@@ -1857,8 +1857,8 @@
       "status": "killed",
       "suite": "c-zlib",
       "detail": "driver crashed: driver `./.rra/mutants/target/release/ports-driver c-zlib`: writing requests: Broken pipe (os error 32)",
-      "build_ms": 564,
-      "run_ms": 127
+      "build_ms": 189,
+      "run_ms": 14
     },
     {
       "id": 372,
@@ -1872,8 +1872,8 @@
       "status": "killed",
       "suite": "c-zlib",
       "detail": "adler32(4294967295, \"d064d7\") expected 71762457 got 7864366",
-      "build_ms": 597,
-      "run_ms": 382
+      "build_ms": 178,
+      "run_ms": 123
     },
     {
       "id": 373,
@@ -1887,8 +1887,8 @@
       "status": "killed",
       "suite": "c-zlib",
       "detail": "driver crashed: driver `./.rra/mutants/target/release/ports-driver c-zlib`: writing requests: Broken pipe (os error 32)",
-      "build_ms": 549,
-      "run_ms": 107
+      "build_ms": 179,
+      "run_ms": 13
     },
     {
       "id": 375,
@@ -1902,8 +1902,8 @@
       "status": "killed",
       "suite": "c-zlib",
       "detail": "adler32(4294967295, \"d064d7\") expected 71762457 got 75956793",
-      "build_ms": 578,
-      "run_ms": 410
+      "build_ms": 177,
+      "run_ms": 151
     },
     {
       "id": 376,
@@ -1916,8 +1916,8 @@
       "function": "call",
       "status": "survived",
       "detail": "",
-      "build_ms": 559,
-      "run_ms": 1076
+      "build_ms": 172,
+      "run_ms": 399
     },
     {
       "id": 380,
@@ -1930,8 +1930,8 @@
       "function": "similar_str",
       "status": "survived",
       "detail": "",
-      "build_ms": 744,
-      "run_ms": 1029
+      "build_ms": 175,
+      "run_ms": 412
     },
     {
       "id": 381,
@@ -1945,8 +1945,8 @@
       "status": "killed",
       "suite": "php-text",
       "detail": "similar_text(\"B  BAA\", \"cbéacBé c\") expected [2,23.529411764705884] got [1,11.764705882352942]",
-      "build_ms": 402,
-      "run_ms": 720
+      "build_ms": 171,
+      "run_ms": 258
     },
     {
       "id": 390,
@@ -1960,8 +1960,8 @@
       "status": "killed",
       "suite": "php-text",
       "detail": "driver crashed: driver `./.rra/mutants/target/release/ports-driver php-text`: writing requests: Broken pipe (os error 32)",
-      "build_ms": 399,
-      "run_ms": 673
+      "build_ms": 164,
+      "run_ms": 217
     },
     {
       "id": 394,
@@ -1974,9 +1974,9 @@
       "function": "similar_str",
       "status": "timeout",
       "suite": "php-text",
-      "detail": "timed out after 2.9 s",
-      "build_ms": 404,
-      "run_ms": 3457
+      "detail": "timed out after 2.4 s",
+      "build_ms": 163,
+      "run_ms": 2612
     },
     {
       "id": 396,
@@ -1990,8 +1990,8 @@
       "status": "killed",
       "suite": "php-text",
       "detail": "similar_text(\"B  BAA\", \"cbéacBé c\") expected [2,23.529411764705884] got [1,11.764705882352942]",
-      "build_ms": 415,
-      "run_ms": 653
+      "build_ms": 173,
+      "run_ms": 258
     },
     {
       "id": 405,
@@ -2004,8 +2004,8 @@
       "function": "similar_char",
       "status": "survived",
       "detail": "",
-      "build_ms": 452,
-      "run_ms": 1046
+      "build_ms": 164,
+      "run_ms": 407
     },
     {
       "id": 407,
@@ -2018,8 +2018,8 @@
       "function": "similar_char",
       "status": "survived",
       "detail": "",
-      "build_ms": 416,
-      "run_ms": 980
+      "build_ms": 164,
+      "run_ms": 397
     },
     {
       "id": 414,
@@ -2032,8 +2032,8 @@
       "function": "similar_char",
       "status": "survived",
       "detail": "",
-      "build_ms": 497,
-      "run_ms": 1071
+      "build_ms": 164,
+      "run_ms": 441
     },
     {
       "id": 419,
@@ -2047,8 +2047,8 @@
       "status": "killed",
       "suite": "php-text",
       "detail": "driver crashed: driver `./.rra/mutants/target/release/ports-driver php-text`: writing requests: Broken pipe (os error 32)",
-      "build_ms": 421,
-      "run_ms": 707
+      "build_ms": 166,
+      "run_ms": 219
     },
     {
       "id": 420,
@@ -2062,8 +2062,8 @@
       "status": "killed",
       "suite": "php-text",
       "detail": "similar_text(\"ééAab\", \"ABéé \") expected [4,57.142857142857146] got [0,0.0]",
-      "build_ms": 447,
-      "run_ms": 629
+      "build_ms": 162,
+      "run_ms": 251
     },
     {
       "id": 425,
@@ -2077,8 +2077,8 @@
       "status": "killed",
       "suite": "php-text",
       "detail": "driver crashed: driver `./.rra/mutants/target/release/ports-driver php-text`: writing requests: Broken pipe (os error 32)",
-      "build_ms": 404,
-      "run_ms": 671
+      "build_ms": 165,
+      "run_ms": 223
     },
     {
       "id": 427,
@@ -2092,8 +2092,8 @@
       "status": "killed",
       "suite": "php-text",
       "detail": "levenshtein(\"cébAaéBbc\", \" bcA\", 5, 2, 3) expected 27 got 26",
-      "build_ms": 400,
-      "run_ms": 627
+      "build_ms": 175,
+      "run_ms": 257
     },
     {
       "id": 428,
@@ -2107,8 +2107,8 @@
       "status": "killed",
       "suite": "php-text",
       "detail": "levenshtein(\"Honeyman\", \"ééA AcBéé\") expected 13 got 5",
-      "build_ms": 426,
-      "run_ms": 666
+      "build_ms": 180,
+      "run_ms": 254
     },
     {
       "id": 430,
@@ -2122,8 +2122,8 @@
       "status": "killed",
       "suite": "php-text",
       "detail": "levenshtein(\"Honeyman\", \"ééA AcBéé\") expected 13 got 5",
-      "build_ms": 414,
-      "run_ms": 645
+      "build_ms": 173,
+      "run_ms": 257
     },
     {
       "id": 433,
@@ -2137,8 +2137,8 @@
       "status": "killed",
       "suite": "php-text",
       "detail": "levenshtein(\"é abaAccé\", \" Aa\") expected 9 got 11",
-      "build_ms": 445,
-      "run_ms": 664
+      "build_ms": 165,
+      "run_ms": 252
     },
     {
       "id": 435,
@@ -2152,8 +2152,8 @@
       "status": "killed",
       "suite": "php-text",
       "detail": "levenshtein(\"Honeyman\", \"ééA AcBéé\") expected 13 got 5",
-      "build_ms": 408,
-      "run_ms": 660
+      "build_ms": 160,
+      "run_ms": 256
     },
     {
       "id": 436,
@@ -2166,8 +2166,8 @@
       "function": "levenshtein",
       "status": "survived",
       "detail": "",
-      "build_ms": 419,
-      "run_ms": 1096
+      "build_ms": 160,
+      "run_ms": 393
     },
     {
       "id": 437,
@@ -2181,8 +2181,8 @@
       "status": "killed",
       "suite": "php-text",
       "detail": "levenshtein(\"Honeyman\", \"ééA AcBéé\") expected 13 got -5",
-      "build_ms": 412,
-      "run_ms": 681
+      "build_ms": 162,
+      "run_ms": 258
     },
     {
       "id": 438,
@@ -2195,8 +2195,8 @@
       "function": "levenshtein",
       "status": "survived",
       "detail": "",
-      "build_ms": 419,
-      "run_ms": 1059
+      "build_ms": 206,
+      "run_ms": 397
     },
     {
       "id": 439,
@@ -2210,8 +2210,8 @@
       "status": "killed",
       "suite": "php-text",
       "detail": "driver crashed: driver `./.rra/mutants/target/release/ports-driver php-text`: writing requests: Broken pipe (os error 32)",
-      "build_ms": 425,
-      "run_ms": 679
+      "build_ms": 166,
+      "run_ms": 215
     },
     {
       "id": 440,
@@ -2225,8 +2225,8 @@
       "status": "killed",
       "suite": "php-text",
       "detail": "levenshtein(\"B  BAA\", \"cbéacBé c\") expected 10 got 11",
-      "build_ms": 494,
-      "run_ms": 747
+      "build_ms": 160,
+      "run_ms": 254
     },
     {
       "id": 442,
@@ -2239,8 +2239,8 @@
       "function": "soundex",
       "status": "survived",
       "detail": "",
-      "build_ms": 426,
-      "run_ms": 1040
+      "build_ms": 161,
+      "run_ms": 394
     },
     {
       "id": 443,
@@ -2253,8 +2253,8 @@
       "function": "soundex",
       "status": "survived",
       "detail": "",
-      "build_ms": 440,
-      "run_ms": 964
+      "build_ms": 161,
+      "run_ms": 394
     },
     {
       "id": 444,
@@ -2267,8 +2267,8 @@
       "function": "soundex",
       "status": "survived",
       "detail": "",
-      "build_ms": 415,
-      "run_ms": 1055
+      "build_ms": 163,
+      "run_ms": 394
     },
     {
       "id": 448,
@@ -2282,8 +2282,8 @@
       "status": "killed",
       "suite": "php-text",
       "detail": "soundex(\"Ashcraft\") expected \"A226\" got \"A2261\"",
-      "build_ms": 400,
-      "run_ms": 618
+      "build_ms": 170,
+      "run_ms": 254
     },
     {
       "id": 452,
@@ -2297,8 +2297,8 @@
       "status": "killed",
       "suite": "php-text",
       "detail": "soundex(\"Hello\") expected \"H400\" got \"H000\"",
-      "build_ms": 400,
-      "run_ms": 676
+      "build_ms": 162,
+      "run_ms": 252
     },
     {
       "id": 454,
@@ -2312,8 +2312,8 @@
       "status": "killed",
       "suite": "php-text",
       "detail": "soundex(\"Hello\") expected \"H400\" got \"H4\\u00000\"",
-      "build_ms": 454,
-      "run_ms": 626
+      "build_ms": 162,
+      "run_ms": 254
     },
     {
       "id": 461,
@@ -2326,8 +2326,8 @@
       "function": "py_mod",
       "status": "survived",
       "detail": "",
-      "build_ms": 478,
-      "run_ms": 993
+      "build_ms": 215,
+      "run_ms": 394
     },
     {
       "id": 463,
@@ -2341,8 +2341,8 @@
       "status": "killed",
       "suite": "py-colorsys",
       "detail": "rgb_to_hsv(1e-09, 0.6182397291951174, 0.6969347214189263) expected [0.5188193121292874,0.9999999985651454,0.6969347214189263] got error \"ZeroDivisionError: float division by zero\"",
-      "build_ms": 456,
-      "run_ms": 806
+      "build_ms": 158,
+      "run_ms": 358
     },
     {
       "id": 466,
@@ -2355,8 +2355,8 @@
       "function": "py_min",
       "status": "survived",
       "detail": "",
-      "build_ms": 461,
-      "run_ms": 1019
+      "build_ms": 173,
+      "run_ms": 400
     },
     {
       "id": 469,
@@ -2370,8 +2370,8 @@
       "status": "killed",
       "suite": "py-colorsys",
       "detail": "rgb_to_yiq(0.1391997804539165, 0.6789423856299466, 0.7308746209205794) expected [0.5227321499591071,-0.34001242059343856,-0.0987571242682878… got [0.3619397333565797,-0.26443998479025066,0.04434812650796155…",
-      "build_ms": 449,
-      "run_ms": 1053
+      "build_ms": 157,
+      "run_ms": 392
     },
     {
       "id": 470,
@@ -2385,8 +2385,8 @@
       "status": "killed",
       "suite": "py-colorsys",
       "detail": "rgb_to_yiq(0.1391997804539165, 0.6789423856299466, 0.7308746209205794) expected [0.5227321499591071,-0.34001242059343856,-0.0987571242682878… got [0.5227321499591071,0.4336311613460399,-0.09875712426828784]",
-      "build_ms": 387,
-      "run_ms": 1007
+      "build_ms": 184,
+      "run_ms": 400
     },
     {
       "id": 471,
@@ -2400,8 +2400,8 @@
       "status": "killed",
       "suite": "py-colorsys",
       "detail": "rgb_to_yiq(0.1391997804539165, 0.6789423856299466, 0.7308746209205794) expected [0.5227321499591071,-0.34001242059343856,-0.0987571242682878… got [0.5227321499591071,-0.2276154862742435,-0.09875712426828784…",
-      "build_ms": 420,
-      "run_ms": 907
+      "build_ms": 166,
+      "run_ms": 398
     },
     {
       "id": 472,
@@ -2415,8 +2415,8 @@
       "status": "killed",
       "suite": "py-colorsys",
       "detail": "rgb_to_yiq(0.1391997804539165, 0.6789423856299466, 0.7308746209205794) expected [0.5227321499591071,-0.34001242059343856,-0.0987571242682878… got [0.5227321499591071,-0.6222877815713563,-0.09875712426828784…",
-      "build_ms": 385,
-      "run_ms": 1008
+      "build_ms": 160,
+      "run_ms": 398
     },
     {
       "id": 480,
@@ -2430,8 +2430,8 @@
       "status": "killed",
       "suite": "py-colorsys",
       "detail": "yiq_to_rgb(-0.0, 0.9202798470109053, 0.1324786822443842) expected [0.9540045761673324,0.0,0.0] got [0.9540045761673324,0.1686660166112559,0.0]",
-      "build_ms": 390,
-      "run_ms": 874
+      "build_ms": 156,
+      "run_ms": 390
     },
     {
       "id": 483,
@@ -2445,8 +2445,8 @@
       "status": "killed",
       "suite": "py-colorsys",
       "detail": "yiq_to_rgb(0.999999999999, 1.1560228327110016, 0.3496937150379302) expected [1.0,0.4600420316329603,0.3161256106844217] got [1.0,0.4600420316329603,0.0]",
-      "build_ms": 438,
-      "run_ms": 953
+      "build_ms": 156,
+      "run_ms": 385
     },
     {
       "id": 488,
@@ -2460,8 +2460,8 @@
       "status": "killed",
       "suite": "py-colorsys",
       "detail": "rgb_to_hls(1.1617417019337934, 1.0584233348779477, 0.11291690425590939) expected [0.15024855004626855,0.6373293030948515,1.4459740015226392] got [0.1830847832870648,0.6373293030948515,1.4459740015226392]",
-      "build_ms": 413,
-      "run_ms": 969
+      "build_ms": 155,
+      "run_ms": 387
     },
     {
       "id": 493,
@@ -2475,8 +2475,8 @@
       "status": "killed",
       "suite": "py-colorsys",
       "detail": "rgb_to_hsv(1e-09, 0.6182397291951174, 0.6969347214189263) expected [0.5188193121292874,0.9999999985651454,0.6969347214189263] got [0.8521526454626208,0.9999999985651454,0.6969347214189263]",
-      "build_ms": 404,
-      "run_ms": 905
+      "build_ms": 156,
+      "run_ms": 388
     },
     {
       "id": 497,
@@ -2490,8 +2490,8 @@
       "status": "killed",
       "suite": "py-colorsys",
       "detail": "rgb_to_hls(0.3333333333333333, 0.5277350681355293, 0.6666666666666666) expected [0.5694657992655686,0.5,0.3333333333333333] got [0.5694657992655686,0.5,0.33333333333333326]",
-      "build_ms": 393,
-      "run_ms": 943
+      "build_ms": 162,
+      "run_ms": 387
     },
     {
       "id": 504,
@@ -2504,8 +2504,8 @@
       "function": "v",
       "status": "survived",
       "detail": "",
-      "build_ms": 454,
-      "run_ms": 933
+      "build_ms": 157,
+      "run_ms": 413
     },
     {
       "id": 507,
@@ -2519,8 +2519,8 @@
       "status": "killed",
       "suite": "py-colorsys",
       "detail": "hls_to_rgb(0.8691310034143171, 0.16666666666666666, 0.19216770473000205) expected [0.19869461745500033,0.13463871587833298,0.18493630526671123… got [0.19869461745500033,0.13463871587833298,0.5967883391032935]",
-      "build_ms": 384,
-      "run_ms": 882
+      "build_ms": 161,
+      "run_ms": 389
     },
     {
       "id": 511,
@@ -2534,8 +2534,8 @@
       "status": "killed",
       "suite": "py-colorsys",
       "detail": "hls_to_rgb(1e-09, 0.8478932809988842, -0.0005304644922892732) expected [0.8478125937854155,0.8479739682113846,0.8479739682123528] got [0.848873522769994,0.8469130392395373,0.8469130392277744]",
-      "build_ms": 386,
-      "run_ms": 908
+      "build_ms": 161,
+      "run_ms": 394
     },
     {
       "id": 513,
@@ -2549,8 +2549,8 @@
       "status": "killed",
       "suite": "py-colorsys",
       "detail": "hls_to_rgb(1e-09, 0.8478932809988842, -0.0005304644922892732) expected [0.8478125937854155,0.8479739682113846,0.8479739682123528] got [0.8478125937854155,2.543599145608465,2.543599155783184]",
-      "build_ms": 409,
-      "run_ms": 992
+      "build_ms": 155,
+      "run_ms": 387
     },
     {
       "id": 517,
@@ -2564,8 +2564,8 @@
       "status": "killed",
       "suite": "py-colorsys",
       "detail": "rgb_to_hsv(1e-09, 0.6182397291951174, 0.6969347214189263) expected [0.5188193121292874,0.9999999985651454,0.6969347214189263] got [0.0,0.0,0.6969347214189263]",
-      "build_ms": 430,
-      "run_ms": 1020
+      "build_ms": 155,
+      "run_ms": 382
     },
     {
       "id": 518,
@@ -2579,8 +2579,8 @@
       "status": "killed",
       "suite": "py-colorsys",
       "detail": "hsv_to_rgb(0.8975155835461268, 0.1095076980360365, 0.611869733678631) expected [0.611869733678631,0.5448652876455613,0.5860667569546464] got [0.611869733678631,0.611869733678631,0.611869733678631]",
-      "build_ms": 396,
-      "run_ms": 843
+      "build_ms": 157,
+      "run_ms": 391
     },
     {
       "id": 520,
@@ -2594,8 +2594,8 @@
       "status": "killed",
       "suite": "py-colorsys",
       "detail": "hsv_to_rgb(0.8975155835461268, 0.1095076980360365, 0.611869733678631) expected [0.611869733678631,0.5448652876455613,0.5860667569546464] got [0.611869733678631,0.5448652876455613,-0.08397770337604933]",
-      "build_ms": 439,
-      "run_ms": 947
+      "build_ms": 176,
+      "run_ms": 392
     },
     {
       "id": 523,
@@ -2609,8 +2609,8 @@
       "status": "killed",
       "suite": "py-colorsys",
       "detail": "hsv_to_rgb(1.0, 0.3333333333333333, 0.09314647022259903) expected [0.09314647022259903,0.06209764681506603,0.06209764681506603… got [0.09314647022259903,0.12419529363013204,0.06209764681506603…",
-      "build_ms": 406,
-      "run_ms": 924
+      "build_ms": 158,
+      "run_ms": 388
     },
     {
       "id": 531,
@@ -2624,8 +2624,8 @@
       "status": "killed",
       "suite": "py-colorsys",
       "detail": "hsv_to_rgb(0.7016557261952103, 0.3333333333333333, 0.7286213748985779) expected [0.53673513658591,0.48574758326571865,0.7286213748985779] got [0.48574758326571865,0.6776338215783866,0.7286213748985779]",
-      "build_ms": 392,
-      "run_ms": 988
+      "build_ms": 170,
+      "run_ms": 407
     },
     {
       "id": 532,
@@ -2639,8 +2639,8 @@
       "status": "killed",
       "suite": "py-colorsys",
       "detail": "hsv_to_rgb(0.7016557261952103, 0.3333333333333333, 0.7286213748985779) expected [0.53673513658591,0.48574758326571865,0.7286213748985779] got [0.7286213748985779,0.48574758326571865,0.6776338215783866]",
-      "build_ms": 450,
-      "run_ms": 893
+      "build_ms": 157,
+      "run_ms": 389
     },
     {
       "id": 533,
@@ -2654,8 +2654,8 @@
       "status": "killed",
       "suite": "py-colorsys",
       "detail": "hsv_to_rgb(0.8975155835461268, 0.1095076980360365, 0.611869733678631) expected [0.611869733678631,0.5448652876455613,0.5860667569546464] got [0.5706682643695459,0.5448652876455613,0.611869733678631]",
-      "build_ms": 423,
-      "run_ms": 995
+      "build_ms": 159,
+      "run_ms": 388
     },
     {
       "id": 540,
@@ -2669,8 +2669,8 @@
       "status": "killed",
       "suite": "ruby-shellwords",
       "detail": "shellsplit(\"\\\\'\\t\\t\\u0000\\\\'{$b}\\\\'\") expected [\"'\",\"\\u0000'{$b}'\"] got [\"'\",\"'{$b}'\"]",
-      "build_ms": 539,
-      "run_ms": 438
+      "build_ms": 183,
+      "run_ms": 161
     },
     {
       "id": 544,
@@ -2684,8 +2684,8 @@
       "status": "killed",
       "suite": "ruby-shellwords",
       "detail": "shellsplit(\"\\\\'''b\\\\c\\t{}`''\") expected [\"'bc\",\"{}`\"] got error \"ArgumentError: Unmatched quote: \\\"\\\\\\\\'''b\\\\\\\\c\\\\t{}`…",
-      "build_ms": 492,
-      "run_ms": 477
+      "build_ms": 179,
+      "run_ms": 164
     },
     {
       "id": 549,
@@ -2699,8 +2699,8 @@
       "status": "killed",
       "suite": "ruby-shellwords",
       "detail": "driver crashed: driver `./.rra/mutants/target/release/ports-driver ruby-shellwords`: writing requests: Broken pipe (os error 32)",
-      "build_ms": 473,
-      "run_ms": 455
+      "build_ms": 177,
+      "run_ms": 137
     },
     {
       "id": 552,
@@ -2714,8 +2714,8 @@
       "status": "killed",
       "suite": "ruby-shellwords",
       "detail": "shellsplit(\"`'\\\\'\\\\\\\"\") expected [\"`\\\\\\\"\"] got error \"ArgumentError: Unmatched quote: \\\"`'\\\\\\\\'\\\\\\\\\\\\\\\"\\\"\"",
-      "build_ms": 440,
-      "run_ms": 477
+      "build_ms": 177,
+      "run_ms": 161
     },
     {
       "id": 554,
@@ -2729,8 +2729,8 @@
       "status": "killed",
       "suite": "ruby-shellwords",
       "detail": "driver crashed: driver `./.rra/mutants/target/release/ports-driver ruby-shellwords`: writing requests: Broken pipe (os error 32)",
-      "build_ms": 526,
-      "run_ms": 459
+      "build_ms": 176,
+      "run_ms": 132
     },
     {
       "id": 555,
@@ -2744,8 +2744,8 @@
       "status": "killed",
       "suite": "ruby-shellwords",
       "detail": "shellsplit(\"\\\"\\\"🦀\\\\\") expected [\"🦀\\\\\"] got error \"ArgumentError: Unmatched quote: \\\"\\\\\\\"\\\\\\\"\\\\u{1F980}\\…",
-      "build_ms": 460,
-      "run_ms": 496
+      "build_ms": 176,
+      "run_ms": 162
     },
     {
       "id": 561,
@@ -2758,8 +2758,8 @@
       "function": "shellsplit",
       "status": "survived",
       "detail": "",
-      "build_ms": 484,
-      "run_ms": 954
+      "build_ms": 177,
+      "run_ms": 414
     },
     {
       "id": 567,
@@ -2772,9 +2772,9 @@
       "function": "shellsplit",
       "status": "timeout",
       "suite": "ruby-shellwords",
-      "detail": "timed out after 2.7 s",
-      "build_ms": 438,
-      "run_ms": 3079
+      "detail": "timed out after 2.3 s",
+      "build_ms": 179,
+      "run_ms": 2442
     },
     {
       "id": 568,
@@ -2788,8 +2788,8 @@
       "status": "killed",
       "suite": "ruby-shellwords",
       "detail": "shellsplit(\"`$`\\\"\\\"\\\"\\\\\\\"}\\\"\\\"\\t\") expected error \"ArgumentError: Unmatched quote: \\\"`$`\\\\\\\"\\\\\\\"\\\\\\\"\\\\\\\\… got [\"`$`\\\"}\\\"\"]",
-      "build_ms": 449,
-      "run_ms": 423
+      "build_ms": 179,
+      "run_ms": 163
     },
     {
       "id": 575,
@@ -2803,8 +2803,8 @@
       "status": "killed",
       "suite": "ruby-shellwords",
       "detail": "shellsplit(\"\\\"  b{\\\\\\\"\\\"\") expected [\"  b{\\\"\"] got [\"  b\\\\\\\"\"]",
-      "build_ms": 458,
-      "run_ms": 445
+      "build_ms": 176,
+      "run_ms": 161
     },
     {
       "id": 576,
@@ -2818,8 +2818,8 @@
       "status": "killed",
       "suite": "ruby-shellwords",
       "detail": "driver crashed: driver `./.rra/mutants/target/release/ports-driver ruby-shellwords`: writing requests: Broken pipe (os error 32)",
-      "build_ms": 455,
-      "run_ms": 482
+      "build_ms": 184,
+      "run_ms": 133
     },
     {
       "id": 578,
@@ -2832,8 +2832,8 @@
       "function": "shellsplit",
       "status": "survived",
       "detail": "",
-      "build_ms": 459,
-      "run_ms": 951
+      "build_ms": 175,
+      "run_ms": 410
     },
     {
       "id": 580,
@@ -2846,8 +2846,8 @@
       "function": "shellsplit",
       "status": "survived",
       "detail": "",
-      "build_ms": 513,
-      "run_ms": 1044
+      "build_ms": 191,
+      "run_ms": 399
     },
     {
       "id": 581,
@@ -2861,8 +2861,8 @@
       "status": "killed",
       "suite": "ruby-shellwords",
       "detail": "driver crashed: driver `./.rra/mutants/target/release/ports-driver ruby-shellwords`: writing requests: Broken pipe (os error 32)",
-      "build_ms": 473,
-      "run_ms": 477
+      "build_ms": 181,
+      "run_ms": 133
     },
     {
       "id": 589,
@@ -2875,9 +2875,9 @@
       "function": "shellsplit",
       "status": "timeout",
       "suite": "ruby-shellwords",
-      "detail": "timed out after 2.7 s",
-      "build_ms": 448,
-      "run_ms": 3210
+      "detail": "timed out after 2.3 s",
+      "build_ms": 179,
+      "run_ms": 2451
     },
     {
       "id": 590,
@@ -2891,8 +2891,8 @@
       "status": "killed",
       "suite": "ruby-shellwords",
       "detail": "shellsplit(\"\\\"  b{\\\\\\\"\\\"\") expected [\"  b{\\\"\"] got [\" b\\\"\"]",
-      "build_ms": 521,
-      "run_ms": 515
+      "build_ms": 199,
+      "run_ms": 170
     },
     {
       "id": 593,
@@ -2906,8 +2906,8 @@
       "status": "killed",
       "suite": "ruby-shellwords",
       "detail": "shellsplit(\"}  \\\"\\\"'a\") expected error \"ArgumentError: Unmatched quote: \\\"}  \\\\\\\"\\\\\\\"'a\\\"\" got [\"}\",\"a\"]",
-      "build_ms": 478,
-      "run_ms": 421
+      "build_ms": 186,
+      "run_ms": 174
     },
     {
       "id": 594,
@@ -2921,8 +2921,8 @@
       "status": "killed",
       "suite": "ruby-shellwords",
       "detail": "driver crashed: driver `./.rra/mutants/target/release/ports-driver ruby-shellwords`: writing requests: Broken pipe (os error 32)",
-      "build_ms": 486,
-      "run_ms": 444
+      "build_ms": 195,
+      "run_ms": 133
     },
     {
       "id": 596,
@@ -2936,8 +2936,8 @@
       "status": "killed",
       "suite": "ruby-shellwords",
       "detail": "shellsplit(\"\\\\\\n\\n\\\\\\\"\") expected [\"\\\\\\n\",\"\\\"\"] got error \"ArgumentError: Unmatched quote: \\\"\\\\\\\\\\\\n\\\\n\\\\\\\\\\\\\\\"\\…",
-      "build_ms": 473,
-      "run_ms": 432
+      "build_ms": 180,
+      "run_ms": 162
     },
     {
       "id": 598,
@@ -2951,8 +2951,8 @@
       "status": "killed",
       "suite": "ruby-shellwords",
       "detail": "driver crashed: driver `./.rra/mutants/target/release/ports-driver ruby-shellwords`: writing requests: Broken pipe (os error 32)",
-      "build_ms": 504,
-      "run_ms": 441
+      "build_ms": 178,
+      "run_ms": 131
     },
     {
       "id": 607,
@@ -2966,8 +2966,8 @@
       "status": "killed",
       "suite": "ruby-shellwords",
       "detail": "shellsplit(\"\\\"\\\"🦀\\\\\") expected [\"🦀\\\\\"] got []",
-      "build_ms": 423,
-      "run_ms": 452
+      "build_ms": 177,
+      "run_ms": 161
     },
     {
       "id": 609,
@@ -2981,8 +2981,8 @@
       "status": "killed",
       "suite": "ruby-shellwords",
       "detail": "driver crashed: driver `./.rra/mutants/target/release/ports-driver ruby-shellwords`: writing requests: Broken pipe (os error 32)",
-      "build_ms": 440,
-      "run_ms": 459
+      "build_ms": 177,
+      "run_ms": 132
     },
     {
       "id": 616,
@@ -2996,8 +2996,8 @@
       "status": "killed",
       "suite": "ruby-shellwords",
       "detail": "driver crashed: driver `./.rra/mutants/target/release/ports-driver ruby-shellwords`: writing requests: Broken pipe (os error 32)",
-      "build_ms": 448,
-      "run_ms": 445
+      "build_ms": 176,
+      "run_ms": 136
     },
     {
       "id": 624,
@@ -3011,9 +3011,9 @@
       "status": "killed",
       "suite": "ruby-shellwords",
       "detail": "shellescape(\"*\") expected \"\\\\*\" got \"*\"",
-      "build_ms": 459,
-      "run_ms": 452
+      "build_ms": 188,
+      "run_ms": 174
     }
   ],
-  "elapsed_ms": 249779
+  "elapsed_ms": 105606
 }
