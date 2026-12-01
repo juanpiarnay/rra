@@ -1,0 +1,16 @@
+[package]
+name = "rra-http"
+description = "HTTP support for rust-rewrite-anything: an HTTP driver and a record/shadow/route proxy"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+serde_json.workspace = true
+ureq = { version = "3", default-features = false }
+tiny_http = "0.12"
+
+[lints]
+workspace = true
