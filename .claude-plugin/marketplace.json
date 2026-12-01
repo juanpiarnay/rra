@@ -1,0 +1,15 @@
+{
+  "name": "rra",
+  "owner": {
+    "name": "Juan Pablo Arnay"
+  },
+  "description": "rra (rust-rewrite-anything): rewrite code in Rust, and prove it behaves like the original.",
+  "plugins": [
+    {
+      "name": "rra",
+      "source": "./plugin",
+      "description": "Rewrite code in Rust and prove it behaves like the original: map and assess the codebase, plan waves, record the original, verify the port call by call, fuzz both side by side, plant mutants, gate. For JavaScript/TypeScript, Python, Go, C/C++, Ruby, PHP and HTTP servers.",
+      "version": "0.1.0"
+    }
+  ]
+}

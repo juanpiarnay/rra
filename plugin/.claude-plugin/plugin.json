@@ -1,0 +1,28 @@
+{
+  "name": "rra",
+  "version": "0.1.0",
+  "description": "Rewrite code in Rust and prove it behaves like the original: map and assess the codebase, plan waves, record the original, verify the port call by call, fuzz both side by side, plant mutants, gate. For JavaScript/TypeScript, Python, Go, C/C++, Ruby, PHP and HTTP servers.",
+  "author": {
+    "name": "Juan Pablo Arnay",
+    "url": "https://github.com/juanpiarnay"
+  },
+  "homepage": "https://github.com/juanpiarnay/rra",
+  "repository": "https://github.com/juanpiarnay/rra",
+  "license": "MIT OR Apache-2.0",
+  "keywords": [
+    "rust",
+    "migration",
+    "port",
+    "rewrite",
+    "verification",
+    "differential-testing",
+    "fuzzing",
+    "mutation-testing",
+    "mcp"
+  ],
+  "network": {
+    "hosts": [
+      "registry.npmjs.org"
+    ]
+  }
+}
