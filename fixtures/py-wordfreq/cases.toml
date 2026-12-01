@@ -1,0 +1,20 @@
+# Seed cases for `rra capture` (M3). Agents should add edge cases here.
+[[case]]
+name = "basic"
+args = []
+stdin = "the cat and the hat\n"
+
+[[case]]
+name = "ignore-case-top-1"
+args = ["--ignore-case", "--top", "1"]
+stdin = "The the THE cat\n"
+
+[[case]]
+name = "bad-top"
+args = ["--top", "0"]
+stdin = ""
+
+[[case]]
+name = "unicode"
+args = []
+stdin = "año año niño\n"
