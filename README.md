@@ -1,10 +1,14 @@
-# rra · rust-rewrite-anything
+<h1 align="center">rra · rust-rewrite-anything</h1>
 
-**Rewrite it in Rust. Prove it.**
+<p align="center"><b>Rewrite it in Rust. Prove it.</b></p>
 
-[![CI](https://github.com/juanpiarnay/rra/actions/workflows/ci.yml/badge.svg)](https://github.com/juanpiarnay/rra/actions/workflows/ci.yml)
-[![npm](https://img.shields.io/npm/v/rust-rewrite-anything?color=b34a1a)](https://www.npmjs.com/package/rust-rewrite-anything)
-[![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](#license)
+<p align="center">
+  <a href="https://github.com/juanpiarnay/rra/actions/workflows/ci.yml"><img src="https://github.com/juanpiarnay/rra/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://www.npmjs.com/package/rust-rewrite-anything"><img src="https://img.shields.io/npm/v/rust-rewrite-anything?color=f0883e" alt="npm"></a>
+  <img src="https://img.shields.io/badge/rust-1.85%2B-orange" alt="Rust 1.85+">
+  <img src="https://img.shields.io/badge/Claude%20Code%20%26%20Codex-plugin-8A63D2" alt="Claude Code and Codex plugin">
+  <a href="#license"><img src="https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue" alt="License: MIT OR Apache-2.0"></a>
+</p>
 
 `rra` checks that a Rust rewrite does exactly what the original program did. It records the
 original's real behavior, replays it against the port call by call, fuzzes both side by side, and
@@ -12,12 +16,14 @@ plants bugs in the port to find what no test covers. It also plans the migration
 traffic onto Rust safely. It works with ports written by hand, by a coding agent, or by any other
 tool.
 
-<p align="center"><img src="docs/demo.svg" alt="A Rust port passes its four tests and rra verify. rra fuzz, starting from those same four calls, finds 222 divergences in under a second: bucket(-1,-10) expected 0 got 1; normalize expected 00Hello World got 00hello World; average([1,2,3,0.1]) expected 1.52 got 1.53; average with 1e308 expected 2.5e+307 got null; average with null expected TypeError got 2.33." width="840"></p>
+<p align="center"><img src="docs/media/quickstart.gif" alt="Terminal: a Rust port passes its 4 tests and rra verify 4/4. rra fuzz, starting from those 4 calls, finds 222 divergences in 772 ms. rra verify on the fuzzed suite lists them: bucket(-1,-10) expected 0 got 1; normalize expected 00Hello World got 00hello World; average([1,2,3,0.1]) expected 1.52 got 1.53; average with 1e+308 expected 2.5e+307 got null; average with null expected a TypeError got 2.33." width="900"></p>
 
 The port above passes its four tests. Starting from those same four calls, `rra fuzz` finds five
 real bugs in under a second: `div_euclid` is not Python's `//`, `str.title()` capitalizes after
 digits, Python rounds half to even, `mean * 100` overflows, and a `null` that Python rejects is
 silently skipped. ([Run it yourself](examples/quickstart/).)
+
+<p align="center"><img src="docs/media/stats.svg" alt="206,086 calls checked on npm's node-semver port, 100% match. 7 originals in 6 languages, every Rust port at 100%. 5 of 5 planted porting bugs caught by fuzzing; the tests caught 0. Under 1 second to find 5 real bugs in a port whose tests all pass." width="840"></p>
 
 ## Quick start
 
@@ -123,6 +129,8 @@ What "verified" means here:
 | Python `colorsys` | Python | 119,793 | 100%, bit for bit |
 | zlib `crc32`, `adler32` | C | 17,661 | 100% |
 | An N-body simulation compiled with numba | Python + numba | 780 runs × up to 1,000 steps | 100%, bit for bit |
+
+<p align="center"><img src="docs/media/node-semver.gif" alt="Terminal: rra captures 206,086 calls from node-semver in 2.9 s, verifies the Rust port at 206,086/206,086 in 856 ms, runs the gate (parity, fuzz with 0 divergences, 0 unsafe, 0 unjustified panics, clippy clean: PASS) and verifies the ledger: 37 entries, chain intact." width="900"></p>
 
 Each case study reproduces its numbers with one script, and CI re-checks the main ones on every
 change ([case studies](case-studies/)). Along the way:

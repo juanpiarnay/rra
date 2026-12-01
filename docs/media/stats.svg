@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="132" viewBox="0 0 840 132" role="img" aria-label="206,086 calls checked on the node-semver port at 100%; 7 originals in 6 languages all at 100%; 5 of 5 planted porting bugs caught by fuzzing while the tests caught 0; under 1 second to find 5 real bugs in a port whose tests pass">
+<g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<rect x="0.0" y="1" width="199.5" height="130" rx="10" fill="#0d1117" stroke="#30363d"/>
+<text x="99.8" y="56" text-anchor="middle" font-size="34" font-weight="700" fill="#f0883e">206,086</text>
+<text x="99.8" y="88" text-anchor="middle" font-size="13" fill="#c9d1d9">calls checked on npm's</text>
+<text x="99.8" y="106" text-anchor="middle" font-size="13" fill="#c9d1d9">node-semver port: 100% match</text>
+<rect x="213.5" y="1" width="199.5" height="130" rx="10" fill="#0d1117" stroke="#30363d"/>
+<text x="313.2" y="56" text-anchor="middle" font-size="34" font-weight="700" fill="#f0883e">7</text>
+<text x="313.2" y="88" text-anchor="middle" font-size="13" fill="#c9d1d9">originals in 6 languages,</text>
+<text x="313.2" y="106" text-anchor="middle" font-size="13" fill="#c9d1d9">every Rust port at 100%</text>
+<rect x="427.0" y="1" width="199.5" height="130" rx="10" fill="#0d1117" stroke="#30363d"/>
+<text x="526.8" y="56" text-anchor="middle" font-size="34" font-weight="700" fill="#f0883e">5 of 5</text>
+<text x="526.8" y="88" text-anchor="middle" font-size="13" fill="#c9d1d9">planted porting bugs caught</text>
+<text x="526.8" y="106" text-anchor="middle" font-size="13" fill="#c9d1d9">by fuzzing; the tests caught 0</text>
+<rect x="640.5" y="1" width="199.5" height="130" rx="10" fill="#0d1117" stroke="#30363d"/>
+<text x="740.2" y="56" text-anchor="middle" font-size="34" font-weight="700" fill="#f0883e">&lt; 1 s</text>
+<text x="740.2" y="88" text-anchor="middle" font-size="13" fill="#c9d1d9">to find 5 real bugs in a port</text>
+<text x="740.2" y="106" text-anchor="middle" font-size="13" fill="#c9d1d9">whose tests all pass</text>
+</g></svg>

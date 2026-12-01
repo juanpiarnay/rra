@@ -1,0 +1,126 @@
+{
+ "title": "case-studies/node-semver",
+ "cols": 118,
+ "rows": 16,
+ "steps": [
+  {
+   "cmd": "rra capture --suite lib --inputs gen/cases.jsonl -- node drivers/node/driver.js"
+  },
+  {
+   "out": "captured 206086 behaviors (20409 raise errors) in 2920 ms -> ./.rra/captures/lib.jsonl",
+   "ms": 200
+  },
+  {
+   "cmd": "rra verify --suite lib --candidate rust-port -- ./port/target/release/semver-driver"
+  },
+  {
+   "out": [
+    [
+     "green",
+     "rust-port: 206086/206086 behaviors match (100.00%) in 856 ms"
+    ]
+   ]
+  },
+  {
+   "pause": 1100
+  },
+  {
+   "cmd": "rra gate"
+  },
+  {
+   "out": [
+    [
+     "green",
+     "  PASS"
+    ],
+    [
+     "fg",
+     " parity:lib             206086/206086 (100.00%, need 100.00%), 206086 bit-exact, 0 crashes"
+    ]
+   ],
+   "ms": 160
+  },
+  {
+   "out": [
+    [
+     "green",
+     "  PASS"
+    ],
+    [
+     "fg",
+     " parity:fixtures        2074/2074 (100.00%, need 100.00%), 2074 bit-exact, 0 crashes"
+    ]
+   ],
+   "ms": 160
+  },
+  {
+   "out": [
+    [
+     "green",
+     "  PASS"
+    ],
+    [
+     "fg",
+     " fuzz                   30000 generated from `fixtures` (seed 7): 0 divergences, 197 new behaviors"
+    ]
+   ],
+   "ms": 160
+  },
+  {
+   "out": [
+    [
+     "green",
+     "  PASS"
+    ],
+    [
+     "fg",
+     " unsafe                 0 unsafe items"
+    ]
+   ],
+   "ms": 160
+  },
+  {
+   "out": [
+    [
+     "green",
+     "  PASS"
+    ],
+    [
+     "fg",
+     " panics                 0 possible panics without `// rra:` justification, 1 justified"
+    ]
+   ],
+   "ms": 160
+  },
+  {
+   "out": [
+    [
+     "green",
+     "  PASS"
+    ],
+    [
+     "fg",
+     " clippy                 no warnings"
+    ]
+   ],
+   "ms": 160
+  },
+  {
+   "out": [
+    [
+     "green",
+     "gate: PASS"
+    ]
+   ]
+  },
+  {
+   "pause": 900
+  },
+  {
+   "cmd": "rra ledger verify"
+  },
+  {
+   "out": "ledger OK: 37 entries, chain intact"
+  }
+ ]
+}

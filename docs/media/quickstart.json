@@ -1,0 +1,236 @@
+{
+ "title": "examples/quickstart",
+ "cols": 118,
+ "rows": 21,
+ "steps": [
+  {
+   "cmd": "cargo test"
+  },
+  {
+   "out": [
+    [
+     "green",
+     "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out"
+    ]
+   ]
+  },
+  {
+   "pause": 700
+  },
+  {
+   "cmd": "rra capture --suite tests --inputs calls.jsonl -- python3 original/driver.py"
+  },
+  {
+   "out": "captured 4 behaviors (0 raise errors) in 79 ms -> ./.rra/captures/tests.jsonl"
+  },
+  {
+   "cmd": "rra verify --suite tests --candidate port -- port/target/release/textkit-driver"
+  },
+  {
+   "out": [
+    [
+     "green",
+     "port: 4/4 behaviors match (100.00%) in 85 ms"
+    ]
+   ]
+  },
+  {
+   "pause": 1100
+  },
+  {
+   "cmd": "rra fuzz --from tests --into fuzz --candidate port/target/release/textkit-driver -- python3 original/driver.py"
+  },
+  {
+   "out": [
+    [
+     "fg",
+     "fuzz: 4 seeds + 20000 generated -> kept 278 new (39 novel behaviors, "
+    ],
+    [
+     "red",
+     "222 divergences"
+    ],
+    [
+     "fg",
+     ", 17 sampled,"
+    ]
+   ],
+   "ms": 500
+  },
+  {
+   "out": "0 driver crashes); 63 distinct behaviors; 772 ms"
+  },
+  {
+   "out": [
+    [
+     "dim",
+     "  74 kinds of disagreement; 13108 more calls disagreed the same way and were not kept"
+    ]
+   ]
+  },
+  {
+   "pause": 900
+  },
+  {
+   "cmd": "rra verify --suite fuzz --candidate port -- port/target/release/textkit-driver"
+  },
+  {
+   "out": [
+    [
+     "red",
+     "port: 60/282 behaviors match (21.27%) in 2 ms"
+    ]
+   ],
+   "ms": 400
+  },
+  {
+   "out": [
+    [
+     "fg",
+     "  #80  "
+    ],
+    [
+     "blue",
+     "bucket(-1,-10)"
+    ],
+    [
+     "dim",
+     " expected "
+    ],
+    [
+     "yellow",
+     "{\"ok\":0}"
+    ],
+    [
+     "dim",
+     " got "
+    ],
+    [
+     "red",
+     "{\"ok\":1}"
+    ]
+   ],
+   "ms": 350
+  },
+  {
+   "out": [
+    [
+     "fg",
+     "  #62  "
+    ],
+    [
+     "blue",
+     "normalize(\" 00hello   wORLD \")"
+    ],
+    [
+     "dim",
+     " expected "
+    ],
+    [
+     "yellow",
+     "{\"ok\":\"00Hello World\"}"
+    ],
+    [
+     "dim",
+     " got "
+    ],
+    [
+     "red",
+     "{\"ok\":\"00hello World\"}"
+    ]
+   ],
+   "ms": 350
+  },
+  {
+   "out": [
+    [
+     "fg",
+     "  #238 "
+    ],
+    [
+     "blue",
+     "average([1,2,3,0.1])"
+    ],
+    [
+     "dim",
+     " expected "
+    ],
+    [
+     "yellow",
+     "{\"ok\":1.52}"
+    ],
+    [
+     "dim",
+     " got "
+    ],
+    [
+     "red",
+     "{\"ok\":1.53}"
+    ]
+   ],
+   "ms": 350
+  },
+  {
+   "out": [
+    [
+     "fg",
+     "  #457 "
+    ],
+    [
+     "blue",
+     "average([1,1e+308,3,4])"
+    ],
+    [
+     "dim",
+     " expected "
+    ],
+    [
+     "yellow",
+     "{\"ok\":2.5e+307}"
+    ],
+    [
+     "dim",
+     " got "
+    ],
+    [
+     "red",
+     "{\"ok\":null}"
+    ]
+   ],
+   "ms": 350
+  },
+  {
+   "out": [
+    [
+     "fg",
+     "  #909 "
+    ],
+    [
+     "blue",
+     "average([1,2,null,4])"
+    ],
+    [
+     "dim",
+     " expected "
+    ],
+    [
+     "yellow",
+     "{\"error\":\"TypeError: unsupported operand type(s) for +: 'int' and 'NoneType'\"}"
+    ]
+   ],
+   "ms": 100
+  },
+  {
+   "out": [
+    [
+     "dim",
+     "                             got "
+    ],
+    [
+     "red",
+     "{\"ok\":2.33}"
+    ]
+   ]
+  }
+ ]
+}
