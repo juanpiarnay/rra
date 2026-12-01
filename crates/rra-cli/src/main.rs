@@ -375,7 +375,27 @@ enum LedgerCmd {
     },
 }
 
+/// True for the panic `println!` raises when stdout is a closed pipe (`rra verify … | head`).
+fn is_closed_stdout(message: &str) -> bool {
+    message.contains("failed printing to stdout") && message.contains("Broken pipe")
+}
+
 fn main() -> ExitCode {
+    // Behave like other Unix tools when the reader of our output goes away: stop quietly with
+    // the status a SIGPIPE would give, instead of a panic and a backtrace.
+    let default_hook = std::panic::take_hook();
+    std::panic::set_hook(Box::new(move |info| {
+        let message = info
+            .payload()
+            .downcast_ref::<String>()
+            .map(String::as_str)
+            .or_else(|| info.payload().downcast_ref::<&str>().copied())
+            .unwrap_or_default();
+        if is_closed_stdout(message) {
+            std::process::exit(141);
+        }
+        default_hook(info);
+    }));
     match run(Cli::parse()) {
         Ok(code) => code,
         Err(e) => {
