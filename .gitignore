@@ -1,0 +1,9 @@
+target/
+.rra/
+!fixtures/**/.rra/
+# The case studies keep their evidence (ledger, report); their own .gitignore drops the bulk.
+!case-studies/*/.rra/
+node_modules/
+__pycache__/
+*.node
+.DS_Store

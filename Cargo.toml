@@ -1,0 +1,66 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+# Each has its own crates and lockfile; build them from their folder.
+exclude = ["case-studies", "examples", "tests-e2e"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/juanpiarnay/rra"
+
+[workspace.dependencies]
+# internal
+rra-core = { path = "crates/rra-core" }
+rra-map = { path = "crates/rra-map" }
+rra-capture = { path = "crates/rra-capture" }
+rra-verify = { path = "crates/rra-verify" }
+rra-fuzz = { path = "crates/rra-fuzz" }
+rra-gate = { path = "crates/rra-gate" }
+rra-http = { path = "crates/rra-http" }
+rra-mutants = { path = "crates/rra-mutants" }
+rra-report = { path = "crates/rra-report" }
+rra-assess = { path = "crates/rra-assess" }
+rra-plan = { path = "crates/rra-plan" }
+
+# external
+anyhow = "1"
+blake3 = "1"
+clap = { version = "4", features = ["derive", "env"] }
+ignore = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["arbitrary_precision"] }
+thiserror = "2"
+time = { version = "0.3", features = ["formatting", "parsing", "serde", "macros"] }
+
+petgraph = { version = "0.8", default-features = false, features = ["graphmap", "stable_graph"] }
+tree-sitter = "0.25"
+tree-sitter-javascript = "0.25"
+tree-sitter-typescript = "0.23"
+tree-sitter-python = "0.25"
+tree-sitter-go = "0.25"
+tree-sitter-c = "0.24"
+tree-sitter-cpp = "0.23"
+tree-sitter-ruby = "0.23"
+tree-sitter-php = "0.24"
+
+# dev
+tempfile = "3"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+expect_used = "warn"
+module_name_repetitions = "allow"
+missing_errors_doc = "allow"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
