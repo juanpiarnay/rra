@@ -1,0 +1,16 @@
+# `rra mutants`: how good are the recorded suites at catching bugs in the ports?
+[port]
+path = "ports"
+
+[mutants]
+bin = "ports-driver"
+args = ["{suite}"]            # the driver serves one suite per process
+suites = ["c-zlib", "ruby-shellwords", "go-path", "php-text", "py-colorsys"]
+max = 200                     # a sample: 200 of ~600 sites
+
+# CPython's TypeError message depends on which operation first touches a non-number argument;
+# the port reproduces the class, not the wording.
+[[compare]]
+fn = "*"
+error_pattern = "^TypeError: .*$"
+error_replace = "TypeError"

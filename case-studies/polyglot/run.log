@@ -1,0 +1,518 @@
+initialised ./.rra
+## 1. Record the originals
+captured 62485 behaviors (0 raise errors) in 228 ms -> ./.rra/captures/go-path.jsonl
+captured 36881 behaviors (10717 raise errors) in 450 ms -> ./.rra/captures/ruby-shellwords.jsonl
+captured 61989 behaviors (0 raise errors) in 291 ms -> ./.rra/captures/php-text.jsonl
+captured 119793 behaviors (67 raise errors) in 2422 ms -> ./.rra/captures/py-colorsys.jsonl
+captured 17661 behaviors (0 raise errors) in 939 ms -> ./.rra/captures/c-zlib.jsonl
+captured 780 behaviors (0 raise errors) in 2382 ms -> ./.rra/captures/numba-nbody.jsonl
+captured 240 behaviors (0 raise errors) in 1337 ms -> ./.rra/captures/nbody-steps-1.jsonl
+captured 240 behaviors (0 raise errors) in 1325 ms -> ./.rra/captures/nbody-steps-10.jsonl
+captured 240 behaviors (0 raise errors) in 1286 ms -> ./.rra/captures/nbody-steps-100.jsonl
+captured 60 behaviors (0 raise errors) in 1597 ms -> ./.rra/captures/nbody-steps-1000.jsonl
+## 2. Verify the faithful Rust ports, bit for bit
+  1 compare rule(s) from ./rra.toml
+rust-port: 62485/62485 behaviors match (100.00%) in 109 ms
+report: ./.rra/verify/go-path--rust-port.json
+  1 compare rule(s) from ./rra.toml
+rust-port: 36881/36881 behaviors match (100.00%) in 77 ms
+report: ./.rra/verify/ruby-shellwords--rust-port.json
+  1 compare rule(s) from ./rra.toml
+rust-port: 61989/61989 behaviors match (100.00%) in 104 ms
+report: ./.rra/verify/php-text--rust-port.json
+  1 compare rule(s) from ./rra.toml
+rust-port: 119793/119793 behaviors match (100.00%) in 282 ms
+report: ./.rra/verify/py-colorsys--rust-port.json
+  1 compare rule(s) from ./rra.toml
+rust-port: 17661/17661 behaviors match (100.00%) in 398 ms
+report: ./.rra/verify/c-zlib--rust-port.json
+  1 compare rule(s) from ./rra.toml
+rust-port: 780/780 behaviors match (100.00%) in 374 ms
+report: ./.rra/verify/numba-nbody--rust-port.json
+## 2b. The same colorsys port through the in-process Python bridge (rra bridge python)
+  1 compare rule(s) from ./rra.toml
+rust-port-via-python-bridge: 119793/119793 behaviors match (100.00%) in 2563 ms
+report: ./.rra/verify/py-colorsys--rust-port-via-python-bridge.json
+## 2c. Differential fuzzing of every port (values keep their JSON type: these are typed APIs)
+  1 compare rule(s) from ./rra.toml
+fuzz: 62485 seeds + 20000 generated -> kept 71 new (25 novel behaviors, 0 divergences, 46 sampled, 0 driver crashes); 115 distinct behaviors; 594 ms
+suite `fuzz-go-path`: 62556 cases -> ./.rra/captures/fuzz-go-path.jsonl
+  1 compare rule(s) from ./rra.toml
+fuzz: 36881 seeds + 20000 generated -> kept 221 new (174 novel behaviors, 0 divergences, 47 sampled, 0 driver crashes); 337 distinct behaviors; 1591 ms
+suite `fuzz-ruby-shellwords`: 37102 cases -> ./.rra/captures/fuzz-ruby-shellwords.jsonl
+  1 compare rule(s) from ./rra.toml
+fuzz: 61989 seeds + 20000 generated -> kept 50 new (4 novel behaviors, 0 divergences, 46 sampled, 0 driver crashes); 16 distinct behaviors; 1296 ms
+suite `fuzz-php-text`: 62039 cases -> ./.rra/captures/fuzz-php-text.jsonl
+  1 compare rule(s) from ./rra.toml
+fuzz: 119793 seeds + 20000 generated -> kept 208 new (159 novel behaviors, 0 divergences, 49 sampled, 0 driver crashes); 292 distinct behaviors; 3372 ms
+suite `fuzz-py-colorsys`: 120001 cases -> ./.rra/captures/fuzz-py-colorsys.jsonl
+  1 compare rule(s) from ./rra.toml
+fuzz: 17661 seeds + 20000 generated -> kept 43 new (6 novel behaviors, 0 divergences, 37 sampled, 0 driver crashes); 12 distinct behaviors; 2546 ms
+suite `fuzz-c-zlib`: 17704 cases -> ./.rra/captures/fuzz-c-zlib.jsonl
+## 3. A 'faster' rewrite: how far does it drift as the simulation runs longer?
+  1 compare rule(s) from ./rra.toml
+rust-fast-exact: 128/240 behaviors match (53.33%) in 14 ms
+  simulate            112 / 240    mismatches
+report: ./.rra/verify/nbody-steps-1--rust-fast-exact.json
+  1 compare rule(s) from ./rra.toml
+rust-fast-rel1e-9: 240/240 behaviors match (100.00%) in 8 ms
+  bit-exact: 128  within tolerance: 112  worst error: abs 2.220446049250313e-16, rel 4.9351291386377445e-14, 256 ulps
+report: ./.rra/verify/nbody-steps-1--rust-fast-rel1e-9.json
+  1 compare rule(s) from ./rra.toml
+rust-fast-exact: 72/240 behaviors match (30.00%) in 14 ms
+  simulate            168 / 240    mismatches
+report: ./.rra/verify/nbody-steps-10--rust-fast-exact.json
+  1 compare rule(s) from ./rra.toml
+rust-fast-rel1e-9: 240/240 behaviors match (100.00%) in 21 ms
+  bit-exact: 72  within tolerance: 168  worst error: abs 1.1368683772161603e-13, rel 1.572352308531352e-13, 848 ulps
+report: ./.rra/verify/nbody-steps-10--rust-fast-rel1e-9.json
+  1 compare rule(s) from ./rra.toml
+rust-fast-exact: 24/240 behaviors match (10.00%) in 25 ms
+  simulate            216 / 240    mismatches
+report: ./.rra/verify/nbody-steps-100--rust-fast-exact.json
+  1 compare rule(s) from ./rra.toml
+rust-fast-rel1e-9: 214/240 behaviors match (89.16%) in 18 ms
+  bit-exact: 24  within tolerance: 190  worst error: abs 2.588681979887042e-8, rel 9.783264124525225e-10, 7437021 ulps
+  simulate             26 / 240    mismatches
+report: ./.rra/verify/nbody-steps-100--rust-fast-rel1e-9.json
+  1 compare rule(s) from ./rra.toml
+rust-fast-exact: 0/60 behaviors match (0.00%) in 33 ms
+  simulate             60 / 60     mismatches
+report: ./.rra/verify/nbody-steps-1000--rust-fast-exact.json
+  1 compare rule(s) from ./rra.toml
+rust-fast-rel1e-9: 33/60 behaviors match (55.00%) in 32 ms
+  bit-exact: 0  within tolerance: 33  worst error: abs 1.0060752231311199e-8, rel 8.512654867925332e-10, 5798048 ulps
+  simulate             27 / 60     mismatches
+report: ./.rra/verify/nbody-steps-1000--rust-fast-rel1e-9.json
+## 3b. The same 'faster' rewrite, comparing the physics (energy) instead of trajectories (numba-nbody/invariants.toml)
+  3 compare rule(s) from numba-nbody/invariants.toml
+rust-fast-energy: 225/240 behaviors match (93.75%) in 19 ms
+  450 fields not compared (ignore rules)
+  bit-exact: 24  within tolerance: 201  worst error: abs 2.588681979887042e-8, rel 4.765535490858939e-10, 3306946 ulps
+  simulate             15 / 240    mismatches
+report: ./.rra/verify/nbody-steps-100--rust-fast-energy.json
+nbody-steps-100: original conserves energy (error < 1e-4) in 108 runs, of which 0 differ in energy; original loses it in 132 runs, of which 15 differ
+  3 compare rule(s) from numba-nbody/invariants.toml
+rust-fast-energy: 37/60 behaviors match (61.66%) in 33 ms
+  74 fields not compared (ignore rules)
+  bit-exact: 0  within tolerance: 37  worst error: abs 1.0060752231311199e-8, rel 3.622555815839864e-10, 2078471 ulps
+  simulate             23 / 60     mismatches
+report: ./.rra/verify/nbody-steps-1000--rust-fast-energy.json
+nbody-steps-1000: original conserves energy (error < 1e-4) in 19 runs, of which 2 differ in energy; original loses it in 41 runs, of which 21 differ
+## 4. Speed
+{"jit_compile_s": 0.773, "8x2000": 0.001809, "64x200": 0.013232, "256x20": 0.021913}
+{"8x2000": 0.001931, "64x200": 0.013362, "256x20": 0.022264}
+{"8x2000": 0.000315, "64x200": 0.001742, "256x20": 0.002725}
+## 5. Mutation testing: would the suites notice a bug in the ports?
+624 mutation sites in ports (0 from rules); testing 200
+[   1/200] unviable src/c_zlib.rs:4:24  `256` → `255`  (literal, in table)
+[   2/200] killed   src/c_zlib.rs:10:19  `8` → `7`  (literal, in table)
+             by c-zlib: crc32(1, "d0cbcae8aa721cb0848e487c19bf80") expected 3138553362 got 2110187342
+[   3/200] killed   src/c_zlib.rs:11:24  `1` → `0`  (literal, in table)
+             by c-zlib: crc32(1, "d0cbcae8aa721cb0848e487c19bf80") expected 3138553362 got 4294967295
+[   4/200] killed   src/c_zlib.rs:11:24  `1` → `2`  (literal, in table)
+             by c-zlib: crc32(1, "d0cbcae8aa721cb0848e487c19bf80") expected 3138553362 got 4042496076
+[   5/200] killed   src/c_zlib.rs:11:29  `0` → `1`  (literal, in table)
+             by c-zlib: crc32(1, "d0cbcae8aa721cb0848e487c19bf80") expected 3138553362 got 1701524106
+[   6/200] killed   src/c_zlib.rs:11:70  `1` → `0`  (literal, in table)
+             by c-zlib: crc32(1, "d0cbcae8aa721cb0848e487c19bf80") expected 3138553362 got 4283210139
+[   7/200] killed   src/c_zlib.rs:15:11  `+=` → `-=`  (binop, in table)
+             by c-zlib: crc32(1, "d0cbcae8aa721cb0848e487c19bf80") expected 3138553362 got 4294967295
+[   8/200] unviable src/c_zlib.rs:15:14  `1` → `0`  (literal, in table)
+[   9/200] killed   src/c_zlib.rs:27:65  `8` → `7`  (literal, in crc32)
+             by c-zlib: crc32(1, "d0cbcae8aa721cb0848e487c19bf80") expected 3138553362 got 201673082
+[  10/200] killed   src/c_zlib.rs:27:65  `8` → `9`  (literal, in crc32)
+             by c-zlib: crc32(1, "d0cbcae8aa721cb0848e487c19bf80") expected 3138553362 got 2828734964
+[  11/200] killed   src/c_zlib.rs:29:5  `!` → ``  (not, in crc32)
+             by c-zlib: crc32(1, "d0cbcae8aa721cb0848e487c19bf80") expected 3138553362 got 1156413933
+[  12/200] killed   src/c_zlib.rs:48:30  `16` → `15`  (literal, in adler32)
+             by c-zlib: adler32(2265253245, "dfc57e2bc2238c6e2a9890dcae5f25980b") expected 887623084 got 3151891884
+[  13/200] killed   src/c_zlib.rs:53:15  `-=` → `+=`  (binop, in adler32)
+             by c-zlib: adler32(4294967295, "c4") expected 14680274 got 8602648756
+[  14/200] killed   src/c_zlib.rs:55:14  `+=` → `-=`  (binop, in adler32)
+             by c-zlib: adler32(4294967295, "c4") expected 14680274 got 4281139410
+[  15/200] killed   src/c_zlib.rs:59:29  `16` → `15`  (literal, in adler32)
+             by c-zlib: adler32(4294967295, "c4") expected 14680274 got 7340242
+[  16/200] SURVIVED src/c_zlib.rs:66:14  `>=` → `>`  (binop, in adler32)
+[  17/200] killed   src/c_zlib.rs:67:15  `-=` → `+=`  (binop, in adler32)
+             by c-zlib: adler32(4294967295, "d064d7") expected 71762457 got 71762427
+[  18/200] killed   src/c_zlib.rs:70:29  `16` → `17`  (literal, in adler32)
+             by c-zlib: adler32(4294967295, "d064d7") expected 71762457 got 143524377
+[  19/200] killed   src/c_zlib.rs:76:18  `+=` → `-=`  (binop, in adler32)
+             by c-zlib: adler32(0, "6ec97e95fa73c5bcf3126dbeeb09f0d1b47ad94ee221d35ad7fbfa3d2d52619dedf9fc747673…) expected 1419359245 got 1986704397
+[  20/200] killed   src/c_zlib.rs:84:15  `+=` → `-=`  (binop, in adler32)
+             by c-zlib: adler32(1, "a3b48e79c93615de7771436ae4041886ea6a9034ad7fca377fa0b08f43b5e71f679ff56964c9…) expected 3057332227 got 273585600
+[  21/200] killed   src/go_path.rs:15:23  `==` → `!=`  (binop, in clean)
+             by go-path: Clean("🦀b") expected "🦀b" got "/���b"
+[  22/200] killed   src/go_path.rs:20:40  `0usize` → `1usize`  (literal, in clean)
+             by go-path: Clean("ax.yé/..") expected "." got "a"
+[  23/200] killed   src/go_path.rs:23:15  `1` → `0`  (literal, in clean)
+             by go-path: Clean("🦀b") expected "🦀b" got "."
+[  24/200] killed   src/go_path.rs:28:18  `1` → `0`  (literal, in clean)
+             by go-path: Clean("/../") expected "/" got "."
+[  25/200] killed   src/go_path.rs:33:24  `==` → `!=`  (binop, in clean)
+             by go-path: driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)
+[  26/200] killed   src/go_path.rs:33:54  `+` → `-`  (binop, in clean)
+             by go-path: driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)
+[  27/200] killed   src/go_path.rs:33:56  `1` → `0`  (literal, in clean)
+             by go-path: Clean("- /./baa-") expected "- /baa-" got "- /./baa-"
+[  28/200] killed   src/go_path.rs:33:56  `1` → `2`  (literal, in clean)
+             by go-path: driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)
+[  29/200] timeout  src/go_path.rs:34:15  `+=` → `-=`  (binop, in clean)
+             by go-path: timed out after 2.8 s
+[  30/200] killed   src/go_path.rs:35:44  `==` → `!=`  (binop, in clean)
+             by go-path: Clean("/ . /.a") expected "/ . /.a" got "/"
+[  31/200] killed   src/go_path.rs:35:58  `+` → `-`  (binop, in clean)
+             by go-path: driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)
+[  32/200] killed   src/go_path.rs:35:60  `2` → `3`  (literal, in clean)
+             by go-path: driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)
+[  33/200] killed   src/go_path.rs:35:76  `2` → `3`  (literal, in clean)
+             by go-path: driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)
+[  34/200] killed   src/go_path.rs:35:79  `==` → `!=`  (binop, in clean)
+             by go-path: driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)
+[  35/200] SURVIVED src/go_path.rs:36:18  `2` → `3`  (literal, in clean)
+[  36/200] killed   src/go_path.rs:38:19  `-=` → `+=`  (binop, in clean)
+             by go-path: Clean(".../a /..") expected "..." got ".../a "
+[  37/200] killed   src/go_path.rs:38:22  `1` → `2`  (literal, in clean)
+             by go-path: driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)
+[  38/200] killed   src/go_path.rs:40:26  `1` → `2`  (literal, in clean)
+             by go-path: driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)
+[  39/200] killed   src/go_path.rs:43:22  `>` → `>=`  (binop, in clean)
+             by go-path: driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)
+[  40/200] killed   src/go_path.rs:51:35  `||` → `&&`  (binop, in clean)
+             by go-path: Clean("🦀a./a🦀-") expected "🦀a./a🦀-" got "🦀a.a🦀-"
+[  41/200] killed   src/go_path.rs:51:52  `!=` → `==`  (binop, in clean)
+             by go-path: driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)
+[  42/200] killed   src/go_path.rs:54:21  `<` → `<=`  (binop, in clean)
+             by go-path: driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)
+[  43/200] killed   src/go_path.rs:56:19  `+=` → `-=`  (binop, in clean)
+             by go-path: driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)
+[  44/200] killed   src/go_path.rs:56:22  `1` → `0`  (literal, in clean)
+             by go-path: driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)
+[  45/200] killed   src/go_path.rs:69:18  `rfind` → `find`  (method, in split)
+             by go-path: Split("- /./baa-") expected ["- /./","baa-"] got ["- /","./baa-"]
+[  46/200] killed   src/go_path.rs:81:31  `!` → ``  (not, in join)
+             by go-path: Join(["-//🦀",".a"]) expected "-/🦀/.a" got "."
+[  47/200] killed   src/go_path.rs:95:14  `==` → `!=`  (binop, in ext)
+             by go-path: Ext("..🦀---a.") expected "." got ""
+[  48/200] killed   src/go_path.rs:98:14  `==` → `!=`  (binop, in ext)
+             by go-path: driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)
+[  49/200] killed   src/go_path.rs:112:45  `+` → `-`  (binop, in base)
+             by go-path: driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)
+[  50/200] killed   src/go_path.rs:119:10  `starts_with` → `ends_with`  (method, in is_abs)
+             by go-path: IsAbs("/a..") expected true got false
+[  51/200] timeout  src/go_path.rs:132:32  `1` → `0`  (literal, in decode_rune)
+             by go-path: timed out after 2.8 s
+[  52/200] killed   src/go_path.rs:132:32  `1` → `2`  (literal, in decode_rune)
+             by go-path: driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)
+[  53/200] SURVIVED src/go_path.rs:138:30  `1` → `0`  (literal, in decode_rune)
+[  54/200] SURVIVED src/go_path.rs:142:26  `1` → `0`  (literal, in decode_rune)
+[  55/200] killed   src/go_path.rs:150:16  `true` → `false`  (bool, in scan_chunk)
+             by go-path: Match("*", "\\-c") expected {"err":null,"matched":true} got {"err":null,"matched":false}
+[  56/200] killed   src/go_path.rs:153:17  `0` → `1`  (literal, in scan_chunk)
+             by go-path: driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)
+[  57/200] killed   src/go_path.rs:154:13  `<` → `<=`  (binop, in scan_chunk)
+             by go-path: driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)
+[  58/200] killed   src/go_path.rs:157:26  `<` → `<=`  (binop, in scan_chunk)
+             by go-path: driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)
+[  59/200] killed   src/go_path.rs:166:11  `+=` → `-=`  (binop, in scan_chunk)
+             by go-path: driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)
+[  60/200] timeout  src/go_path.rs:166:14  `1` → `0`  (literal, in scan_chunk)
+             by go-path: timed out after 2.8 s
+[  61/200] killed   src/go_path.rs:166:14  `1` → `2`  (literal, in scan_chunk)
+             by go-path: driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)
+[  62/200] killed   src/go_path.rs:175:17  `==` → `!=`  (binop, in get_esc)
+             by go-path: Match("a*[é-🦀]🦀a", "[\\/?a") expected {"err":null,"matched":false} got {"err":"syntax error in pattern","matched":false}
+[  63/200] killed   src/go_path.rs:176:24  `1` → `0`  (literal, in get_esc)
+             by go-path: Match("*[[\\]]", "-cé]") expected {"err":null,"matched":true} got {"err":null,"matched":false}
+[  64/200] killed   src/go_path.rs:176:24  `1` → `2`  (literal, in get_esc)
+             by go-path: driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)
+[  65/200] killed   src/go_path.rs:182:27  `&&` → `||`  (binop, in get_esc)
+             by go-path: Match("[a-c]", "\\") expected {"err":null,"matched":false} got {"err":"syntax error in pattern","matched":false}
+[  66/200] SURVIVED src/go_path.rs:182:35  `1` → `2`  (literal, in get_esc)
+[  67/200] killed   src/go_path.rs:194:12  `!` → ``  (not, in match_chunk)
+             by go-path: driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)
+[  68/200] killed   src/go_path.rs:195:22  `true` → `false`  (bool, in match_chunk)
+             by go-path: driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)
+[  69/200] killed   src/go_path.rs:205:32  `1` → `0`  (literal, in match_chunk)
+             by go-path: Match("é*[]", "-") expected {"err":"syntax error in pattern","matched":false} got {"err":null,"matched":false}
+[  70/200] killed   src/go_path.rs:209:36  `1` → `2`  (literal, in match_chunk)
+             by go-path: driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)
+[  71/200] killed   src/go_path.rs:211:35  `false` → `true`  (bool, in match_chunk)
+             by go-path: Match("[a-c]", "\\") expected {"err":null,"matched":false} got {"err":null,"matched":true}
+[  72/200] killed   src/go_path.rs:212:34  `0` → `1`  (literal, in match_chunk)
+             by go-path: Match("é*[]", "-") expected {"err":"syntax error in pattern","matched":false} got {"err":null,"matched":false}
+[  73/200] killed   src/go_path.rs:221:33  `==` → `!=`  (binop, in match_chunk)
+             by go-path: Match("a*[é-🦀]🦀a", "[\\/?a") expected {"err":null,"matched":false} got {"err":"syntax error in pattern","matched":false}
+[  74/200] killed   src/go_path.rs:222:56  `1` → `0`  (literal, in match_chunk)
+             by go-path: Match("a*[é-🦀]🦀a", "[\\/?a") expected {"err":null,"matched":false} got {"err":"syntax error in pattern","matched":false}
+[  75/200] killed   src/go_path.rs:226:27  `<=` → `<`  (binop, in match_chunk)
+             by go-path: Match("[^/éc[\\]]", "/") expected {"err":null,"matched":false} got {"err":null,"matched":true}
+[  76/200] killed   src/go_path.rs:231:28  `==` → `!=`  (binop, in match_chunk)
+             by go-path: Match("[a-c]", "\\") expected {"err":null,"matched":false} got {"err":null,"matched":true}
+[  77/200] killed   src/go_path.rs:236:20  `!` → ``  (not, in match_chunk)
+             by go-path: driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)
+[  78/200] killed   src/go_path.rs:237:29  `==` → `!=`  (binop, in match_chunk)
+             by go-path: Match("[^a]?", "[/") expected {"err":null,"matched":false} got {"err":null,"matched":true}
+[  79/200] killed   src/go_path.rs:238:34  `true` → `false`  (bool, in match_chunk)
+             by go-path: Match("[^a]?", "[/") expected {"err":null,"matched":false} got {"err":null,"matched":true}
+[  80/200] timeout  src/go_path.rs:243:32  `1` → `0`  (literal, in match_chunk)
+             by go-path: timed out after 2.8 s
+[  81/200] killed   src/go_path.rs:252:20  `!` → ``  (not, in match_chunk)
+             by go-path: driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)
+[  82/200] killed   src/go_path.rs:253:33  `!=` → `==`  (binop, in match_chunk)
+             by go-path: Match("🦀]*", "a\\🦀*") expected {"err":null,"matched":false} got {"err":null,"matched":true}
+[  83/200] killed   src/go_path.rs:254:34  `true` → `false`  (bool, in match_chunk)
+             by go-path: Match("🦀]*", "a\\🦀*") expected {"err":null,"matched":false} got {"err":null,"matched":true}
+[  84/200] killed   src/go_path.rs:258:32  `1` → `2`  (literal, in match_chunk)
+             by go-path: driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)
+[  85/200] killed   src/go_path.rs:273:17  `&&` → `||`  (binop, in match_)
+             by go-path: Match("*\\", "\\a\\éaé") expected {"err":"syntax error in pattern","matched":false} got {"err":null,"matched":true}
+[  86/200] killed   src/go_path.rs:274:21  `!` → ``  (not, in match_)
+             by go-path: Match("?*", "c/") expected {"err":null,"matched":false} got {"err":null,"matched":true}
+[  87/200] killed   src/go_path.rs:278:29  `||` → `&&`  (binop, in match_)
+             by go-path: Match("*[^a]", "-") expected {"err":null,"matched":true} got {"err":null,"matched":false}
+[  88/200] killed   src/go_path.rs:288:21  `<` → `<=`  (binop, in match_)
+             by go-path: driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)
+[  89/200] killed   src/go_path.rs:289:52  `1` → `2`  (literal, in match_)
+             by go-path: driver crashed: driver `./.rra/mutants/target/release/ports-driver go-path`: writing requests: Broken pipe (os error 32)
+[  90/200] killed   src/go_path.rs:291:47  `&&` → `||`  (binop, in match_)
+             by go-path: Match("*c*", "é-ca") expected {"err":null,"matched":true} got {"err":null,"matched":false}
+[  91/200] killed   src/go_path.rs:291:50  `!` → ``  (not, in match_)
+             by go-path: Match("*[[\\]]", "-cé]") expected {"err":null,"matched":true} got {"err":null,"matched":false}
+[  92/200] timeout  src/go_path.rs:292:31  `+=` → `-=`  (binop, in match_)
+             by go-path: timed out after 2.8 s
+[  93/200] killed   src/go_path.rs:292:34  `1` → `2`  (literal, in match_)
+             by go-path: Match("*/", "*/*/") expected {"err":null,"matched":false} got {"err":null,"matched":true}
+[  94/200] SURVIVED src/go_path.rs:298:40  `false` → `true`  (bool, in match_)
+[  95/200] killed   src/go_path.rs:308:25  `false` → `true`  (bool, in match_)
+             by go-path: Match("-\\***b\\", "aa]?--") expected {"err":"syntax error in pattern","matched":false} got {"err":"syntax error in pattern","matched":true}
+[  96/200] killed   src/lib.rs:51:49  `0` → `1`  (literal, in call)
+             by go-path: Dir("🦀b") expected "." got error "arg 1 must be a string"
+[  97/200] killed   src/lib.rs:53:54  `0` → `1`  (literal, in call)
+             by go-path: IsAbs("🦀b") expected false got error "arg 1 must be a string"
+[  98/200] killed   src/lib.rs:58:58  `0` → `1`  (literal, in call)
+             by go-path: Join(["",""]) expected "" got error "arg 1 must be an array"
+[  99/200] killed   src/lib.rs:60:57  `1` → `0`  (literal, in call)
+             by go-path: Match("c", "-*é🦀") expected {"err":null,"matched":false} got {"err":null,"matched":true}
+[ 100/200] killed   src/lib.rs:67:82  `0` → `1`  (literal, in call)
+             by ruby-shellwords: shelljoin(["9Z"," _\"\""]) expected "9Z \\ _\\\"\\\"" got error "arg 1 must be an array"
+[ 101/200] killed   src/lib.rs:69:68  `1` → `0`  (literal, in call)
+             by php-text: similar_text("Honeyman", "ééA AcBéé") expected [0,0.0] got [8,100.0]
+[ 102/200] killed   src/lib.rs:69:68  `1` → `2`  (literal, in call)
+             by php-text: similar_text("Honeyman", "ééA AcBéé") expected [0,0.0] got error "arg 2 must be a string"
+[ 103/200] killed   src/lib.rs:74:63  `2` → `3`  (literal, in call)
+             by php-text: levenshtein("", "ab ", 5, 2, 5) expected 15 got 6
+[ 104/200] killed   src/lib.rs:74:73  `3` → `4`  (literal, in call)
+             by php-text: levenshtein("cébAaéBbc", " bcA", 5, 2, 3) expected 27 got 30
+[ 105/200] killed   src/lib.rs:74:131  `1` → `0`  (literal, in call)
+             by php-text: levenshtein("B  BAA", "cbéacBé c") expected 10 got 9
+[ 106/200] SURVIVED src/lib.rs:87:38  `2` → `1`  (literal, in call)
+[ 107/200] SURVIVED src/lib.rs:87:38  `2` → `3`  (literal, in call)
+[ 108/200] killed   src/lib.rs:88:38  `1` → `0`  (literal, in call)
+             by py-colorsys: hsv_to_rgb(0.0, 1.1278065330124853, 0.4982669737130139) expected [0.4982669737130139,-0.06368177442488349,-0.0636817744248834… got [0.4982669737130139,0.4982669737130139,0.4982669737130139]
+[ 109/200] SURVIVED src/lib.rs:88:38  `1` → `2`  (literal, in call)
+[ 110/200] killed   src/lib.rs:91:55  `2` → `1`  (literal, in call)
+             by py-colorsys: rgb_to_hsv(1e-09, 0.6182397291951174, 0.6969347214189263) expected [0.5188193121292874,0.9999999985651454,0.6969347214189263] got [0.5,0.9999999983825045,0.6182397291951174]
+[ 111/200] killed   src/lib.rs:91:55  `2` → `3`  (literal, in call)
+             by py-colorsys: rgb_to_hsv(1e-09, 0.6182397291951174, 0.6969347214189263) expected [0.5188193121292874,0.9999999985651454,0.6969347214189263] got error "TypeError: missing argument 3"
+[ 112/200] SURVIVED src/lib.rs:106:43  `&&` → `||`  (binop, in call)
+[ 113/200] killed   src/lib.rs:123:20  `!=` → `==`  (binop, in call)
+             by c-zlib: crc32(1, "d0cbcae8aa721cb0848e487c19bf80") expected 3138553362 got error "ValueError: unknown fn: crc32"
+[ 114/200] killed   src/lib.rs:123:31  `&&` → `||`  (binop, in call)
+             by c-zlib: adler32(4294967295, "d064d7") expected 71762457 got error "ValueError: unknown fn: adler32"
+[ 115/200] SURVIVED src/lib.rs:132:39  `2` → `1`  (literal, in call)
+[ 116/200] killed   src/lib.rs:132:41  `==` → `!=`  (binop, in call)
+             by c-zlib: adler32(4294967295, "d064d7") expected 71762457 got error "ValueError: data must be an even-length hex string"
+[ 117/200] killed   src/lib.rs:134:48  `2` → `1`  (literal, in call)
+             by c-zlib: driver crashed: driver `./.rra/mutants/target/release/ports-driver c-zlib`: writing requests: Broken pipe (os error 32)
+[ 118/200] killed   src/lib.rs:134:48  `2` → `3`  (literal, in call)
+             by c-zlib: adler32(4294967295, "d064d7") expected 71762457 got 36569410
+[ 119/200] killed   src/lib.rs:135:50  `2` → `1`  (literal, in call)
+             by c-zlib: adler32(4294967295, "d064d7") expected 71762457 got 57672002
+[ 120/200] killed   src/lib.rs:135:50  `2` → `3`  (literal, in call)
+             by c-zlib: driver crashed: driver `./.rra/mutants/target/release/ports-driver c-zlib`: writing requests: Broken pipe (os error 32)
+[ 121/200] killed   src/lib.rs:135:57  `2` → `3`  (literal, in call)
+             by c-zlib: driver crashed: driver `./.rra/mutants/target/release/ports-driver c-zlib`: writing requests: Broken pipe (os error 32)
+[ 122/200] killed   src/lib.rs:135:63  `+` → `-`  (binop, in call)
+             by c-zlib: driver crashed: driver `./.rra/mutants/target/release/ports-driver c-zlib`: writing requests: Broken pipe (os error 32)
+[ 123/200] killed   src/lib.rs:135:65  `2` → `1`  (literal, in call)
+             by c-zlib: adler32(4294967295, "d064d7") expected 71762457 got 7864366
+[ 124/200] killed   src/lib.rs:135:65  `2` → `3`  (literal, in call)
+             by c-zlib: driver crashed: driver `./.rra/mutants/target/release/ports-driver c-zlib`: writing requests: Broken pipe (os error 32)
+[ 125/200] killed   src/lib.rs:135:69  `16` → `17`  (literal, in call)
+             by c-zlib: adler32(4294967295, "d064d7") expected 71762457 got 75956793
+[ 126/200] SURVIVED src/lib.rs:135:83  `0` → `1`  (literal, in call)
+[ 127/200] SURVIVED src/php_text.rs:5:62  `0` → `1`  (literal, in similar_str)
+[ 128/200] killed   src/php_text.rs:6:14  `0` → `1`  (literal, in similar_str)
+             by php-text: similar_text("B  BAA", "cbéacBé c") expected [2,23.529411764705884] got [1,11.764705882352942]
+[ 129/200] killed   src/php_text.rs:9:61  `+` → `-`  (binop, in similar_str)
+             by php-text: driver crashed: driver `./.rra/mutants/target/release/ports-driver php-text`: writing requests: Broken pipe (os error 32)
+[ 130/200] timeout  src/php_text.rs:10:22  `1` → `0`  (literal, in similar_str)
+             by php-text: timed out after 2.9 s
+[ 131/200] killed   src/php_text.rs:12:18  `>` → `>=`  (binop, in similar_str)
+             by php-text: similar_text("B  BAA", "cbéacBé c") expected [2,23.529411764705884] got [1,11.764705882352942]
+[ 132/200] SURVIVED src/php_text.rs:28:29  `>` → `>=`  (binop, in similar_char)
+[ 133/200] SURVIVED src/php_text.rs:28:33  `&&` → `||`  (binop, in similar_char)
+[ 134/200] SURVIVED src/php_text.rs:31:33  `&&` → `||`  (binop, in similar_char)
+[ 135/200] killed   src/php_text.rs:32:59  `+` → `-`  (binop, in similar_char)
+             by php-text: driver crashed: driver `./.rra/mutants/target/release/ports-driver php-text`: writing requests: Broken pipe (os error 32)
+[ 136/200] killed   src/php_text.rs:43:16  `+` → `-`  (binop, in similar_text)
+             by php-text: similar_text("ééAab", "ABéé ") expected [4,57.142857142857146] got [0,0.0]
+[ 137/200] killed   src/php_text.rs:61:29  `0` → `1`  (literal, in levenshtein)
+             by php-text: driver crashed: driver `./.rra/mutants/target/release/ports-driver php-text`: writing requests: Broken pipe (os error 32)
+[ 138/200] killed   src/php_text.rs:64:20  `0` → `1`  (literal, in levenshtein)
+             by php-text: levenshtein("cébAaéBbc", " bcA", 5, 2, 3) expected 27 got 26
+[ 139/200] killed   src/php_text.rs:64:23  `+` → `-`  (binop, in levenshtein)
+             by php-text: levenshtein("Honeyman", "ééA AcBéé") expected 13 got 5
+[ 140/200] killed   src/php_text.rs:66:41  `==` → `!=`  (binop, in levenshtein)
+             by php-text: levenshtein("Honeyman", "ééA AcBéé") expected 13 got 5
+[ 141/200] killed   src/php_text.rs:67:30  `1` → `0`  (literal, in levenshtein)
+             by php-text: levenshtein("é abaAccé", " Aa") expected 9 got 11
+[ 142/200] killed   src/php_text.rs:67:33  `+` → `-`  (binop, in levenshtein)
+             by php-text: levenshtein("Honeyman", "ééA AcBéé") expected 13 got 5
+[ 143/200] SURVIVED src/php_text.rs:68:19  `<` → `<=`  (binop, in levenshtein)
+[ 144/200] killed   src/php_text.rs:71:29  `+` → `-`  (binop, in levenshtein)
+             by php-text: levenshtein("Honeyman", "ééA AcBéé") expected 13 got -5
+[ 145/200] SURVIVED src/php_text.rs:72:19  `<` → `<=`  (binop, in levenshtein)
+[ 146/200] killed   src/php_text.rs:75:19  `+` → `-`  (binop, in levenshtein)
+             by php-text: driver crashed: driver `./.rra/mutants/target/release/ports-driver php-text`: writing requests: Broken pipe (os error 32)
+[ 147/200] killed   src/php_text.rs:75:21  `1` → `0`  (literal, in levenshtein)
+             by php-text: levenshtein("B  BAA", "cbéacBé c") expected 10 got 11
+[ 148/200] SURVIVED src/php_text.rs:86:47  `4` → `3`  (literal, in soundex)
+[ 149/200] SURVIVED src/php_text.rs:86:47  `4` → `5`  (literal, in soundex)
+[ 150/200] SURVIVED src/php_text.rs:87:26  `1` → `0`  (literal, in soundex)
+[ 151/200] killed   src/php_text.rs:89:25  `4` → `5`  (literal, in soundex)
+             by php-text: soundex("Ashcraft") expected "A226" got "A2261"
+[ 152/200] killed   src/php_text.rs:98:25  `!=` → `==`  (binop, in soundex)
+             by php-text: soundex("Hello") expected "H400" got "H000"
+[ 153/200] killed   src/php_text.rs:99:25  `0` → `1`  (literal, in soundex)
+             by php-text: soundex("Hello") expected "H400" got "H4\u00000"
+[ 154/200] SURVIVED src/py_colorsys.rs:18:32  `<` → `<=`  (binop, in py_mod)
+[ 155/200] killed   src/py_colorsys.rs:26:10  `==` → `!=`  (binop, in div)
+             by py-colorsys: rgb_to_hsv(1e-09, 0.6182397291951174, 0.6969347214189263) expected [0.5188193121292874,0.9999999985651454,0.6969347214189263] got error "ZeroDivisionError: float division by zero"
+[ 156/200] SURVIVED src/py_colorsys.rs:43:10  `<` → `<=`  (binop, in py_min)
+[ 157/200] killed   src/py_colorsys.rs:55:33  `+` → `-`  (binop, in rgb_to_yiq)
+             by py-colorsys: rgb_to_yiq(0.1391997804539165, 0.6789423856299466, 0.7308746209205794) expected [0.5227321499591071,-0.34001242059343856,-0.0987571242682878… got [0.3619397333565797,-0.26443998479025066,0.04434812650796155…
+[ 158/200] killed   src/py_colorsys.rs:56:23  `-` → `+`  (binop, in rgb_to_yiq)
+             by py-colorsys: rgb_to_yiq(0.1391997804539165, 0.6789423856299466, 0.7308746209205794) expected [0.5227321499591071,-0.34001242059343856,-0.0987571242682878… got [0.5227321499591071,0.4336311613460399,-0.09875712426828784]
+[ 159/200] killed   src/py_colorsys.rs:56:28  `-` → `+`  (binop, in rgb_to_yiq)
+             by py-colorsys: rgb_to_yiq(0.1391997804539165, 0.6789423856299466, 0.7308746209205794) expected [0.5227321499591071,-0.34001242059343856,-0.0987571242682878… got [0.5227321499591071,-0.2276154862742435,-0.09875712426828784…
+[ 160/200] killed   src/py_colorsys.rs:56:40  `-` → `+`  (binop, in rgb_to_yiq)
+             by py-colorsys: rgb_to_yiq(0.1391997804539165, 0.6789423856299466, 0.7308746209205794) expected [0.5227321499591071,-0.34001242059343856,-0.0987571242682878… got [0.5227321499591071,-0.6222877815713563,-0.09875712426828784…
+[ 161/200] killed   src/py_colorsys.rs:66:15  `-` → `+`  (binop, in yiq_to_rgb)
+             by py-colorsys: yiq_to_rgb(-0.0, 0.9202798470109053, 0.1324786822443842) expected [0.9540045761673324,0.0,0.0] got [0.9540045761673324,0.1686660166112559,0.0]
+[ 162/200] killed   src/py_colorsys.rs:67:45  `+` → `-`  (binop, in yiq_to_rgb)
+             by py-colorsys: yiq_to_rgb(0.999999999999, 1.1560228327110016, 0.3496937150379302) expected [1.0,0.4600420316329603,0.3161256106844217] got [1.0,0.4600420316329603,0.0]
+[ 163/200] killed   src/py_colorsys.rs:77:12  `-` → `+`  (binop, in hue)
+             by py-colorsys: rgb_to_hls(1.1617417019337934, 1.0584233348779477, 0.11291690425590939) expected [0.15024855004626855,0.6373293030948515,1.4459740015226392] got [0.1830847832870648,0.6373293030948515,1.4459740015226392]
+[ 164/200] killed   src/py_colorsys.rs:81:18  `-` → `+`  (binop, in hue)
+             by py-colorsys: rgb_to_hsv(1e-09, 0.6182397291951174, 0.6969347214189263) expected [0.5188193121292874,0.9999999985651454,0.6969347214189263] got [0.8521526454626208,0.9999999985651454,0.6969347214189263]
+[ 165/200] killed   src/py_colorsys.rs:97:18  `<=` → `<`  (binop, in rgb_to_hls)
+             by py-colorsys: rgb_to_hls(0.3333333333333333, 0.5277350681355293, 0.6666666666666666) expected [0.5694657992655686,0.5,0.3333333333333333] got [0.5694657992655686,0.5,0.33333333333333326]
+[ 166/200] SURVIVED src/py_colorsys.rs:109:12  `<` → `<=`  (binop, in v)
+[ 167/200] killed   src/py_colorsys.rs:110:44  `-` → `+`  (binop, in v)
+             by py-colorsys: hls_to_rgb(0.8691310034143171, 0.16666666666666666, 0.19216770473000205) expected [0.19869461745500033,0.13463871587833298,0.18493630526671123… got [0.19869461745500033,0.13463871587833298,0.5967883391032935]
+[ 168/200] killed   src/py_colorsys.rs:122:53  `+` → `-`  (binop, in hls_to_rgb)
+             by py-colorsys: hls_to_rgb(1e-09, 0.8478932809988842, -0.0005304644922892732) expected [0.8478125937854155,0.8479739682113846,0.8479739682123528] got [0.848873522769994,0.8469130392395373,0.8469130392277744]
+[ 169/200] killed   src/py_colorsys.rs:123:22  `-` → `+`  (binop, in hls_to_rgb)
+             by py-colorsys: hls_to_rgb(1e-09, 0.8478932809988842, -0.0005304644922892732) expected [0.8478125937854155,0.8479739682113846,0.8479739682123528] got [0.8478125937854155,2.543599145608465,2.543599155783184]
+[ 170/200] killed   src/py_colorsys.rs:133:13  `==` → `!=`  (binop, in rgb_to_hsv)
+             by py-colorsys: rgb_to_hsv(1e-09, 0.6182397291951174, 0.6969347214189263) expected [0.5188193121292874,0.9999999985651454,0.6969347214189263] got [0.0,0.0,0.6969347214189263]
+[ 171/200] killed   src/py_colorsys.rs:144:10  `==` → `!=`  (binop, in hsv_to_rgb)
+             by py-colorsys: hsv_to_rgb(0.8975155835461268, 0.1095076980360365, 0.611869733678631) expected [0.611869733678631,0.5448652876455613,0.5860667569546464] got [0.611869733678631,0.611869733678631,0.611869733678631]
+[ 172/200] killed   src/py_colorsys.rs:155:15  `-` → `+`  (binop, in hsv_to_rgb)
+             by py-colorsys: hsv_to_rgb(0.8975155835461268, 0.1095076980360365, 0.611869733678631) expected [0.611869733678631,0.5448652876455613,0.5860667569546464] got [0.611869733678631,0.5448652876455613,-0.08397770337604933]
+[ 173/200] killed   src/py_colorsys.rs:158:22  `-` → `+`  (binop, in hsv_to_rgb)
+             by py-colorsys: hsv_to_rgb(1.0, 0.3333333333333333, 0.09314647022259903) expected [0.09314647022259903,0.06209764681506603,0.06209764681506603… got [0.09314647022259903,0.12419529363013204,0.06209764681506603…
+[ 174/200] killed   src/py_colorsys.rs:164:9  `3` → `4`  (literal, in hsv_to_rgb)
+             by py-colorsys: hsv_to_rgb(0.7016557261952103, 0.3333333333333333, 0.7286213748985779) expected [0.53673513658591,0.48574758326571865,0.7286213748985779] got [0.48574758326571865,0.6776338215783866,0.7286213748985779]
+[ 175/200] killed   src/py_colorsys.rs:165:9  `4` → `3`  (literal, in hsv_to_rgb)
+             by py-colorsys: hsv_to_rgb(0.7016557261952103, 0.3333333333333333, 0.7286213748985779) expected [0.53673513658591,0.48574758326571865,0.7286213748985779] got [0.7286213748985779,0.48574758326571865,0.6776338215783866]
+[ 176/200] killed   src/py_colorsys.rs:165:9  `4` → `5`  (literal, in hsv_to_rgb)
+             by py-colorsys: hsv_to_rgb(0.8975155835461268, 0.1095076980360365, 0.611869733678631) expected [0.611869733678631,0.5448652876455613,0.5860667569546464] got [0.5706682643695459,0.5448652876455613,0.611869733678631]
+[ 177/200] killed   src/rb_shellwords.rs:47:18  `1` → `2`  (literal, in shellsplit)
+             by ruby-shellwords: shellsplit("\\'\t\t\u0000\\'{$b}\\'") expected ["'","\u0000'{$b}'"] got ["'","'{$b}'"]
+[ 178/200] killed   src/rb_shellwords.rs:55:39  `1` → `2`  (literal, in shellsplit)
+             by ruby-shellwords: shellsplit("\\'''b\\c\t{}`''") expected ["'bc","{}`"] got error "ArgumentError: Unmatched quote: \"\\\\'''b\\\\c\\t{}`…
+[ 179/200] killed   src/rb_shellwords.rs:56:35  `1` → `2`  (literal, in shellsplit)
+             by ruby-shellwords: driver crashed: driver `./.rra/mutants/target/release/ports-driver ruby-shellwords`: writing requests: Broken pipe (os error 32)
+[ 180/200] killed   src/rb_shellwords.rs:57:29  `1` → `2`  (literal, in shellsplit)
+             by ruby-shellwords: shellsplit("`'\\'\\\"") expected ["`\\\""] got error "ArgumentError: Unmatched quote: \"`'\\\\'\\\\\\\"\""
+[ 181/200] killed   src/rb_shellwords.rs:64:33  `1` → `0`  (literal, in shellsplit)
+             by ruby-shellwords: driver crashed: driver `./.rra/mutants/target/release/ports-driver ruby-shellwords`: writing requests: Broken pipe (os error 32)
+[ 182/200] killed   src/rb_shellwords.rs:64:33  `1` → `2`  (literal, in shellsplit)
+             by ruby-shellwords: shellsplit("\"\"🦀\\") expected ["🦀\\"] got error "ArgumentError: Unmatched quote: \"\\\"\\\"\\u{1F980}\…
+[ 183/200] SURVIVED src/rb_shellwords.rs:72:37  `1` → `2`  (literal, in shellsplit)
+[ 184/200] timeout  src/rb_shellwords.rs:74:35  `1` → `0`  (literal, in shellsplit)
+             by ruby-shellwords: timed out after 2.7 s
+[ 185/200] killed   src/rb_shellwords.rs:74:35  `1` → `2`  (literal, in shellsplit)
+             by ruby-shellwords: shellsplit("`$`\"\"\"\\\"}\"\"\t") expected error "ArgumentError: Unmatched quote: \"`$`\\\"\\\"\\\"\\\\… got ["`$`\"}\""]
+[ 186/200] killed   src/rb_shellwords.rs:85:30  `==` → `!=`  (binop, in shellsplit)
+             by ruby-shellwords: shellsplit("\"  b{\\\"\"") expected ["  b{\""] got ["  b\\\""]
+[ 187/200] killed   src/rb_shellwords.rs:85:38  `&&` → `||`  (binop, in shellsplit)
+             by ruby-shellwords: driver crashed: driver `./.rra/mutants/target/release/ports-driver ruby-shellwords`: writing requests: Broken pipe (os error 32)
+[ 188/200] SURVIVED src/rb_shellwords.rs:85:45  `1` → `0`  (literal, in shellsplit)
+[ 189/200] SURVIVED src/rb_shellwords.rs:85:47  `<` → `<=`  (binop, in shellsplit)
+[ 190/200] killed   src/rb_shellwords.rs:85:58  `&&` → `||`  (binop, in shellsplit)
+             by ruby-shellwords: driver crashed: driver `./.rra/mutants/target/release/ports-driver ruby-shellwords`: writing requests: Broken pipe (os error 32)
+[ 191/200] timeout  src/rb_shellwords.rs:90:30  `1` → `0`  (literal, in shellsplit)
+             by ruby-shellwords: timed out after 2.7 s
+[ 192/200] killed   src/rb_shellwords.rs:90:30  `1` → `2`  (literal, in shellsplit)
+             by ruby-shellwords: shellsplit("\"  b{\\\"\"") expected ["  b{\""] got [" b\""]
+[ 193/200] killed   src/rb_shellwords.rs:94:25  `1` → `2`  (literal, in shellsplit)
+             by ruby-shellwords: shellsplit("}  \"\"'a") expected error "ArgumentError: Unmatched quote: \"}  \\\"\\\"'a\"" got ["}","a"]
+[ 194/200] killed   src/rb_shellwords.rs:98:22  `+` → `-`  (binop, in shellsplit)
+             by ruby-shellwords: driver crashed: driver `./.rra/mutants/target/release/ports-driver ruby-shellwords`: writing requests: Broken pipe (os error 32)
+[ 195/200] killed   src/rb_shellwords.rs:98:24  `1` → `2`  (literal, in shellsplit)
+             by ruby-shellwords: shellsplit("\\\n\n\\\"") expected ["\\\n","\""] got error "ArgumentError: Unmatched quote: \"\\\\\\n\\n\\\\\\\"\…
+[ 196/200] killed   src/rb_shellwords.rs:99:36  `+` → `-`  (binop, in shellsplit)
+             by ruby-shellwords: driver crashed: driver `./.rra/mutants/target/release/ports-driver ruby-shellwords`: writing requests: Broken pipe (os error 32)
+[ 197/200] killed   src/rb_shellwords.rs:104:26  `1` → `2`  (literal, in shellsplit)
+             by ruby-shellwords: shellsplit("\"\"🦀\\") expected ["🦀\\"] got []
+[ 198/200] killed   src/rb_shellwords.rs:109:29  `&&` → `||`  (binop, in shellsplit)
+             by ruby-shellwords: driver crashed: driver `./.rra/mutants/target/release/ports-driver ruby-shellwords`: writing requests: Broken pipe (os error 32)
+[ 199/200] killed   src/rb_shellwords.rs:117:14  `<` → `<=`  (binop, in shellsplit)
+             by ruby-shellwords: driver crashed: driver `./.rra/mutants/target/release/ports-driver ruby-shellwords`: writing requests: Broken pipe (os error 32)
+[ 200/200] killed   src/rb_shellwords.rs:137:12  `!` → ``  (not, in shellescape)
+             by ruby-shellwords: shellescape("*") expected "\\*" got "*"
+
+mutants: 200 tested of 624 sites; 163 killed, 8 timed out, 27 survived the suites, 2 unviable; 249.8 s
+suite score: 86.36% (171 of 198 viable mutants caught by the suites)
+  first killed by: c-zlib 29, go-path 74, php-text 23, py-colorsys 23, ruby-shellwords 22
+  binop                    killed   75  survived   11  unviable    0
+  bool                     killed    6  survived    1  unviable    0
+  literal                  killed   80  survived   15  unviable    2
+  method                   killed    2  survived    0  unviable    0
+  not                      killed    8  survived    0  unviable    0
+still alive (27): behavior no recorded call reaches, or equivalent mutants:
+  #51    src/c_zlib.rs:66:14  `>=` → `>`  in adler32
+  #112   src/go_path.rs:36:18  `2` → `3`  in clean
+  #171   src/go_path.rs:138:30  `1` → `0`  in decode_rune
+  #173   src/go_path.rs:142:26  `1` → `0`  in decode_rune
+  #211   src/go_path.rs:182:35  `1` → `2`  in get_esc
+  #286   src/go_path.rs:298:40  `false` → `true`  in match_
+  #332   src/lib.rs:87:38  `2` → `1`  in call
+  #333   src/lib.rs:87:38  `2` → `3`  in call
+  #335   src/lib.rs:88:38  `1` → `2`  in call
+  #348   src/lib.rs:106:43  `&&` → `||`  in call
+  #359   src/lib.rs:132:39  `2` → `1`  in call
+  #376   src/lib.rs:135:83  `0` → `1`  in call
+  #380   src/php_text.rs:5:62  `0` → `1`  in similar_str
+  #405   src/php_text.rs:28:29  `>` → `>=`  in similar_char
+  #407   src/php_text.rs:28:33  `&&` → `||`  in similar_char
+  #414   src/php_text.rs:31:33  `&&` → `||`  in similar_char
+  #436   src/php_text.rs:68:19  `<` → `<=`  in levenshtein
+  #438   src/php_text.rs:72:19  `<` → `<=`  in levenshtein
+  #442   src/php_text.rs:86:47  `4` → `3`  in soundex
+  #443   src/php_text.rs:86:47  `4` → `5`  in soundex
+  #444   src/php_text.rs:87:26  `1` → `0`  in soundex
+  #461   src/py_colorsys.rs:18:32  `<` → `<=`  in py_mod
+  #466   src/py_colorsys.rs:43:10  `<` → `<=`  in py_min
+  #504   src/py_colorsys.rs:109:12  `<` → `<=`  in v
+  #561   src/rb_shellwords.rs:72:37  `1` → `2`  in shellsplit
+  #578   src/rb_shellwords.rs:85:45  `1` → `0`  in shellsplit
+  #580   src/rb_shellwords.rs:85:47  `<` → `<=`  in shellsplit
+report: ./.rra/mutants.json
+report: ./.rra/report.md and ./.rra/report.html
+ledger OK: 34 entries, chain intact

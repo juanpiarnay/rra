@@ -1,0 +1,35 @@
+{
+  "checks": [
+    {
+      "name": "parity:lib",
+      "pass": true,
+      "detail": "206086/206086 (100.00%, need 100.00%), 206086 bit-exact, 0 crashes"
+    },
+    {
+      "name": "parity:fixtures",
+      "pass": true,
+      "detail": "2074/2074 (100.00%, need 100.00%), 2074 bit-exact, 0 crashes"
+    },
+    {
+      "name": "fuzz",
+      "pass": true,
+      "detail": "30000 generated from `fixtures` (seed 7): 0 divergences, 197 new behaviors"
+    },
+    {
+      "name": "unsafe",
+      "pass": true,
+      "detail": "0 unsafe items"
+    },
+    {
+      "name": "panics",
+      "pass": true,
+      "detail": "0 possible panics without `// rra:` justification, 1 justified"
+    },
+    {
+      "name": "clippy",
+      "pass": true,
+      "detail": "no warnings"
+    }
+  ],
+  "pass": true
+}

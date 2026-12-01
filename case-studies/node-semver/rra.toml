@@ -1,0 +1,67 @@
+# `rra gate`: is the port ready?
+
+[port]
+path = "port"
+clippy = true
+unsafe = "deny"
+panics = "deny"
+
+[[suite]]
+name = "lib"                 # 206,086 recorded calls
+candidate = ["./port/target/release/semver-driver"]
+
+[[suite]]
+name = "fixtures"            # node-semver's own test fixtures
+candidate = ["./port/target/release/semver-driver"]
+
+[fuzz]                       # differential fuzzing from the fixtures must find nothing
+from = "fixtures"
+original = ["node", "drivers/node/driver.js"]
+candidate = ["./port/target/release/semver-driver"]
+budget = 30000
+seed = 7
+# explore functions the fixtures never call, too
+fns = ["coerce", "clean", "diff", "minVersion", "maxSatisfying", "minSatisfying", "toComparators",
+       "compareBuild", "sort", "rsort", "major", "minor", "patch", "prerelease", "parse", "cmp",
+       "outside", "truncate", "rcompare", "compareLoose"]
+
+# `rra mutants`: plant bugs in the port, one at a time, and check that the suites catch them
+[mutants]
+bin = "semver-driver"
+suites = ["fixtures", "lib"]   # cheapest first: a mutant stops at its first kill
+max = 150                      # sample of the operator mutants; the rules below always run
+seed = 1
+
+[mutants.hunt]                 # attack survivors with differential fuzzing (node-semver vs the mutant)
+from = "lib"
+original = ["node", "drivers/node/driver.js"]
+budget = 10000
+fns = ["coerce", "clean", "diff", "minVersion", "maxSatisfying", "minSatisfying", "toComparators",
+       "compareBuild", "sort", "rsort", "major", "minor", "patch", "prerelease", "parse", "cmp",
+       "outside", "truncate", "rcompare", "compareLoose", "inc", "intersects"]
+
+# The five "natural Rust" mistakes of mutants/build.sh, as rules
+[[mutants.replace]]
+name = "rust-trim"
+find = "s.trim_matches(is_ws)"
+with = "s.trim()"
+
+[[mutants.replace]]
+name = "rust-whitespace"
+find = 'js.replace(r"\s", WS_CLASS)'
+with = "js.to_string()"
+
+[[mutants.replace]]
+name = "rust-digits"
+find = '.replace(r"\d", "[0-9]")'
+with = ""
+
+[[mutants.replace]]
+name = "unbounded-regex"
+find = "compile(&make_safe(t.s(name)))"
+with = "compile(t.s(name))"
+
+[[mutants.replace]]
+name = "rust-number-format"
+find = "if (1e-6..1e21).contains(&a) {"
+with = "if true {"

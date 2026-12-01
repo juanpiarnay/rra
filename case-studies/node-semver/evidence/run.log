@@ -1,0 +1,564 @@
+initialised ./.rra
+## 1. Record node-semver
+captured 206086 behaviors (20409 raise errors) in 2920 ms -> ./.rra/captures/lib.jsonl
+captured 2074 behaviors (0 raise errors) in 111 ms -> ./.rra/captures/fixtures.jsonl
+captured 39674 behaviors (1645 raise errors) in 506 ms -> ./.rra/captures/core.jsonl
+captured 39674 behaviors (754 raise errors) in 428 ms -> ./.rra/captures/core-loose.jsonl
+## 2. Verify the Rust port
+rust-port: 206086/206086 behaviors match (100.00%) in 856 ms
+report: ./.rra/verify/lib--rust-port.json
+rust-port: 2074/2074 behaviors match (100.00%) in 34 ms
+report: ./.rra/verify/fixtures--rust-port.json
+rust-port: 39674/39674 behaviors match (100.00%) in 112 ms
+report: ./.rra/verify/core--rust-port.json
+rust-port: 39674/39674 behaviors match (100.00%) in 135 ms
+report: ./.rra/verify/core-loose--rust-port.json
+## 3. Planted bugs vs node-semver's own fixtures (they all pass: the fixtures can't see them)
+fixtures-vs-rust-digits: 2074/2074 behaviors match (100.00%) in 848 ms
+report: ./.rra/verify/fixtures--fixtures-vs-rust-digits.json
+fixtures-vs-rust-number-format: 2074/2074 behaviors match (100.00%) in 32 ms
+report: ./.rra/verify/fixtures--fixtures-vs-rust-number-format.json
+fixtures-vs-rust-trim: 2074/2074 behaviors match (100.00%) in 35 ms
+report: ./.rra/verify/fixtures--fixtures-vs-rust-trim.json
+fixtures-vs-rust-whitespace: 2074/2074 behaviors match (100.00%) in 31 ms
+report: ./.rra/verify/fixtures--fixtures-vs-rust-whitespace.json
+fixtures-vs-unbounded-regex: 2074/2074 behaviors match (100.00%) in 19 ms
+report: ./.rra/verify/fixtures--fixtures-vs-unbounded-regex.json
+## 4. Same bugs, differential fuzzing that starts from the same fixtures
+fuzz: 2074 seeds + 30000 generated -> kept 185 new (57 novel behaviors, 75 divergences, 53 sampled, 0 driver crashes); 91 distinct behaviors; 15365 ms
+  25 kinds of disagreement; 6433 more calls disagreed the same way and were not kept (--keep-per-divergence 3)
+  divergences in ltr: 24
+  divergences in validRange: 51
+suite `fuzz-rust-digits`: 2259 cases -> ./.rra/captures/fuzz-rust-digits.jsonl
+fuzz: 2074 seeds + 30000 generated -> kept 131 new (64 novel behaviors, 0 divergences, 67 sampled, 0 driver crashes); 98 distinct behaviors; 2678 ms
+suite `fuzz-rust-number-format`: 2205 cases -> ./.rra/captures/fuzz-rust-number-format.jsonl
+fuzz: 2074 seeds + 30000 generated -> kept 249 new (60 novel behaviors, 146 divergences, 43 sampled, 0 driver crashes); 94 distinct behaviors; 2717 ms
+  50 kinds of disagreement; 8782 more calls disagreed the same way and were not kept (--keep-per-divergence 3)
+  divergences in gtr: 14
+  divergences in inc: 6
+  divergences in intersects: 24
+  divergences in ltr: 63
+  divergences in truncate: 3
+  divergences in valid: 6
+  divergences in validRange: 30
+suite `fuzz-rust-trim`: 2323 cases -> ./.rra/captures/fuzz-rust-trim.jsonl
+fuzz: 2074 seeds + 30000 generated -> kept 163 new (60 novel behaviors, 57 divergences, 46 sampled, 0 driver crashes); 94 distinct behaviors; 2782 ms
+  21 kinds of disagreement; 6751 more calls disagreed the same way and were not kept (--keep-per-divergence 3)
+  divergences in satisfies: 15
+  divergences in validRange: 42
+suite `fuzz-rust-whitespace`: 2237 cases -> ./.rra/captures/fuzz-rust-whitespace.jsonl
+fuzz: 2074 seeds + 30000 generated -> kept 134 new (66 novel behaviors, 18 divergences, 50 sampled, 0 driver crashes); 100 distinct behaviors; 2421 ms
+  6 kinds of disagreement; 3983 more calls disagreed the same way and were not kept (--keep-per-divergence 3)
+  divergences in inc: 3
+  divergences in satisfies: 15
+suite `fuzz-unbounded-regex`: 2208 cases -> ./.rra/captures/fuzz-unbounded-regex.jsonl
+## 4b. Same, plus functions the fixtures never call (--fns): all five caught
+fuzz: 2074 seeds + 30000 generated -> kept 486 new (217 novel behaviors, 229 divergences, 40 sampled, 0 driver crashes); 256 distinct behaviors; 15306 ms
+  83 kinds of disagreement; 8569 more calls disagreed the same way and were not kept (--keep-per-divergence 3)
+  divergences in compareLoose: 3
+  divergences in eq: 9
+  divergences in minVersion: 42
+  divergences in toComparators: 136
+  divergences in validRange: 39
+suite `fuzz-fns-rust-digits`: 2560 cases -> ./.rra/captures/fuzz-fns-rust-digits.jsonl
+fuzz: 2074 seeds + 30000 generated -> kept 268 new (212 novel behaviors, 18 divergences, 38 sampled, 0 driver crashes); 247 distinct behaviors; 2314 ms
+  6 kinds of disagreement; 10046 more calls disagreed the same way and were not kept (--keep-per-divergence 3)
+  divergences in cmp: 3
+  divergences in coerce: 15
+suite `fuzz-fns-rust-number-format`: 2342 cases -> ./.rra/captures/fuzz-fns-rust-number-format.jsonl
+fuzz: 2074 seeds + 30000 generated -> kept 411 new (210 novel behaviors, 149 divergences, 52 sampled, 0 driver crashes); 252 distinct behaviors; 2523 ms
+  53 kinds of disagreement; 7138 more calls disagreed the same way and were not kept (--keep-per-divergence 3)
+  divergences in clean: 3
+  divergences in eq: 6
+  divergences in gt: 3
+  divergences in gte: 4
+  divergences in gtr: 13
+  divergences in inc: 6
+  divergences in intersects: 1
+  divergences in lt: 1
+  divergences in ltr: 21
+  divergences in maxSatisfying: 12
+  divergences in neq: 30
+  divergences in satisfies: 3
+  divergences in validRange: 46
+suite `fuzz-fns-rust-trim`: 2485 cases -> ./.rra/captures/fuzz-fns-rust-trim.jsonl
+fuzz: 2074 seeds + 30000 generated -> kept 325 new (215 novel behaviors, 48 divergences, 62 sampled, 0 driver crashes); 249 distinct behaviors; 2987 ms
+  16 kinds of disagreement; 6183 more calls disagreed the same way and were not kept (--keep-per-divergence 3)
+  divergences in gtr: 15
+  divergences in validRange: 33
+suite `fuzz-fns-rust-whitespace`: 2399 cases -> ./.rra/captures/fuzz-fns-rust-whitespace.jsonl
+fuzz: 2074 seeds + 30000 generated -> kept 264 new (215 novel behaviors, 3 divergences, 46 sampled, 0 driver crashes); 250 distinct behaviors; 2521 ms
+  1 kinds of disagreement; 6598 more calls disagreed the same way and were not kept (--keep-per-divergence 3)
+  divergences in inc: 3
+suite `fuzz-fns-unbounded-regex`: 2338 cases -> ./.rra/captures/fuzz-fns-unbounded-regex.jsonl
+## 4c. And the real port (must find nothing)
+fuzz: 2074 seeds + 60000 generated -> kept 369 new (245 novel behaviors, 0 divergences, 124 sampled, 0 driver crashes); 279 distinct behaviors; 5122 ms
+suite `fuzz-port`: 2443 cases -> ./.rra/captures/fuzz-port.jsonl
+## 5. Third-party audit: nodejs-semver 7.0.0 (any error matches any error)
+nodejs-semver-7.0.0: 36779/39674 behaviors match (92.70%) in 69 ms
+  983 errors matched only because messages were ignored or normalised
+  intersects          311 / 890    mismatches
+  satisfies           289 / 4867   mismatches
+  compare             284 / 4583   mismatches
+  eq                  284 / 4583   mismatches
+  gt                  284 / 4583   mismatches
+  gte                 284 / 4583   mismatches
+  lt                  284 / 4583   mismatches
+  lte                 284 / 4583   mismatches
+  neq                 284 / 4583   mismatches
+  minVersion          112 / 500    mismatches
+  maxSatisfying        83 / 500    mismatches
+  minSatisfying        79 / 500    mismatches
+  valid                33 / 336    mismatches
+report: ./.rra/verify/core--nodejs-semver-7.0.0.json
+nodejs-semver-7.0.0: 36935/39674 behaviors match (93.09%) in 57 ms
+  639 errors matched only because messages were ignored or normalised
+  compare             286 / 4583   mismatches
+  gt                  284 / 4583   mismatches
+  gte                 284 / 4583   mismatches
+  lt                  284 / 4583   mismatches
+  lte                 284 / 4583   mismatches
+  eq                  278 / 4583   mismatches
+  neq                 278 / 4583   mismatches
+  satisfies           258 / 4867   mismatches
+  intersects          235 / 890    mismatches
+  minVersion           77 / 500    mismatches
+  maxSatisfying        75 / 500    mismatches
+  minSatisfying        73 / 500    mismatches
+  valid                43 / 336    mismatches
+report: ./.rra/verify/core-loose--nodejs-semver-7.0.0.json
+## 6. A real app (app/resolve.js) through the shim: original, record, shadow, rust
+{"mode":"original","ranges":477,"resolved":351,"digest":"45e46f9e492e36fc","ms":179,"stats":{"calls":1986,"recorded":0,"shadowed":0,"divergences":0,"rust":0,"fallbacks":0,"skipped":0}}
+{"mode":"record","ranges":477,"resolved":351,"digest":"45e46f9e492e36fc","ms":236,"stats":{"calls":1986,"recorded":1986,"shadowed":0,"divergences":0,"rust":0,"fallbacks":0,"skipped":0}}
+{"mode":"shadow","ranges":477,"resolved":351,"digest":"45e46f9e492e36fc","ms":232,"stats":{"calls":1986,"recorded":0,"shadowed":1986,"divergences":0,"rust":0,"fallbacks":0,"skipped":0}}
+{"mode":"rust","ranges":477,"resolved":351,"digest":"45e46f9e492e36fc","ms":192,"stats":{"calls":1986,"recorded":0,"shadowed":0,"divergences":0,"rust":1986,"fallbacks":0,"skipped":0}}
+{"mode":"rust","ranges":477,"resolved":351,"digest":"45e46f9e492e36fc","ms":123,"stats":{"calls":1986,"recorded":0,"shadowed":0,"divergences":0,"rust":1986,"fallbacks":0,"skipped":0}}
+captured 1986 behaviors (0 raise errors) in 254 ms -> ./.rra/captures/real-app.jsonl
+rust-port: 1986/1986 behaviors match (100.00%) in 109 ms
+report: ./.rra/verify/real-app--rust-port.json
+rust-port-via-node-bridge: 206086/206086 behaviors match (100.00%) in 1436 ms
+report: ./.rra/verify/lib--rust-port-via-node-bridge.json
+function             calls   total ms   mean µs   share  verdict
+maxSatisfying          477     164.45    344.76   88.7%  port first
+validRange             477      18.49     38.75   10.0%  worth porting
+sort                     1       1.29   1286.03    0.7%  low impact
+valid                  477       0.52      1.09    0.3%  too small to cross a boundary per call: port its callers, or batch
+prerelease             477       0.39      0.83    0.2%  too small to cross a boundary per call: port its callers, or batch
+major                   77       0.23      3.03    0.1%  too small to cross a boundary per call: port its callers, or batch
+
+time inside the library: 185.4 ms over 1986 calls
+boundary cost assumed: 2000 ns per call (measure yours: in-process bridge or pipe)
+## 7. HTTP: the same API as a Node server and as a Rust server
+rra proxy on http://127.0.0.1:8080 -> http://127.0.0.1:3000 (Record), log ./.rra/recordings/http.jsonl
+handled 1500 requests
+sent 1500 requests to http://127.0.0.1:8080, 0 failed (502)
+captured 1500 behaviors (0 raise errors) in 435 ms -> ./.rra/captures/http.jsonl
+rust-server: 1500/1500 behaviors match (100.00%) in 269 ms
+report: ./.rra/verify/http--rust-server.json
+fuzz: 1500 seeds + 10000 generated -> kept 19 new (2 novel behaviors, 0 divergences, 17 sampled, 0 driver crashes); 12 distinct behaviors; 3353 ms
+suite `http-fuzz`: 1519 cases -> ./.rra/captures/http-fuzz.jsonl
+rra proxy on http://127.0.0.1:8081 -> http://127.0.0.1:3000 (Shadow), log ./.rra/shadow/http.jsonl
+handled 1500 requests
+sent 1500 requests to http://127.0.0.1:8081, 0 failed (502)
+shadow differences: 0
+rra proxy on http://127.0.0.1:8082 -> http://127.0.0.1:3000 (Route), log .rra/route/http.jsonl
+handled 1500 requests
+sent 1500 requests to http://127.0.0.1:8082, 0 failed (502)
+route mode, Rust up: fallbacks to the original: 0
+rra proxy on http://127.0.0.1:8083 -> http://127.0.0.1:3000 (Route), log .rra/route/http-down.jsonl
+handled 300 requests
+sent 300 requests to http://127.0.0.1:8083, 0 failed (502)
+route mode, Rust killed: fallbacks to the original: 126
+## 8. Gate
+  PASS parity:lib             206086/206086 (100.00%, need 100.00%), 206086 bit-exact, 0 crashes
+  PASS parity:fixtures        2074/2074 (100.00%, need 100.00%), 2074 bit-exact, 0 crashes
+  PASS fuzz                   30000 generated from `fixtures` (seed 7): 0 divergences, 197 new behaviors
+  PASS unsafe                 0 unsafe items
+  PASS panics                 0 possible panics without `// rra:` justification, 1 justified
+  PASS clippy                 no warnings
+gate: PASS
+## 9. Mutation testing: would the suites notice a bug? (slow: one build per mutant)
+1003 mutation sites in port (5 from rules); testing 155
+[   1/155] killed   src/js.rs:33:5  `s.trim_matches(is_ws)` → `s.trim()`  (rule:rust-trim, in trim)
+             by lib: valid("﻿1.2.3") expected "1.2.3" got null
+[   2/155] killed   src/js.rs:196:5  `if (1e-6..1e21).contains(&a) {` → `if true {`  (rule:rust-number-format, in number_to_string)
+             by lib: coerce(1e+21) expected "1.0.0" got null
+[   3/155] killed   src/re.rs:38:5  `js.replace(r"\s", WS_CLASS)` → `js.to_string()`  (rule:rust-whitespace, in to_rust)
+             by lib: valid("1.2.3", true) expected null got "1.2.3"
+[   4/155] killed   src/re.rs:38:32  `.replace(r"\d", "[0-9]")` → ``  (rule:rust-digits, in to_rust)
+             by lib: valid("１.２.３", true) expected null got "0.0.0"
+[   5/155] killed   src/re.rs:190:29  `compile(&make_safe(t.s(name)))` → `compile(t.s(name))`  (rule:unbounded-regex)
+             by lib: gtr("1.2.5", "^1.2.3-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa…) expected error "TypeError: Invalid SemVer Range: ^1.2.3-aaaaaaaaaaaaa… got error "TypeError: version is longer than 256 characters"
+[   6/155] killed   src/functions.rs:24:43  `>` → `>=`  (binop, in cmp_sv)
+             by fixtures: ltr("2.0.0", ">2.0.0") expected true got false
+[   7/155] killed   src/functions.rs:24:45  `0` → `1`  (literal, in cmp_sv)
+             by fixtures: satisfies("1.0.1", ">1.0.0", {}) expected true got false
+[   8/155] killed   src/functions.rs:132:56  `!=` → `==`  (binop, in coerce)
+             by lib: coerce("  1.2.3  ", {"rtl":true}) expected "1.2.3" got "3.0.0"
+[   9/155] killed   src/functions.rs:134:32  `1` → `0`  (literal, in coerce)
+             by lib: coerce("1.2.3-01", {"rtl":true}) expected null got "1.2.3"
+[  10/155] SURVIVED src/functions.rs:139:32  `1` → `2`  (literal, in coerce)
+[  11/155] killed   src/functions.rs:170:20  `1` → `2`  (literal, in diff)
+             by lib: diff("0.0.0", "0.0.0-foo") expected "major" got error "TypeError: Invalid version. Must be a string. Got typ…
+[  12/155] killed   src/functions.rs:179:27  `&&` → `||`  (binop, in diff)
+             by lib: diff("2.1.0-pre.0", "2.3.0") expected "minor" got "major"
+[  13/155] killed   src/functions.rs:179:43  `0` → `1`  (literal, in diff)
+             by lib: diff("0.0.0", "0.0.0-foo") expected "major" got "patch"
+[  14/155] killed   src/functions.rs:182:35  `==` → `!=`  (binop, in diff)
+             by lib: diff("1.2.3", "1.2.3-asdf") expected "patch" got "prerelease"
+[  15/155] killed   src/functions.rs:183:26  `!=` → `==`  (binop, in diff)
+             by lib: diff("0.7.0-asdf", "0.7.0") expected "minor" got "patch"
+[  16/155] killed   src/functions.rs:196:17  `!=` → `==`  (binop, in diff)
+             by lib: diff("0.0.1", "0.0.0") expected "patch" got "prerelease"
+[  17/155] killed   src/functions.rs:203:38  `2` → `3`  (literal, in inc)
+             by fixtures: inc("3.0.0-alpha.beta.gamma", "prerelease", false, "alpha.beta") expected "3.0.0-alpha.beta.0" got "3.0.0-alpha.beta.gamma.0"
+[  18/155] killed   src/functions.rs:204:49  `2` → `1`  (literal, in inc)
+             by fixtures: inc("1.0.0-rc.1+build.4", "prerelease", "rc", false) expected "1.0.0-rc.2" got "1.0.0-prerelease"
+[  19/155] killed   src/functions.rs:205:22  `2` → `3`  (literal, in inc)
+             by fixtures: inc("1.2.3tag", "major", true) expected "2.0.0" got null
+[  20/155] killed   src/functions.rs:207:47  `1` → `0`  (literal, in inc)
+             by fixtures: inc("1.2.3", "major") expected "2.0.0" got null
+[  21/155] killed   src/functions.rs:207:47  `1` → `2`  (literal, in inc)
+             by fixtures: inc("1.2.3", "major") expected "2.0.0" got null
+[  22/155] killed   src/functions.rs:232:8  `!` → ``  (not, in truncate)
+             by fixtures: truncate("1.2.3-foo", "patch") expected "1.2.3" got null
+[  23/155] killed   src/functions.rs:258:43  `0` → `1`  (literal, in satisfying)
+             by lib: maxSatisfying(["0.10.0","2.0.0","1.2.3-123","2.1.0-pre.0","0.0.1-beta","1.2.3-alpha.2.beta","1…) expected "2.0.0" got error "TypeError: versions.forEach is not a function"
+[  24/155] killed   src/functions.rs:266:25  `true` → `false`  (bool, in satisfying)
+             by lib: maxSatisfying(["0.10.0","2.0.0","1.2.3-123","2.1.0-pre.0","0.0.1-beta","1.2.3-alpha.2.beta","1…) expected "2.0.0" got null
+[  25/155] killed   src/functions.rs:301:46  `1` → `0`  (literal, in min_version)
+             by lib: minVersion("> 1.2.3 < 2") expected "1.2.4" got null
+[  26/155] killed   src/functions.rs:303:64  `0` → `1`  (literal, in min_version)
+             by lib: minVersion(">1.2.3-alpha <1.2.3") expected "1.2.3-alpha.0" got "1.2.3-alpha.1"
+[  27/155] killed   src/functions.rs:308:33  `true` → `false`  (bool, in min_version)
+             by lib: minVersion(">=1.2.3 <2") expected "1.2.3" got null
+[  28/155] SURVIVED src/functions.rs:322:68  `>` → `>=`  (binop, in min_version)
+[  29/155] unviable src/functions.rs:330:9  `&&` → `||`  (binop, in min_version)
+[  30/155] killed   src/functions.rs:340:40  `1` → `2`  (literal, in outside)
+             by fixtures: gtr("1.3.0", "~1.2.2") expected true got error "TypeError: Cannot read properties of undefined (readi…
+[  31/155] killed   src/functions.rs:341:74  `0` → `1`  (literal, in outside)
+             by fixtures: gtr("1.3.0", "~1.2.2") expected true got false
+[  32/155] killed   src/functions.rs:344:76  `0` → `1`  (literal, in outside)
+             by fixtures: gtr("1.0.1-beta1", "1.0.0") expected true got false
+[  33/155] killed   src/functions.rs:348:37  `==` → `!=`  (binop, in outside)
+             by fixtures: ltr("1.2.1", "~1.2.2") expected true got error "TypeError: Must provide a hilo val of \"<\" or \">\""
+[  34/155] killed   src/functions.rs:356:31  `false` → `true`  (bool, in outside)
+             by lib: gtr("1.2.3", "1.2.3pre+asdf - 2.4.3-pre+asdf", true) expected false got true
+[  35/155] killed   src/functions.rs:381:26  `==` → `!=`  (binop, in outside)
+             by fixtures: gtr("1.3.0", "~1.2.2") expected true got false
+[  36/155] killed   src/functions.rs:387:13  `||` → `&&`  (binop, in outside)
+             by lib: gtr("1.0.0beta", "1", {"loose":420}) expected false got true
+[  37/155] killed   src/functions.rs:400:21  `2` → `3`  (literal, in sort)
+             by lib: rsort(["0.7.2","1.1.0"], false) expected ["1.1.0","0.7.2"] got ["0.7.2","1.1.0"]
+[  38/155] killed   src/functions.rs:405:34  `0` → `1`  (literal, in sort)
+             by lib: driver crashed: driver `./.rra/mutants/target/release/semver-driver`: writing requests: Broken pipe (os error 32)
+[  39/155] killed   src/functions.rs:407:20  `0` → `1`  (literal, in sort)
+             by lib: sort(["=1.2.3"," v 1.2.3-0","1.2.3-R2","1.2.3-alpha+build","1.2.3-9007199254740990","…) expected error "TypeError: Invalid Version:  v 1.2.3-0" got error "TypeError: Invalid Version: =1.2.3"
+[  40/155] killed   src/functions.rs:438:45  `&&` → `||`  (binop, in cmp_json)
+             by lib: cmp("0.0.0", "===", "0.0.0-foo") expected false got true
+[  41/155] killed   src/functions.rs:439:42  `!` → ``  (not, in cmp_json)
+             by lib: cmp("0.10.0", "!==", "0.9.0") expected true got false
+[  42/155] killed   src/functions.rs:442:31  `2` → `3`  (literal, in cmp_json)
+             by lib: cmp("0.0.1", "!=", "v0.0.0", true) expected true got error "TypeError: Invalid version. Must be a string. Got typ…
+[  43/155] killed   src/functions.rs:444:31  `2` → `1`  (literal, in cmp_json)
+             by lib: cmp("v1.0.0", ">=", "0.9.9", true) expected true got error "TypeError: Invalid Version: >="
+[  44/155] killed   src/functions.rs:444:31  `2` → `3`  (literal, in cmp_json)
+             by lib: cmp("v1.0.0", ">=", "0.9.9", true) expected true got error "TypeError: Invalid version. Must be a string. Got typ…
+[  45/155] killed   src/functions.rs:444:38  `>=` → `>`  (binop, in cmp_json)
+             by lib: cmp("1.2.3", ">=", "v 1.2.3", true) expected true got false
+[  46/155] killed   src/functions.rs:445:37  `<` → `<=`  (binop, in cmp_json)
+             by lib: cmp("1.2.3-0", "<", "v1.2.3-0", true) expected false got true
+[  47/155] killed   src/functions.rs:456:26  `0` → `1`  (literal, in call)
+             by fixtures: valid("1.0.0") expected "1.0.0" got null
+[  48/155] killed   src/functions.rs:456:37  `1` → `2`  (literal, in call)
+             by lib: valid("=v1.2.3", true) expected "1.2.3" got null
+[  49/155] killed   src/functions.rs:467:33  `trim_start_matches` → `trim_matches`  (method, in call)
+             by lib: clean("1.2.3-dev") expected "1.2.3-dev" got "1.2.3-de"
+[  50/155] killed   src/functions.rs:472:49  `1` → `0`  (literal, in call)
+             by lib: major("=v1.2.3") expected error "TypeError: Invalid Version: =v1.2.3" got 1
+[  51/155] killed   src/functions.rs:473:38  `0` → `1`  (literal, in call)
+             by lib: minor("  1.2.3  ") expected 2 got error "TypeError: Invalid version. Must be a string. Got typ…
+[  52/155] killed   src/functions.rs:481:59  `2` → `1`  (literal, in call)
+             by lib: compare("= 1.2.3", "hello, world", false) expected error "TypeError: Invalid Version: = 1.2.3" got error "TypeError: Invalid Version: hello, world"
+[  53/155] killed   src/functions.rs:481:59  `2` → `3`  (literal, in call)
+             by lib: compare("1.2.3", "=1.2.3", true) expected 0 got error "TypeError: Invalid Version: =1.2.3"
+[  54/155] killed   src/functions.rs:482:46  `1` → `0`  (literal, in call)
+             by lib: rcompare("0.0.0", "0.0.0-foo") expected -1 got 0
+[  55/155] killed   src/functions.rs:486:47  `1` → `0`  (literal, in call)
+             by lib: compareBuild("0.0.0", "0.0.0-foo") expected 1 got 0
+[  56/155] killed   src/functions.rs:489:44  `2` → `1`  (literal, in call)
+             by lib: gt("= 1.2.3", "hello, world", false) expected error "TypeError: Invalid Version: = 1.2.3" got error "TypeError: Invalid Version: hello, world"
+[  57/155] killed   src/functions.rs:490:44  `2` → `1`  (literal, in call)
+             by lib: lt("= 1.2.3", "hello, world", false) expected error "TypeError: Invalid Version: = 1.2.3" got error "TypeError: Invalid Version: hello, world"
+[  58/155] killed   src/functions.rs:490:51  `0` → `1`  (literal, in call)
+             by lib: lt("1.2.3", "v1.2.3", true) expected false got true
+[  59/155] killed   src/functions.rs:491:52  `0` → `1`  (literal, in call)
+             by fixtures: eq("1.2.3", "v1.2.3", true) expected true got false
+[  60/155] killed   src/functions.rs:492:45  `2` → `1`  (literal, in call)
+             by lib: neq("= 1.2.3", "hello, world", false) expected error "TypeError: Invalid Version: = 1.2.3" got error "TypeError: Invalid Version: hello, world"
+[  61/155] killed   src/functions.rs:501:25  `false` → `true`  (bool, in call)
+             by lib: satisfies("1.1.0", "1.2.3-alpha_1", true) expected false got true
+[  62/155] killed   src/functions.rs:505:42  `1` → `0`  (literal, in call)
+             by lib: minSatisfying(["3.2.2","3.0.0","1.2.3-0b1","2.4.3-alpha","1.2.3-5-foo","1.2.3-1.1","1.2.3-r100…) expected "0.1.1-beta" got "3.2.2"
+[  63/155] killed   src/js.rs:46:25  `true` → `false`  (bool, in split_ws)
+             by fixtures: satisfies("1.2.3", "1.0.0 - 2.0.0") expected true got false
+[  64/155] killed   src/js.rs:52:21  `false` → `true`  (bool, in split_ws)
+             by fixtures: driver crashed: driver `./.rra/mutants/target/release/semver-driver`: writing requests: Broken pipe (os error 32)
+[  65/155] SURVIVED src/js.rs:96:25  `2` → `3`  (literal, in str_to_number)
+[  66/155] timeout  src/js.rs:108:14  `1` → `0`  (literal, in str_to_number)
+             by fixtures: timed out after 2.8 s
+[  67/155] SURVIVED src/js.rs:112:11  `+=` → `-=`  (binop, in str_to_number)
+[  68/155] SURVIVED src/js.rs:122:29  `==` → `!=`  (binop, in str_to_number)
+[  69/155] SURVIVED src/js.rs:122:37  `||` → `&&`  (binop, in str_to_number)
+[  70/155] SURVIVED src/js.rs:128:17  `<` → `<=`  (binop, in str_to_number)
+[  71/155] SURVIVED src/js.rs:165:71  `&&` → `||`  (binop, in truthy)
+[  72/155] killed   src/js.rs:166:35  `!` → ``  (not, in truthy)
+             by fixtures: inc("3.0.0-alpha.beta.gamma", "prerelease", false, "alpha.beta") expected "3.0.0-alpha.beta.0" got "3.0.0-alpha.beta.gamma.0"
+[  73/155] killed   src/range.rs:31:23  `1` → `0`  (literal, in Comparator::new)
+             by fixtures: satisfies("1.2.3", "1.2.3pre+asdf - 2.4.3-pre+asdf", true) expected true got error "TypeError: Invalid operator: >=1.2.3pre"
+[  74/155] killed   src/range.rs:32:23  `2` → `1`  (literal, in Comparator::new)
+             by fixtures: satisfies("1.2.3", "1.2.3pre+asdf - 2.4.3-pre+asdf", true) expected true got false
+[  75/155] killed   src/range.rs:91:39  `&&` → `||`  (binop, in Comparator::intersects)
+             by lib: intersects(">1.0.0 <=2.0.0", "2.0.0", {"includePrerelease":true}) expected true got false
+[  76/155] killed   src/range.rs:91:54  `==` → `!=`  (binop, in Comparator::intersects)
+             by fixtures: intersects("<0.0.0-0", "<0.1.0", {"includePrerelease":true}) expected false got true
+[  77/155] killed   src/range.rs:103:42  `starts_with` → `ends_with`  (method, in Comparator::intersects)
+             by fixtures: intersects("<1.2.0", "<=1.3.0") expected true got false
+[  78/155] SURVIVED src/range.rs:107:23  `false` → `true`  (bool, in Comparator::intersects)
+[  79/155] killed   src/range.rs:109:35  `&&` → `||`  (binop, in Comparator::intersects)
+             by fixtures: intersects(">1.3.0", "<=1.3.0") expected false got true
+[  80/155] killed   src/range.rs:115:76  `starts_with` → `ends_with`  (method, in Comparator::intersects)
+             by fixtures: intersects("<=1.6.16 || >=1.7.0 <1.7.11 || >=1.8.0 <1.8.2", ">=1.6.16 <1.7.0 || >=1.7.11 <1…) expected true got false
+[  81/155] killed   src/range.rs:116:23  `true` → `false`  (bool, in Comparator::intersects)
+             by fixtures: intersects("<=2.0.0", ">1.0.0") expected true got false
+[  82/155] killed   src/range.rs:131:14  `1` → `2`  (literal, in strict_comparator)
+             by fixtures: driver crashed: driver `./.rra/mutants/target/release/semver-driver`: writing requests: Broken pipe (os error 32)
+[  83/155] killed   src/range.rs:176:67  `1` → `2`  (literal, in Range::new)
+             by fixtures: validRange("||") expected "*" got "||"
+[  84/155] killed   src/range.rs:273:26  `false` → `true`  (bool, in is_satisfiable)
+             by fixtures: intersects("<1.0.0 >2.0.0", ">0.0.0") expected false got true
+[  85/155] killed   src/range.rs:288:8  `!` → ``  (not, in test_set)
+             by fixtures: satisfies("1.2.3", "1.0.0 - 2.0.0") expected true got false
+[  86/155] killed   src/range.rs:291:16  `!` → ``  (not, in test_set)
+             by fixtures: satisfies("1.2.3-pre.2", "1.2.3-pre+asdf - 2.4.3-pre+asdf") expected true got false
+[  87/155] killed   src/range.rs:293:34  `==` → `!=`  (binop, in test_set)
+             by fixtures: satisfies("1.2.3-pre.2", "1.2.3-pre+asdf - 2.4.3-pre+asdf") expected true got false
+[  88/155] killed   src/range.rs:296:27  `true` → `false`  (bool, in test_set)
+             by fixtures: satisfies("1.2.3-pre.2", "1.2.3-pre+asdf - 2.4.3-pre+asdf") expected true got false
+[  89/155] killed   src/range.rs:299:19  `false` → `true`  (bool, in test_set)
+             by fixtures: satisfies("2.4.3-alpha", "1.2.3+asdf - 2.4.3+asdf") expected false got true
+[  90/155] killed   src/range.rs:301:8  `true` → `false`  (bool, in test_set)
+             by fixtures: satisfies("1.2.3", "1.0.0 - 2.0.0") expected true got false
+[  91/155] SURVIVED src/range.rs:355:23  `1` → `0`  (literal, in Lru::set)
+[  92/155] SURVIVED src/range.rs:371:84  `1` → `2`  (literal, in parse_range)
+[  93/155] SURVIVED src/range.rs:436:48  `find` → `rfind`  (method, in parse_range_uncached)
+[  94/155] killed   src/range.rs:442:18  `>` → `>=`  (binop, in parse_range_uncached)
+             by fixtures: satisfies("0.2.4", ">=*") expected true got false
+[  95/155] SURVIVED src/range.rs:445:14  `true` → `false`  (bool, in parse_range_uncached)
+[  96/155] killed   src/range.rs:479:64  `4` → `5`  (literal, in replace_tilde)
+             by fixtures: validRange("~1.2.3-dev = 1.2.3-dev") expected ">=1.2.3-dev <1.3.0-0 1.2.3-dev" got ">=1.2.3 <1.3.0-0 1.2.3-dev"
+[  97/155] killed   src/range.rs:535:32  `==` → `!=`  (binop, in replace_caret)
+             by fixtures: satisfies("1.3.0", "^1.2.3+build") expected true got false
+[  98/155] killed   src/range.rs:566:29  `1` → `2`  (literal, in replace_xrange)
+             by fixtures: satisfies("2.1.3", "2.x.x") expected true got false
+[  99/155] killed   src/range.rs:585:36  `==` → `!=`  (binop, in replace_xrange)
+             by fixtures: satisfies("0.2.4", ">=*") expected true got false
+[ 100/155] killed   src/range.rs:649:66  `2` → `1`  (literal, in hyphen_replace)
+             by fixtures: satisfies("1.9.7", "1.x - x") expected true got false
+[ 101/155] killed   src/range.rs:650:64  `8` → `9`  (literal, in hyphen_replace)
+             by fixtures: satisfies("2.4.3-alpha", "1.2.3-pre+asdf - 2.4.3-pre+asdf") expected true got false
+[ 102/155] killed   src/range.rs:650:82  `10` → `11`  (literal, in hyphen_replace)
+             by fixtures: satisfies("1.2.3", "1.2.3-pre+asdf - 2.4.3-pre+asdf") expected true got false
+[ 103/155] killed   src/range.rs:650:82  `10` → `9`  (literal, in hyphen_replace)
+             by fixtures: satisfies("2.4.3-alpha", "1.2.3-pre+asdf - 2.4.3-pre+asdf") expected true got false
+[ 104/155] killed   src/range.rs:719:23  `||` → `&&`  (binop, in Scan::version_start)
+             by fixtures: satisfies("1.0.0", ">= 1.0.0") expected true got false
+[ 105/155] SURVIVED src/range.rs:727:20  `1` → `2`  (literal, in Scan::digits_end)
+[ 106/155] SURVIVED src/range.rs:729:23  `+` → `-`  (binop, in Scan::digits_end)
+[ 107/155] SURVIVED src/range.rs:732:37  `==` → `!=`  (binop, in Scan::number_end)
+[ 108/155] timeout  src/range.rs:733:28  `1` → `0`  (literal, in Scan::number_end)
+             by fixtures: timed out after 2.8 s
+[ 109/155] SURVIVED src/range.rs:735:76  `1` → `2`  (literal, in Scan::number_end)
+[ 110/155] timeout  src/range.rs:740:30  `+` → `-`  (binop, in Scan::pre_ident_end)
+             by fixtures: timed out after 2.8 s
+[ 111/155] killed   src/range.rs:742:31  `&&` → `||`  (binop, in Scan::pre_ident_end)
+             by fixtures: validRange("1.2.3-dev = 1.2.3-dev") expected "1.2.3-dev" got null
+[ 112/155] killed   src/range.rs:764:21  `==` → `!=`  (binop, in Scan::pre_end)
+             by fixtures: validRange("1.2.3-1.dev = 1.2.3-1.dev") expected "1.2.3-1.dev" got null
+[ 113/155] SURVIVED src/range.rs:782:52  `1` → `2`  (literal, in Scan::build_end)
+[ 114/155] SURVIVED src/range.rs:783:16  `==` → `!=`  (binop, in Scan::build_end)
+[ 115/155] SURVIVED src/range.rs:783:27  `1` → `0`  (literal, in Scan::build_end)
+[ 116/155] SURVIVED src/range.rs:788:21  `==` → `!=`  (binop, in Scan::build_end)
+[ 117/155] SURVIVED src/range.rs:799:21  `==` → `!=`  (binop, in Scan::loose_full_end)
+[ 118/155] SURVIVED src/range.rs:815:43  `false` → `true`  (bool, in Scan::partial_component_end)
+[ 119/155] SURVIVED src/range.rs:829:57  `1` → `2`  (literal, in Scan::partial_end)
+[ 120/155] killed   src/range.rs:849:18  `1` → `2`  (literal, in Scan::removable_ws)
+             by fixtures: validRange("~ +build 1") expected ">=1.0.0 <2.0.0-0" got null
+[ 121/155] killed   src/range.rs:855:15  `+=` → `-=`  (binop, in Scan::removable_ws)
+             by fixtures: satisfies("1.0.0", ">= 1.0.0") expected true got false
+[ 122/155] SURVIVED src/range.rs:875:22  `<` → `<=`  (binop, in trim_comparator_whitespace)
+[ 123/155] killed   src/range.rs:876:23  `1` → `2`  (literal, in trim_comparator_whitespace)
+             by fixtures: satisfies("1.0.1", "> 1.0.0") expected true got false
+[ 124/155] killed   src/semver.rs:61:29  `false` → `true`  (bool)
+             by fixtures: satisfies("v1.2.3-foo", "*", true) expected false got true
+[ 125/155] SURVIVED src/semver.rs:91:50  `false` → `true`  (bool, in Options::from_json)
+[ 126/155] killed   src/semver.rs:136:5  `!` → ``  (not, in is_numeric)
+             by fixtures: gt("1.2.3-a.10", "1.2.3-a.5") expected true got false
+[ 127/155] killed   src/semver.rs:162:26  `true` → `false`  (bool, in compare_identifiers)
+             by lib: driver crashed: driver `./.rra/mutants/target/release/semver-driver`: writing requests: Broken pipe (os error 32)
+[ 128/155] killed   src/semver.rs:193:28  `1` → `2`  (literal, in ord)
+             by lib: compare("0.0.0", "0.0.1") expected -1 got -2
+[ 129/155] timeout  src/semver.rs:235:22  `1` → `0`  (literal, in fast_full)
+             by fixtures: timed out after 2.8 s
+[ 130/155] killed   src/semver.rs:241:14  `<` → `<=`  (binop, in fast_full)
+             by fixtures: valid("1.0.0") expected "1.0.0" got null
+[ 131/155] killed   src/semver.rs:245:18  `1` → `0`  (literal, in fast_full)
+             by fixtures: valid("1.0.0") expected "1.0.0" got null
+[ 132/155] killed   src/semver.rs:256:30  `!` → ``  (not, in fast_full)
+             by fixtures: valid("1.2.3-0") expected "1.2.3-0" got null
+[ 133/155] killed   src/semver.rs:263:22  `+` → `-`  (binop, in fast_full)
+             by fixtures: valid("1.2.3+456") expected "1.2.3" got null
+[ 134/155] SURVIVED src/semver.rs:265:13  `&&` → `||`  (binop, in fast_full)
+[ 135/155] killed   src/semver.rs:266:80  `||` → `&&`  (binop, in fast_full)
+             by fixtures: valid("1.2.3+456") expected "1.2.3" got null
+[ 136/155] killed   src/semver.rs:277:76  `==` → `!=`  (binop, in valid_pre_ident)
+             by fixtures: valid("1.2.3-alpha-1") expected "1.2.3-alpha-1" got null
+[ 137/155] killed   src/semver.rs:306:33  `256` → `257`  (literal, in SemVer::parse)
+             by lib: valid("1.2.3-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa…) expected null got "1.2.3-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa…
+[ 138/155] killed   src/semver.rs:314:28  `3` → `4`  (literal, in SemVer::parse)
+             by fixtures: gt("v0.0.1", "0.0.0", {"loose":true}) expected true got false
+[ 139/155] killed   src/semver.rs:314:34  `4` → `3`  (literal, in SemVer::parse)
+             by fixtures: gt("v0.0.0", "0.0.0-foo", true) expected true got false
+[ 140/155] killed   src/semver.rs:330:39  `&&` → `||`  (binop, in SemVer::parse)
+             by lib: prerelease("1.2.3-9007199254740991") expected ["9007199254740991"] got [9007199254740991]
+[ 141/155] SURVIVED src/semver.rs:383:43  `16` → `17`  (literal, in SemVer::format)
+[ 142/155] killed   src/semver.rs:396:26  `==` → `!=`  (binop, in SemVer::compare)
+             by fixtures: gt("0.0.0", "0.0.0-foo") expected true got false
+[ 143/155] killed   src/semver.rs:400:17  `0` → `1`  (literal, in SemVer::compare)
+             by fixtures: gt("0.0.0", "0.0.0-foo") expected true got false
+[ 144/155] killed   src/semver.rs:426:14  `false` → `true`  (bool, in SemVer::compare_pre)
+             by fixtures: satisfies("1.1.0-pre", ">=1.0.0 <=1.1.0", {"includePrerelease":true}) expected true got false
+[ 145/155] killed   src/semver.rs:426:38  `1` → `2`  (literal, in SemVer::compare_pre)
+             by lib: compare("0.0.0-foo", "0.0.0") expected -1 got -2
+[ 146/155] killed   src/semver.rs:427:14  `true` → `false`  (bool, in SemVer::compare_pre)
+             by fixtures: gt("0.0.0", "0.0.0-foo") expected true got false
+[ 147/155] killed   src/semver.rs:435:43  `1` → `0`  (literal, in SemVer::compare_pre)
+             by fixtures: gt("1.2.3-a.b", "1.2.3-a") expected true got false
+[ 148/155] killed   src/semver.rs:440:15  `+=` → `-=`  (binop, in SemVer::compare_pre)
+             by fixtures: gt("1.2.3-a.10", "1.2.3-a.5") expected true got false
+[ 149/155] killed   src/semver.rs:440:18  `1` → `2`  (literal, in SemVer::compare_pre)
+             by fixtures: gt("1.2.3-a.10", "1.2.3-a.5") expected true got false
+[ 150/155] killed   src/semver.rs:472:16  `!` → ``  (not, in SemVer::inc)
+             by fixtures: inc("1.2.0-1", "prerelease", false, "alpha", false) expected "1.2.0-alpha" got null
+[ 151/155] killed   src/semver.rs:472:40  `&&` → `||`  (binop, in SemVer::inc)
+             by fixtures: inc("1.2.4", "prerelease") expected "1.2.5-0" got null
+[ 152/155] killed   src/semver.rs:499:30  `0` → `1`  (literal, in SemVer::inc)
+             by fixtures: inc("1.2.0", "premajor") expected "2.0.0-0" got "2.0.1-0"
+[ 153/155] killed   src/semver.rs:531:53  `0` → `1`  (literal, in SemVer::inc)
+             by fixtures: inc("1.0.0-1", "major") expected "1.0.0" got "2.0.0"
+[ 154/155] killed   src/semver.rs:535:30  `0` → `1`  (literal, in SemVer::inc)
+             by fixtures: inc("1.2.3", "major") expected "2.0.0" got "2.0.1"
+[ 155/155] killed   src/semver.rs:540:32  `+=` → `-=`  (binop, in SemVer::inc)
+             by fixtures: inc("1.2.3", "minor") expected "1.3.0" got "1.1.0"
+[  10/155] SURVIVED src/functions.rs:139:32  `1` → `2`  (literal, in coerce)
+             fuzzing found no call that kills it (10000 generated)
+[  28/155] SURVIVED src/functions.rs:322:68  `>` → `>=`  (binop, in min_version)
+             fuzzing found no call that kills it (10000 generated)
+[  65/155] SURVIVED src/js.rs:96:25  `2` → `3`  (literal, in str_to_number)
+             fuzzing found no call that kills it (10000 generated)
+[  67/155] SURVIVED src/js.rs:112:11  `+=` → `-=`  (binop, in str_to_number)
+             fuzzing found no call that kills it (10000 generated)
+[  68/155] SURVIVED src/js.rs:122:29  `==` → `!=`  (binop, in str_to_number)
+             fuzzing found no call that kills it (10000 generated)
+[  69/155] SURVIVED src/js.rs:122:37  `||` → `&&`  (binop, in str_to_number)
+             fuzzing found no call that kills it (10000 generated)
+[  70/155] SURVIVED src/js.rs:128:17  `<` → `<=`  (binop, in str_to_number)
+             fuzzing found no call that kills it (10000 generated)
+[  71/155] fuzzed   src/js.rs:165:71  `&&` → `||`  (binop, in truthy)
+             by fuzzing: 2792 calls, e.g. parse("fake", "1.2.3-01", 0)
+[  78/155] SURVIVED src/range.rs:107:23  `false` → `true`  (bool, in Comparator::intersects)
+             fuzzing found no call that kills it (10000 generated)
+[  91/155] SURVIVED src/range.rs:355:23  `1` → `0`  (literal, in Lru::set)
+             fuzzing found no call that kills it (10000 generated)
+[  92/155] SURVIVED src/range.rs:371:84  `1` → `2`  (literal, in parse_range)
+             fuzzing found no call that kills it (10000 generated)
+[  93/155] SURVIVED src/range.rs:436:48  `find` → `rfind`  (method, in parse_range_uncached)
+             fuzzing found no call that kills it (10000 generated)
+[  95/155] SURVIVED src/range.rs:445:14  `true` → `false`  (bool, in parse_range_uncached)
+             fuzzing found no call that kills it (10000 generated)
+[ 105/155] fuzzed   src/range.rs:727:20  `1` → `2`  (literal, in Scan::digits_end)
+             by fuzzing: 1119 calls, e.g. gtr("1.2.8", "18446744073709551616< 1.218446744073709551616", {"includePrerelease":t…)
+[ 106/155] fuzzed   src/range.rs:729:23  `+` → `-`  (binop, in Scan::digits_end)
+             by fuzzing: hangs on a fuzzed call that the original answers
+[ 107/155] SURVIVED src/range.rs:732:37  `==` → `!=`  (binop, in Scan::number_end)
+             fuzzing found no call that kills it (10000 generated)
+[ 109/155] SURVIVED src/range.rs:735:76  `1` → `2`  (literal, in Scan::number_end)
+             fuzzing found no call that kills it (10000 generated)
+[ 113/155] SURVIVED src/range.rs:782:52  `1` → `2`  (literal, in Scan::build_end)
+             fuzzing found no call that kills it (10000 generated)
+[ 114/155] SURVIVED src/range.rs:783:16  `==` → `!=`  (binop, in Scan::build_end)
+             fuzzing found no call that kills it (10000 generated)
+[ 115/155] SURVIVED src/range.rs:783:27  `1` → `0`  (literal, in Scan::build_end)
+             fuzzing found no call that kills it (10000 generated)
+[ 116/155] SURVIVED src/range.rs:788:21  `==` → `!=`  (binop, in Scan::build_end)
+             fuzzing found no call that kills it (10000 generated)
+[ 117/155] SURVIVED src/range.rs:799:21  `==` → `!=`  (binop, in Scan::loose_full_end)
+             fuzzing found no call that kills it (10000 generated)
+[ 118/155] SURVIVED src/range.rs:815:43  `false` → `true`  (bool, in Scan::partial_component_end)
+             fuzzing found no call that kills it (10000 generated)
+[ 119/155] SURVIVED src/range.rs:829:57  `1` → `2`  (literal, in Scan::partial_end)
+             fuzzing found no call that kills it (10000 generated)
+[ 122/155] SURVIVED src/range.rs:875:22  `<` → `<=`  (binop, in trim_comparator_whitespace)
+             fuzzing found no call that kills it (10000 generated)
+[ 125/155] SURVIVED src/semver.rs:91:50  `false` → `true`  (bool, in Options::from_json)
+             fuzzing found no call that kills it (10000 generated)
+[ 134/155] fuzzed   src/semver.rs:265:13  `&&` → `||`  (binop, in fast_full)
+             by fuzzing: 1652 calls, e.g. inc("4.5.6-rc2+dadb0d4.5.6-rc2+dadb0d4.5.6-rc2+dadb0d4.5.6-rc2+dadb0d4.5.6-rc2+dadb0…)
+[ 141/155] SURVIVED src/semver.rs:383:43  `16` → `17`  (literal, in SemVer::format)
+             fuzzing found no call that kills it (10000 generated)
+
+mutants: 155 tested of 1003 sites; 122 killed, 4 timed out, 28 survived the suites, 1 unviable; 486.8 s
+suite score: 81.81% (126 of 154 viable mutants caught by the suites)
+  first killed by: fixtures 76, lib 50
+  binop                    killed   36  survived   10  unviable    1
+  bool                     killed   15  survived    4  unviable    0
+  literal                  killed   63  survived    9  unviable    0
+  method                   killed    3  survived    1  unviable    0
+  not                      killed    8  survived    0  unviable    0
+  rule:rust-digits         killed    1  survived    0  unviable    0
+  rule:rust-number-format  killed    1  survived    0  unviable    0
+  rule:rust-trim           killed    1  survived    0  unviable    0
+  rule:rust-whitespace     killed    1  survived    0  unviable    0
+  rule:unbounded-regex     killed    1  survived    0  unviable    0
+hunt: differential fuzzing killed 4 of 28 survivors
+  13 calls that kill them -> suite `lib-mutants` (replay it with `rra verify --suite lib-mutants`)
+still alive (24): behavior no recorded call reaches, or equivalent mutants:
+  #49    src/functions.rs:139:32  `1` → `2`  in coerce
+  #131   src/functions.rs:322:68  `>` → `>=`  in min_version
+  #344   src/js.rs:96:25  `2` → `3`  in str_to_number
+  #367   src/js.rs:112:11  `+=` → `-=`  in str_to_number
+  #382   src/js.rs:122:29  `==` → `!=`  in str_to_number
+  #383   src/js.rs:122:37  `||` → `&&`  in str_to_number
+  #396   src/js.rs:128:17  `<` → `<=`  in str_to_number
+  #446   src/range.rs:107:23  `false` → `true`  in Comparator::intersects
+  #537   src/range.rs:355:23  `1` → `0`  in Lru::set
+  #540   src/range.rs:371:84  `1` → `2`  in parse_range
+  #542   src/range.rs:436:48  `find` → `rfind`  in parse_range_uncached
+  #548   src/range.rs:445:14  `true` → `false`  in parse_range_uncached
+  #649   src/range.rs:732:37  `==` → `!=`  in Scan::number_end
+  #655   src/range.rs:735:76  `1` → `2`  in Scan::number_end
+  #693   src/range.rs:782:52  `1` → `2`  in Scan::build_end
+  #694   src/range.rs:783:16  `==` → `!=`  in Scan::build_end
+  #696   src/range.rs:783:27  `1` → `0`  in Scan::build_end
+  #702   src/range.rs:788:21  `==` → `!=`  in Scan::build_end
+  #710   src/range.rs:799:21  `==` → `!=`  in Scan::loose_full_end
+  #719   src/range.rs:815:43  `false` → `true`  in Scan::partial_component_end
+  #729   src/range.rs:829:57  `1` → `2`  in Scan::partial_end
+  #758   src/range.rs:875:22  `<` → `<=`  in trim_comparator_whitespace
+  #793   src/semver.rs:91:50  `false` → `true`  in Options::from_json
+  #910   src/semver.rs:383:43  `16` → `17`  in SemVer::format
+report: ./.rra/mutants.json
+rust-port: 13/13 behaviors match (100.00%) in 29 ms
+report: ./.rra/verify/lib-mutants--rust-port.json
+report: ./.rra/report.md and ./.rra/report.html
+ledger OK: 37 entries, chain intact

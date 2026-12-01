@@ -1,0 +1,16 @@
+# For long runs of a chaotic simulation, positions and velocities diverge from the last bit on
+# (see README). What must still agree is the physics: compare total energy, not trajectories.
+[[compare]]
+fn = "simulate"
+path = "/pos"
+ignore = true
+
+[[compare]]
+fn = "simulate"
+path = "/vel"
+ignore = true
+
+[[compare]]
+fn = "simulate"
+path = "/energy"
+rel = 1e-9

@@ -1,0 +1,50 @@
+{
+  "satisfies": {
+    "calls": 24629,
+    "node_ns": 5951,
+    "rust_ns": 3505.0,
+    "speedup": 1.7
+  },
+  "valid": {
+    "calls": 1689,
+    "node_ns": 910,
+    "rust_ns": 424.0,
+    "speedup": 2.15
+  },
+  "compare": {
+    "calls": 6941,
+    "node_ns": 935,
+    "rust_ns": 687.0,
+    "speedup": 1.36
+  },
+  "inc": {
+    "calls": 8496,
+    "node_ns": 1801,
+    "rust_ns": 630.0,
+    "speedup": 2.86
+  },
+  "validRange": {
+    "calls": 2509,
+    "node_ns": 6981,
+    "rust_ns": 3753.0,
+    "speedup": 1.86
+  },
+  "maxSatisfying": {
+    "calls": 1500,
+    "node_ns": 15313,
+    "rust_ns": 8885.0,
+    "speedup": 1.72
+  },
+  "coerce": {
+    "calls": 1353,
+    "node_ns": 685,
+    "rust_ns": 782.0,
+    "speedup": 0.88
+  },
+  "sort": {
+    "calls": 303,
+    "node_ns": 37202,
+    "rust_ns": 9248.0,
+    "speedup": 4.02
+  }
+}
