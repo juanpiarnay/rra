@@ -1,0 +1,25 @@
+[package]
+name = "rra-mutants"
+description = "Mutation testing for Rust ports: how many plausible bugs does your recorded behavior catch?"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+rra-capture.workspace = true
+rra-verify.workspace = true
+rra-fuzz.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+regex = "1"
+toml = "1"
+syn = { version = "2", features = ["full", "visit"] }
+proc-macro2 = { version = "1", features = ["span-locations"] }
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

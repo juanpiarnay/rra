@@ -1,0 +1,24 @@
+[package]
+name = "rra-gate"
+description = "Release gate for Rust ports: parity, crashes, panics, unsafe, clippy, differential fuzzing"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+rra-capture.workspace = true
+rra-verify.workspace = true
+rra-fuzz.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+toml = "1"
+syn = { version = "2", features = ["full", "visit"] }
+proc-macro2 = { version = "1", features = ["span-locations"] }
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true
