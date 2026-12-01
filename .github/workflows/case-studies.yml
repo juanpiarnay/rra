@@ -1,0 +1,77 @@
+name: Case studies
+# Re-proves the headline numbers of the case studies with the rra in this commit:
+# node-semver (206,086 calls), Python colorsys (119,793) and zlib through its C ABI (17,661).
+# Each case study's run.sh reproduces everything else (mutants, Go, Ruby, PHP, numba).
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 6 * * 1" # weekly: a new toolchain or dependency breaking the evidence shows up here
+
+jobs:
+  node-semver:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: case-studies/node-semver
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            . -> target
+            case-studies/node-semver/port -> target
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: rra from this commit
+        working-directory: .
+        run: cargo build --release --locked -p rra-cli && echo "$PWD/target/release" >> "$GITHUB_PATH"
+      - name: node-semver at the audited commit
+        run: git clone -q https://github.com/npm/node-semver /tmp/node-semver && git -C /tmp/node-semver checkout -q b37b033
+      - name: The port builds, its tests pass, clippy is clean
+        run: |
+          cargo build --release --manifest-path port/Cargo.toml
+          cargo test --release --manifest-path port/Cargo.toml
+          cargo clippy --release --manifest-path port/Cargo.toml -- -D warnings
+      - name: 206,086 calls recorded from node-semver, replayed against the port
+        env:
+          SEMVER_PATH: /tmp/node-semver
+        run: |
+          node gen/gen-cases.js > gen/cases.jsonl
+          rm -rf .rra && rra init
+          rra capture --suite lib --inputs gen/cases.jsonl -- node drivers/node/driver.js
+          rra verify --suite lib --candidate port -- ./port/target/release/semver-driver
+
+  polyglot:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: case-studies/polyglot
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            . -> target
+            case-studies/polyglot/ports -> target
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: rra from this commit
+        working-directory: .
+        run: cargo build --release --locked -p rra-cli && echo "$PWD/target/release" >> "$GITHUB_PATH"
+      - run: cargo build --release --manifest-path ports/Cargo.toml
+      - name: Record the originals, verify the ports
+        run: |
+          rm -rf .rra && rra init
+          for s in py-colorsys c-zlib; do python3 gen/gen_cases.py "$s" > "gen/$s.jsonl"; done
+          rra capture --suite py-colorsys --inputs gen/py-colorsys.jsonl -- python3 drivers/py_colorsys.py
+          rra capture --suite c-zlib --inputs gen/c-zlib.jsonl -- python3 drivers/c_zlib.py
+          rra verify --suite py-colorsys --candidate rust-port -- ./ports/target/release/ports-driver py-colorsys
+          rra verify --suite c-zlib --candidate rust-port -- ./ports/target/release/ports-driver c-zlib

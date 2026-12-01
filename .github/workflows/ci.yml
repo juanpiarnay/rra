@@ -1,0 +1,61 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: -D warnings
+
+jobs:
+  ci:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets -- -D warnings
+      - run: cargo test --workspace
+
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: cargo build --release --locked -p rra-cli
+      - name: Quickstart demo finds the planted porting bugs
+        run: |
+          out=$(RRA=$PWD/target/release/rra examples/quickstart/demo.sh)
+          echo "$out"
+          echo "$out" | grep -q "port: 4/4 behaviors match"
+          echo "$out" | grep -q 'bucket(-1,-10) expected {"ok":0} got {"ok":1}'
+      - name: The official MCP client drives rra mcp
+        run: |
+          pip install mcp
+          mkdir -p /tmp/proj && cp examples/quickstart/original/textkit.py /tmp/proj/
+          python tests-e2e/mcp_client_check.py "$PWD/target/release/rra" /tmp/proj
+      - name: Plugin, npm and registry versions agree with Cargo.toml
+        run: |
+          v=$(grep -m1 '^version = ' Cargo.toml | cut -d'"' -f2)
+          for f in plugin/.claude-plugin/plugin.json plugin/.codex-plugin/plugin.json server.json; do
+            grep -q "\"version\": \"$v\"" "$f" || { echo "$f is not $v"; exit 1; }
+          done
+          grep -q "rust-rewrite-anything@$v" plugin/.mcp.json
+      - name: npm packages build and run
+        run: |
+          mkdir -p /tmp/bins/x86_64-unknown-linux-gnu && cp target/release/rra /tmp/bins/x86_64-unknown-linux-gnu/
+          node npm/build.mjs "v$(grep -m1 '^version = ' Cargo.toml | cut -d'"' -f2)" /tmp/bins /tmp/npm-out
+          cd /tmp/npm-out && npm pack ./rust-rewrite-anything-linux-x64 ./rust-rewrite-anything
+          mkdir /tmp/user && cd /tmp/user && npm init -y && npm i /tmp/npm-out/*.tgz
+          npx rra --version

@@ -1,0 +1,15 @@
+name: Idea or language request
+description: A language, a check, or a workflow rra should support
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What you're porting, and what's missing
+      description: The original language or program, and the step where rra doesn't help yet.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help

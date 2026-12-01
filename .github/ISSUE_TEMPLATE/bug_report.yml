@@ -1,0 +1,35 @@
+name: Bug report
+description: rra did something wrong, crashed, or reported a difference that isn't there
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The command you ran and its output.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to reproduce
+      description: The smallest inputs file and drivers that show it help most. A few JSONL lines are often enough.
+  - type: input
+    id: version
+    attributes:
+      label: rra version and platform
+      placeholder: rra 0.1.0, macOS 15 arm64
+    validations:
+      required: true
+  - type: dropdown
+    id: via
+    attributes:
+      label: How you ran it
+      options: [CLI, MCP / agent plugin, both]
