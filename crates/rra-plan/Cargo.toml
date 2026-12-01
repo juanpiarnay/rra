@@ -1,0 +1,20 @@
+[package]
+name = "rra-plan"
+description = "Migration waves, boundaries and port context packs from an rra map and assessment"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+rra-map.workspace = true
+rra-assess.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true
