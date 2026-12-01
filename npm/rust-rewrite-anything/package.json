@@ -1,0 +1,13 @@
+{
+  "name": "rust-rewrite-anything",
+  "version": "0.0.0",
+  "description": "Rewrite code in Rust and prove it behaves like the original: record the original, verify the port call by call, fuzz both side by side, plant mutants, gate. CLI and MCP server for coding agents.",
+  "keywords": ["rust", "migration", "port", "rewrite", "verification", "differential-testing", "fuzzing", "mutation-testing", "mcp", "claude-code", "codex"],
+  "license": "MIT OR Apache-2.0",
+  "mcpName": "io.github.juanpiarnay/rra",
+  "repository": { "type": "git", "url": "git+https://github.com/juanpiarnay/rra.git" },
+  "homepage": "https://github.com/juanpiarnay/rra",
+  "bin": { "rra": "bin/rra.js" },
+  "files": ["bin"],
+  "engines": { "node": ">=18" }
+}
