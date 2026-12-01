@@ -1,0 +1,40 @@
+[package]
+name = "rra-cli"
+description = "Command-line interface for rust-rewrite-anything"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[package.metadata.binstall]
+pkg-url = "{ repo }/releases/download/v{ version }/rra-v{ version }-{ target }{ archive-suffix }"
+bin-dir = "rra-v{ version }-{ target }/{ bin }{ binary-ext }"
+
+[[bin]]
+name = "rra"
+path = "src/main.rs"
+
+[dependencies]
+rra-core.workspace = true
+rra-map.workspace = true
+rra-capture.workspace = true
+rra-verify.workspace = true
+rra-fuzz.workspace = true
+rra-gate.workspace = true
+rra-http.workspace = true
+rra-mutants.workspace = true
+rra-report.workspace = true
+rra-assess.workspace = true
+rra-plan.workspace = true
+blake3.workspace = true
+anyhow.workspace = true
+clap.workspace = true
+serde_json.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true
