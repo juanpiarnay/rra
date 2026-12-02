@@ -25,7 +25,7 @@ These are the useful part. Each one is a mismatch `rra verify` reported, with th
 - **Ruby: the error message depends on the machine.** `Shellwords` raises `Unmatched quote: "…"` using `String#inspect`, and `inspect` escapes every non-ASCII character (`🦀` → `\u{1F980}`) when the default encoding is US-ASCII, as in a C locale. The recorded behavior includes the environment; the port reproduces the one recorded.
 - **PHP: quirks are behavior.** `similar_text` only recurses on the left part when an internal counter is above 1, which makes `similar_text($a, $b)` and `similar_text($b, $a)` differ. `soundex` ignores the standard H/W rule (`Ashcraft` → `A226`, not `A261`). Ported as is.
 - **Python: our own tool was rounding numbers.** The first run of `colorsys` showed 461 results off by one unit in the last place. The port was right: the JSON library under `rra` (serde_json) parses floats with a fast method that is not always correctly rounded, so `rra` was changing the inputs it forwarded. Fixed in `rra` (numbers are now kept exactly as written); after that, 100% bit for bit.
-- **C: what counts is the library actually installed.** For an empty buffer, the system zlib (Ubuntu's `zlib1g` 1.3) returns the initial Adler-32 value untouched, even an unreduced one like `0xFFFFFFFF`. The port follows the binary that was recorded, and the comment in the code says why.
+- **C: what counts is the library actually installed.** For an empty buffer, Ubuntu 24.04's `zlib1g` 1.3 returned the initial Adler-32 value untouched, even an unreduced one like `0xFFFFFFFF`; Ubuntu 26.04's `zlib1g` 1.3.1 reduces it like upstream zlib (`917518`). CI caught the change as one mismatch in 17,661 calls once its runners moved to 26.04. The port follows the binary that is recorded now, and the comment in the code says why.
 - **numba: bit-identical is possible, and that's only half the story.** See below.
 
 ## After 100%: what fuzzing and mutants found
@@ -77,13 +77,13 @@ It is also a good example of what *not* to port alone. Per call, on the same mac
 
 | N bodies × steps | numba | Rust (faithful) | Rust ("fast") |
 |---|---:|---:|---:|
-| 8 × 2000 | 1.73 ms | 1.77 ms | 0.31 ms |
-| 64 × 200 | 12.7 ms | 12.1 ms | 1.73 ms |
-| 256 × 20 | 21.1 ms | 22.2 ms | 2.73 ms |
+| 8 × 2000 | 0.745 ms | 0.684 ms | 0.179 ms |
+| 64 × 200 | 5.06 ms | 4.35 ms | 1.02 ms |
+| 256 × 20 | 8.55 ms | 7.75 ms | 2.25 ms |
 
-numba also needs about 0.8 s at start-up to import and JIT-compile the kernels; a Rust binary starts instantly.
+numba also needs about 0.3 s at start-up to import and JIT-compile the kernels; a Rust binary starts instantly.
 
-So rewriting numba kernels in Rust **does not make them faster by itself**: numba already compiles to machine code through LLVM. The "fast" column is about 6–8× faster because it changes the *math*: it visits each pair of bodies once (Newton's third law) and replaces `pow(r2, -1.5)` with `1 / (r2 * sqrt(r2))`. The same change in the Python code would speed numba up too.
+So rewriting numba kernels in Rust **does not make them faster by itself**: numba already compiles to machine code through LLVM. The "fast" column is about 3–4× faster because it changes the *math*: it visits each pair of bodies once (Newton's third law) and replaces `pow(r2, -1.5)` with `1 / (r2 * sqrt(r2))`. The same change in the Python code would speed numba up too.
 
 **2. The faster version is mathematically equal and numerically different, and the difference grows.**
 
