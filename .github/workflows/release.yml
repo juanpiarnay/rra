@@ -103,4 +103,4 @@ jobs:
         shell: bash
         run: |
           for d in npm-out/rust-rewrite-anything-*/; do npm publish --provenance --access public "$d"; done
-          npm publish --provenance --access public npm-out/rust-rewrite-anything
+          npm publish --provenance --access public ./npm-out/rust-rewrite-anything
