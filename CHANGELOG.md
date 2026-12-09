@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1 - 2026-12-09
+
+- The npm package `rust-rewrite-anything` is published. The 0.1.0 release reached only the
+  platform packages, so `npm i -g rust-rewrite-anything` and the plugin's MCP server could not
+  install.
+
 ## 0.1.0 - 2026-12-01
 
 First public release.

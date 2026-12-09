@@ -9,7 +9,7 @@
       "name": "rra",
       "source": "./plugin",
       "description": "Rewrite code in Rust and prove it behaves like the original: map and assess the codebase, plan waves, record the original, verify the port call by call, fuzz both side by side, plant mutants, gate. For JavaScript/TypeScript, Python, Go, C/C++, Ruby, PHP and HTTP servers.",
-      "version": "0.1.0"
+      "version": "0.1.1"
     }
   ]
 }
