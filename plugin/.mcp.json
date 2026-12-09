@@ -4,7 +4,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "rust-rewrite-anything@0.1.0",
+        "rust-rewrite-anything@0.1.1",
         "mcp"
       ]
     }

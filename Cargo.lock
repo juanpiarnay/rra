@@ -510,7 +510,7 @@ checksum = "d6f6ff9a378485b298a5286656da665ba74413d36db0979633275d2e708145d4"
 
 [[package]]
 name = "rra-assess"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "rra-map",
  "serde",
@@ -520,7 +520,7 @@ dependencies = [
 
 [[package]]
 name = "rra-capture"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "blake3",
  "rra-core",
@@ -532,7 +532,7 @@ dependencies = [
 
 [[package]]
 name = "rra-cli"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "blake3",
@@ -555,7 +555,7 @@ dependencies = [
 
 [[package]]
 name = "rra-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "blake3",
  "serde",
@@ -567,7 +567,7 @@ dependencies = [
 
 [[package]]
 name = "rra-fuzz"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "rra-capture",
  "rra-verify",
@@ -577,7 +577,7 @@ dependencies = [
 
 [[package]]
 name = "rra-gate"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "proc-macro2",
  "rra-capture",
@@ -592,7 +592,7 @@ dependencies = [
 
 [[package]]
 name = "rra-http"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "serde_json",
  "tiny_http",
@@ -601,7 +601,7 @@ dependencies = [
 
 [[package]]
 name = "rra-map"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "ignore",
  "petgraph",
@@ -622,7 +622,7 @@ dependencies = [
 
 [[package]]
 name = "rra-mutants"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "proc-macro2",
  "regex",
@@ -638,7 +638,7 @@ dependencies = [
 
 [[package]]
 name = "rra-plan"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "rra-assess",
  "rra-map",
@@ -649,7 +649,7 @@ dependencies = [
 
 [[package]]
 name = "rra-report"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "rra-core",
  "serde_json",
@@ -657,7 +657,7 @@ dependencies = [
 
 [[package]]
 name = "rra-verify"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "regex",
  "rra-capture",
