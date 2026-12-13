@@ -104,6 +104,15 @@ fn tools() -> Value {
             &["from", "into", "driver"]
         ),
         tool(
+            "rra_shrink",
+            "Reduce every kind of disagreement in a suite (e.g. the output of rra_fuzz with a candidate) to the simplest call that still shows it, and write one case per bug. Read these first: they show each bug's essence.",
+            &json!({"repo": repo, "from": {"type": "string"}, "into": {"type": "string"}, "candidate": {"type": "string", "description": "Candidate driver command line"},
+                    "rounds": {"type": "integer", "description": "Most rounds (default 200)"}, "per_kind": {"type": "integer", "description": "Examples shrunk per kind of disagreement (default 1)"},
+                    "rules": {"type": "string", "description": "TOML file with [[compare]] rules"}, "no_rules": {"type": "boolean"},
+                    "lenient_errors": {"type": "boolean"}, "abs": num, "rel": num, "ulps": {"type": "integer"}, "driver": driver}),
+            &["from", "into", "candidate", "driver"]
+        ),
+        tool(
             "rra_gate",
             "Run every check in rra.toml (parity, crashes, fuzz, unsafe, panics, clippy) and record the verdict.",
             &json!({"repo": repo, "config": {"type": "string"}}),
@@ -403,6 +412,25 @@ fn call_tool(name: &str, a: &Value, actor: &str) -> (String, bool) {
             args.push("--".into());
             args.extend(driver(a));
         }
+        "rra_shrink" => {
+            args.push("shrink".into());
+            push_opt(&mut args, "--from", s(a, "from").map(String::from));
+            push_opt(&mut args, "--into", s(a, "into").map(String::from));
+            push_opt(&mut args, "--candidate", s(a, "candidate").map(String::from));
+            if a.get("lenient_errors") == Some(&Value::Bool(true)) {
+                args.push("--lenient-errors".into());
+            }
+            for k in ["rounds", "per_kind", "abs", "rel", "ulps"] {
+                push_opt(
+                    &mut args,
+                    &format!("--{}", k.replace('_', "-")),
+                    a.get(k).filter(|v| v.is_number()).map(ToString::to_string),
+                );
+            }
+            push_rules(&mut args, a);
+            args.push("--".into());
+            args.extend(driver(a));
+        }
         _ => return (format!("unknown tool {name}"), true),
     }
     let exe = std::env::current_exe().unwrap_or_else(|_| "rra".into());
@@ -462,7 +490,7 @@ pub fn serve() -> std::io::Result<()> {
                     "protocolVersion": v,
                     "capabilities": { "tools": {} },
                     "serverInfo": { "name": "rra", "version": env!("CARGO_PKG_VERSION") },
-                    "instructions": "rra proves a Rust port behaves like the original: it records what the original does (capture) and checks the port against it (verify), then looks for what the recorded calls miss (fuzz with the port as candidate, mutants), and decides (gate). Order: rra_map, rra_assess (rra_assess_submit to disagree, with reasons), rra_plan, rra_port for a wave (writes CONTEXT.md and drivers for the original); write the Rust and a driver for it (JSONL on stdin/stdout: {id, fn, args} -> {id, ok} or {id, error: 'Class: message'}; for HTTP servers use the driver `rra http-driver --base URL`); rra_capture, rra_verify until 100%, rra_fuzz with the port as candidate, rra_mutants, rra_gate, rra_report. rra_shim and rra_bridge move real traffic: record it, shadow the port, route calls to it. Never edit .rra/ by hand. Approvals (`rra approve`) are deliberately not available here: a human signs them. Every step is recorded in .rra/ledger.jsonl with your client name as actor."
+                    "instructions": "rra proves a Rust port behaves like the original: it records what the original does (capture) and checks the port against it (verify), then looks for what the recorded calls miss (fuzz with the port as candidate, mutants), and decides (gate). Order: rra_map, rra_assess (rra_assess_submit to disagree, with reasons), rra_plan, rra_port for a wave (writes CONTEXT.md and drivers for the original); write the Rust and a driver for it (JSONL on stdin/stdout: {id, fn, args} -> {id, ok} or {id, error: 'Class: message'}; for HTTP servers use the driver `rra http-driver --base URL`); rra_capture, rra_verify until 100%, rra_fuzz with the port as candidate, rra_shrink on what it found, rra_mutants, rra_gate, rra_report. rra_shim and rra_bridge move real traffic: record it, shadow the port, route calls to it. Never edit .rra/ by hand. Approvals (`rra approve`) are deliberately not available here: a human signs them. Every step is recorded in .rra/ledger.jsonl with your client name as actor."
                 }))
             }
             "ping" => Ok(json!({})),

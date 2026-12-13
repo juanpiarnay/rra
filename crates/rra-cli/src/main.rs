@@ -201,6 +201,49 @@ enum Command {
         #[arg(last = true, required = true)]
         driver: Vec<String>,
     },
+    /// Reduce every kind of disagreement in a suite to the simplest call that still shows it:
+    /// shorter strings, plainer characters, fewer digits, fewer elements. Writes one case per
+    /// bug, ready for `verify`.
+    ///
+    /// Example: `rra shrink --from lib-fuzz --into lib-min --candidate "./port-driver" -- node driver.js`
+    Shrink {
+        /// Suite to shrink (usually the output of `fuzz` or `promote`).
+        #[arg(long)]
+        from: String,
+        /// Suite to write: one simplest case per kind of disagreement.
+        #[arg(long)]
+        into: String,
+        /// Candidate driver command line (whitespace-separated).
+        #[arg(long)]
+        candidate: String,
+        /// Most rounds (each runs both drivers once).
+        #[arg(long, default_value_t = 200)]
+        rounds: usize,
+        /// Examples shrunk per kind of disagreement.
+        #[arg(long, default_value_t = 1)]
+        per_kind: usize,
+        /// Count any error as matching any error when comparing with the candidate.
+        #[arg(long)]
+        lenient_errors: bool,
+        /// Numeric tolerance (see `verify`).
+        #[arg(long, default_value_t = 0.0)]
+        abs: f64,
+        /// Numeric tolerance (see `verify`).
+        #[arg(long, default_value_t = 0.0)]
+        rel: f64,
+        /// Numeric tolerance (see `verify`).
+        #[arg(long, default_value_t = 0)]
+        ulps: u64,
+        /// Per-field comparison rules (`[[compare]]`) from this TOML file. Default: `rra.toml` in the repo, if it exists.
+        #[arg(long)]
+        rules: Option<PathBuf>,
+        /// Ignore `[[compare]]` rules: compare everything, exactly (or with the flags above).
+        #[arg(long)]
+        no_rules: bool,
+        /// Driver command for the ORIGINAL implementation (after `--`).
+        #[arg(last = true, required = true)]
+        driver: Vec<String>,
+    },
     /// Turn calls logged by a shim in shadow mode (`.rra/shadow/<name>.jsonl`) into recorded
     /// cases of a suite, so every divergence seen in real use becomes a permanent test.
     Promote {
@@ -607,6 +650,94 @@ fn run(cli: Cli) -> Result<ExitCode> {
             println!(
                 "suite `{into}`: {} cases -> {}",
                 cases.len(),
+                rra_capture::capture_path(&dir.captures_dir(), &into).display()
+            );
+        }
+        Command::Shrink {
+            from,
+            into,
+            candidate,
+            rounds,
+            per_kind,
+            lenient_errors,
+            abs,
+            rel,
+            ulps,
+            rules,
+            no_rules,
+            driver,
+        } => {
+            let dir = RraDir::open(&repo)?;
+            let rules = compare_rules(&repo, rules.as_deref(), no_rules)?;
+            let (cases, from_hash) = rra_capture::load_capture(&dir.captures_dir(), &from)?;
+            let cfg = rra_fuzz::shrink::Config {
+                original: driver.clone(),
+                candidate: candidate.split_whitespace().map(String::from).collect(),
+                policy: rra_verify::Policy {
+                    lenient_errors,
+                    tolerance: rra_verify::Tolerance { abs, rel, ulps },
+                    rules,
+                },
+                rounds,
+                per_kind,
+                timeout: None,
+            };
+            let (out, rep) = rra_fuzz::shrink::shrink(&cases, &cfg).map_err(anyhow::Error::msg)?;
+            let hash = rra_capture::write_cases(&dir.captures_dir(), &into, &out)?;
+            let mut l = Ledger::open(dir.ledger_path())?;
+            l.append(NewEntry {
+                step: Step::Capture,
+                module: Some(into.clone()),
+                actor: cli.actor,
+                data: json!({
+                    "kind": "shrink",
+                    "from": from,
+                    "from_hash": from_hash,
+                    "capture_hash": hash,
+                    "cases": out.len(),
+                    "driver": driver.join(" "),
+                    "candidate": candidate,
+                    "report": rep,
+                }),
+            })?;
+            println!(
+                "shrink: {} of {} calls disagree, {} kinds -> {} simplest calls; {} rounds, {} calls, {} ms",
+                rep.divergent,
+                rep.cases,
+                rep.classes,
+                rep.shrunk.len(),
+                rep.rounds,
+                rep.calls,
+                rep.elapsed_ms
+            );
+            let call = |func: &str, args: &[serde_json::Value]| {
+                let a: Vec<String> = args.iter().map(ToString::to_string).collect();
+                format!("{func}({})", a.join(", "))
+            };
+            let said = |o: &serde_json::Value| match (o.get("ok"), o.get("error")) {
+                (Some(v), _) => v.to_string(),
+                (_, Some(e)) => format!("error {e}"),
+                _ => o.to_string(),
+            };
+            for s in &rep.shrunk {
+                println!();
+                println!("  {}", call(&s.func, &s.args));
+                println!("    expected {}", said(&s.expect));
+                println!("    got      {}", said(&s.actual));
+                if s.args != s.from {
+                    let was = call(&s.func, &s.from);
+                    let short: String = was.chars().take(100).collect();
+                    let more = if short.len() < was.len() { "…" } else { "" };
+                    println!("    shrunk from {short}{more}");
+                }
+                if !s.confirmed {
+                    println!("    warning: agrees when replayed alone (hidden state?)");
+                }
+            }
+            println!();
+            println!(
+                "suite `{into}`: {} cases -> {}",
+                out.len(),
                 rra_capture::capture_path(&dir.captures_dir(), &into).display()
             );
         }

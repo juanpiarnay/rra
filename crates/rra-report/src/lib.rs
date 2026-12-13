@@ -194,6 +194,7 @@ fn build(inp: &Input<'_>) -> (String, Vec<Section>) {
                         }
                     ),
                     "mutant-killers" => "calls that killed surviving mutants".into(),
+                    "shrink" => format!("simplest call per kind of disagreement in `{}`", s(&d["from"])),
                     _ => format!("driver `{}`", s(&d["driver"])),
                 };
                 vec![
