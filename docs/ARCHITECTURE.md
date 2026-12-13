@@ -23,7 +23,7 @@
 | `rra-plan` | Waves, the API each wave exposes, callbacks, boundary mechanism, context packs |
 | `rra-capture` | Runs drivers, records suites, isolates crashing calls by bisection |
 | `rra-verify` | Replays suites; exact, tolerant and per-field comparison; parity reports |
-| `rra-fuzz` | Outcome-guided and differential fuzzing, kinds of disagreement, hidden-state detection |
+| `rra-fuzz` | Outcome-guided and differential fuzzing, kinds of disagreement, hidden-state detection, shrinking each disagreement to its simplest call |
 | `rra-mutants` | Mutation testing of the port; survivors hunted by differential fuzzing |
 | `rra-gate` | The checks in `rra.toml`: parity, crashes, fuzzing, `unsafe`, panics, clippy, approvals |
 | `rra-http` | HTTP servers as drivers, and the record / shadow / route proxy |
@@ -55,7 +55,7 @@ No cycles; only `rra-cli` depends on everything.
 | `assessment.json`, `assessment.md` | `assess`, `assess submit` | `plan` |
 | `plan.json`, `plan.md` | `plan` | `port` |
 | `port/wave-N/` | `port` | the agent or person writing the Rust |
-| `captures/<suite>.jsonl` | `capture`, `fuzz`, `promote` | `verify`, `fuzz`, `gate`, `mutants` |
+| `captures/<suite>.jsonl` | `capture`, `fuzz`, `shrink`, `promote` | `verify`, `fuzz`, `gate`, `mutants` |
 | `verify/<suite>--<candidate>.json` | `verify` | people, `report` |
 | `recordings/`, `shadow/` | shims, `proxy` | `capture`, `promote`, `profile` |
 | `ledger.jsonl` | every step | `report`, `ledger verify`, `gate` |

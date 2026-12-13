@@ -100,7 +100,7 @@ examples/quickstart/demo.sh
 |---|---|---|
 | **Plan** | Maps the codebase (JavaScript/TypeScript, Python, Go, C/C++, Ruby, PHP), says what to port and what to keep with reasons, and where the time goes | `map`, `assess`, `plan` |
 | **Port** | Writes a context pack per wave for you or your agent: the API to keep, callers, callbacks, risks, Rust counterparts of dependencies, and drivers for the original | `port` |
-| **Prove** | Records the original, compares the port call by call, fuzzes both side by side, plants mutants in the port, and gates on all of it | `capture`, `verify`, `fuzz`, `mutants`, `gate` |
+| **Prove** | Records the original, compares the port call by call, fuzzes both side by side, shrinks each bug to its simplest call, plants mutants in the port, and gates on all of it | `capture`, `verify`, `fuzz`, `shrink`, `mutants`, `gate` |
 | **Connect** | Calls the port from the code that stays, in process (PyO3, napi-rs) or over a pipe | `bridge`, `shim` |
 | **Roll out** | Records real traffic, shadows the port (every difference becomes a test), and routes functions or endpoints to Rust with automatic fallback | `shim`, `proxy`, `promote`, `profile` |
 | **Sign off** | Keeps a hash-chained ledger of every step and who ran it, writes a report, and records a review signed by a person | `report`, `ledger verify`, `approve` |
@@ -161,6 +161,7 @@ change ([case studies](case-studies/)). Along the way:
 | `capture` | Records the original's answers to a file of calls |
 | `verify` | Replays a suite against the port and reports every difference |
 | `fuzz` | Mutates recorded calls; with `--candidate`, runs both sides and keeps examples of each kind of disagreement |
+| `shrink` | Reduces every kind of disagreement to the simplest call that still shows it (on the quickstart, a long fuzzed string becomes `normalize("0a")`), one case per bug |
 | `mutants` | Plants bugs in the port one at a time and reports which ones the suites miss |
 | `gate` | Runs every check in `rra.toml`: parity, crashes, fuzzing, `unsafe`, possible panics, clippy, approvals |
 | `report` | Markdown and self-contained HTML report from the ledger |
