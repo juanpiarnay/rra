@@ -36,4 +36,4 @@ skill tells the agent the order (map → assess → plan → port → capture �
 → gate) and the rules (exact errors, no silent behavior changes, no self-approval).
 
 What it contains: the skill `rust-rewrite-anything` (with pages on drivers, verification and
-migrating live traffic) and the MCP server `rra` (18 tools).
+migrating live traffic) and the MCP server `rra` (19 tools).

@@ -18,6 +18,8 @@ use serde_json::{Map, Number, Value};
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::time::Instant;
 
+pub mod shrink;
+
 /// Small, fast, deterministic PRNG (xorshift64*).
 #[derive(Debug, Clone)]
 pub struct Rng(u64);
@@ -515,7 +517,7 @@ fn shape(v: &Value, depth: u8) -> String {
 }
 
 /// Error class: the first two `": "`-separated parts, with digits folded.
-fn error_class(e: &str) -> String {
+pub(crate) fn error_class(e: &str) -> String {
     let head: Vec<&str> = e.splitn(3, ": ").take(2).collect();
     let mut s: String = head
         .join(": ")

@@ -44,8 +44,9 @@ the original itself has). When you add one, say so and say why.
 6. **Verify**: `rra_verify` with the port's driver, until 100%. Read each mismatch: is it the
    port, the port's driver, or the original being nondeterministic? See
    [verification.md](verification.md).
-7. **Look for what the recorded calls miss**: `rra_fuzz` with the port as `candidate`. Replay
-   what it finds with `rra_verify` on the new suite. Then `rra_mutants`: every surviving mutant is
+7. **Look for what the recorded calls miss**: `rra_fuzz` with the port as `candidate`, then
+   `rra_shrink` on its suite: one simplest call per bug, the fastest way to see what is wrong.
+   Fix those, then replay everything fuzzing found with `rra_verify` on the new suite. Then `rra_mutants`: every surviving mutant is
    behavior nothing checks; add inputs that kill it.
 8. **Gate**: write `rra.toml` ([verification.md](verification.md#rratoml)), run `rra_gate`, then
    `rra_report`. Show the user the report.

@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- `rra shrink` (and the MCP tool `rra_shrink`): reduces every kind of disagreement in a suite to
+  the simplest call that still shows it, and writes one case per bug. On the quickstart, 222
+  fuzzed divergences become 41 calls such as `normalize("0a")` and `average([null,0])`. It needs
+  only the two drivers, so it works whatever the original's language.
+
 ## 0.1.1 - 2026-12-09
 
 - The npm package `rust-rewrite-anything` is published. The 0.1.0 release reached only the
