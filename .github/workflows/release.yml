@@ -1,7 +1,7 @@
 name: Release
 # Push a tag vX.Y.Z (matching `version` in Cargo.toml) to build rra for five platforms, attach the
 # archives to a GitHub release, and publish the npm packages (`rust-rewrite-anything` + one per
-# platform). Needs the secret NPM_TOKEN (an npm automation token).
+# platform). npm trusts this workflow as a trusted publisher, so no token is needed.
 on:
   push:
     tags: ["v*"]
@@ -97,9 +97,9 @@ jobs:
           merge-multiple: true
       - name: Build packages
         run: node npm/build.mjs "${GITHUB_REF_NAME}" dist/bin npm-out
+      # Trusted publishing (OIDC): npm trusts this workflow, so no token is stored. Needs npm 11.5.1+.
+      - run: npm install -g npm@11
       - name: Publish (platform packages first, then the one that depends on them)
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         shell: bash
         run: |
           for d in npm-out/rust-rewrite-anything-*/; do npm publish --provenance --access public "$d"; done
